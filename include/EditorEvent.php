@@ -43,7 +43,7 @@ class EditorEvent
         } elseif ($event_kind == 'ASSO' && $event_gedcom == 'OFFICIATOR') {
             $event_text = __('officiator');
         } elseif ($event_kind == 'ASSO' && $event_gedcom == 'GODP') {
-            $event_text = __('godfather');
+            $event_text = __('godparent');
         } elseif ($event_kind == 'ASSO' && $event_gedcom == 'OTHER') {
             $event_text = $event_event_extra;
             if ($event_text == 'informant') {
@@ -651,7 +651,7 @@ class EditorEvent
                                                             <?php } ?>
 
                                                             <?php if ($data_listDb->event_connect_kind == 'CHR') { ?>
-                                                                <option value="GODP" <?= $data_listDb->event_gedcom == 'GODP' ? 'selected' : ''; ?>><?= ucfirst(__('godfather')); ?></option>
+                                                                <option value="GODP" <?= $data_listDb->event_gedcom == 'GODP' ? 'selected' : ''; ?>><?= ucfirst(__('godparent')); ?></option>
                                                             <?php } ?>
 
                                                             <option value="OTHER" <?= $data_listDb->event_gedcom == 'OTHER' ? 'selected' : ''; ?>><?= __('Other role'); ?></option>
