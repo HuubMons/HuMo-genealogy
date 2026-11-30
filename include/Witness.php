@@ -68,8 +68,8 @@ class Witness
                     $text .= $event_event_extra . ': ';
                     $last_text = 'other';
                 } elseif ($witnessDb->event_gedcom == 'GODP') {
-                    $text .= __('godfather') . ': ';
-                    $last_text = 'godfather';
+                    $text .= __('godparent') . ': ';
+                    $last_text = 'godparent';
                 } elseif ($witnessDb->event_gedcom == 'CLERGY') {
                     $text .= __('clergy') . ': ';
                     $last_text = 'clergy';
