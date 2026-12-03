@@ -18,8 +18,13 @@ class RenamePlaceController
         $renamePlaceModel = new RenamePlaceModel($this->admin_config);
 
         $renamePlaceModel->update_place();
+        $place['delete_result'] = $renamePlaceModel->delete_place();
         $place['result'] = $renamePlaceModel->get_query();
         $place['select'] = $renamePlaceModel->get_place_select();
+        $coords = $renamePlaceModel->get_location_coords($place['select']);
+        $place['lat'] = $coords['lat'];
+        $place['lng'] = $coords['lng'];
+        $place['without_coords'] = $renamePlaceModel->get_places_without_coords();
 
         return $place;
     }
