@@ -139,10 +139,10 @@ $id_suffix = '_' . uniqid();
                 if ($humo_option["url_rewrite"] == "j") {
                     $link = $uri_path . 'family_pdf/' . $tree_id . '/' . $data["family_id"] . '?main_person=' . $data["main_person"];
                 } else {
-                    $link = $uri_path . 'index.php?page=family_pdf&amp;tree_id=' . $tree_id . '&amp;id=' . $data["family_id"] . '&amp;main_person=' . $data["main_person"];
+                    $link = $uri_path . 'index.php?page=family_pdf&tree_id=' . $tree_id . '&id=' . $data["family_id"] . '&main_person=' . $data["main_person"];
                 }
                 if ($data["descendant_report"] == true) {
-                    $link .= '&amp;descendant_report=1';
+                    $link .= '&descendant_report=1';
                 }
                 ?>
                 &nbsp;&nbsp;&nbsp;<form method="POST" action="<?= $HtmlEscaper->escHtml($link); ?>" style="display:inline-block; vertical-align:middle;">
