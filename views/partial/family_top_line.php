@@ -21,12 +21,12 @@ $id_suffix = '_' . uniqid();
             $url_add = '';
             if ($data["main_person"]) {
                 $settings_url .= "main_person=" . rawurlencode((string) $data["main_person"]);
-                $url_add = '&amp;';
+                $url_add = '&';
             }
 
             $desc_rep = '';
             if ($data["descendant_report"] == true) {
-                $desc_rep = '&amp;descendant_report=1';
+                $desc_rep = '&descendant_report=1';
             }
 
             $encodeSettingsUrl = static function (string $url) use ($HtmlEscaper): string {
