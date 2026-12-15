@@ -934,6 +934,11 @@ elseif ($trees['step'] == '3') {
         $buffer = rtrim($buffer, "\n\r");  // *** strip newline ***
         $buffer = ltrim($buffer, " ");  // *** Strip starting spaces, for Pro-gen ***
 
+        // *** GEDCOM 7 shared note: SNOTE is the new name for a shared NOTE record ***
+        // *** Normalise the tag so the existing NOTE processing handles it ***
+        $buffer = preg_replace('/^0 (@[^@]+@) SNOTE(?= |$)/', '0 $1 NOTE', $buffer);
+        $buffer = preg_replace('/^([1-9]) SNOTE(?= |$)/', '$1 NOTE', $buffer);
+
         //TEST, show line after controlled time-out:
         //if ($last_pointer==0) echo 'New line: '.$buffer.'<br>';
 
