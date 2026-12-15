@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HuMo-genealogy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 14:29+0100\n"
-"PO-Revision-Date: 2026-11-02 14:29+0100\n"
+"POT-Creation-Date: 2026-12-03 09:26+0100\n"
+"PO-Revision-Date: 2026-12-03 09:28+0100\n"
 "Last-Translator: Huub Mons\n"
 "Language-Team: \n"
 "Language: nl_NL\n"
@@ -172,7 +172,7 @@ msgstr "Geen geldig bronnummer."
 #: admin/views/editor_relation_select.php:151 admin/views/gedcom_export.php:152
 #: admin/views/gedcom_export.php:279 admin/views/tree_merge_manual.php:104
 #: app/Model/MailformModel.php:83 app/Model/RegisterModel.php:101
-#: app/Model/TreeIndexModel.php:598 app/Model/TreeIndexModel.php:1025
+#: app/Model/TreeIndexModel.php:599 app/Model/TreeIndexModel.php:1026
 #: app/Model/UserSettingsModel.php:103 include/EditorEvent.php:58
 #: include/EditorEvent.php:620 include/EditorEventSelection.php:23
 #: views/anniversary.php:106 views/family.php:1142 views/family.php:1213
@@ -191,7 +191,7 @@ msgstr "Sekse"
 
 #: admin/Models/AdminSourcesModel.php:57 admin/Models/AdminSourcesModel.php:63
 #: admin/views/editor_person.php:713 admin/views/editor_relation.php:1397
-#: app/Model/TreeIndexModel.php:981 app/Model/TreeIndexModel.php:983
+#: app/Model/TreeIndexModel.php:982 app/Model/TreeIndexModel.php:984
 #: googlemaps/namesearch.php:195 include/PersonData.php:266
 #: include/PersonData.php:267 include/PersonData.php:269
 #: include/PersonData.php:270 views/ancestor_sheet.php:84
@@ -203,7 +203,7 @@ msgstr "geboren"
 
 #: admin/Models/AdminSourcesModel.php:69 admin/views/editor_person.php:1083
 #: admin/views/editor_relation.php:1430 app/Model/TimelineModel.php:81
-#: app/Model/TreeIndexModel.php:990 app/Model/TreeIndexModel.php:992
+#: app/Model/TreeIndexModel.php:991 app/Model/TreeIndexModel.php:993
 #: googlemaps/namesearch.php:198 include/PersonData.php:431
 #: include/PersonData.php:432 include/PersonData.php:434
 #: include/PersonData.php:435 views/family.php:1045 views/list.php:247
@@ -213,7 +213,7 @@ msgstr "gedoopt"
 
 #: admin/Models/AdminSourcesModel.php:75 admin/Models/AdminSourcesModel.php:81
 #: admin/views/editor_person.php:1170 admin/views/editor_relation.php:1449
-#: app/Model/TreeIndexModel.php:999 app/Model/TreeIndexModel.php:1001
+#: app/Model/TreeIndexModel.php:1000 app/Model/TreeIndexModel.php:1002
 #: googlemaps/namesearch.php:204 include/PersonData.php:584
 #: include/PersonData.php:585 include/PersonData.php:587
 #: include/PersonData.php:588 views/ancestor_sheet.php:84
@@ -293,7 +293,7 @@ msgstr "relatie"
 #: admin/Models/AdminSourcesModel.php:172
 #: admin/Models/AdminSourcesModel.php:179 admin/views/editor_person.php:1748
 #: admin/views/editor_person.php:1761 admin/views/editor_relation.php:1127
-#: admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1025
+#: admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1026
 #: include/EditorEvent.php:40 include/EditorEvent.php:939
 #: include/TreeMerge.php:652
 msgid "Event"
@@ -452,7 +452,7 @@ msgstr "Persoon"
 #: app/Controller/FamilyController.php:44
 #: app/Controller/HourglassController.php:79
 #: app/Controller/OutlineReportController.php:59
-#: app/Model/TreeIndexModel.php:720 views/list_places_families.php:211
+#: app/Model/TreeIndexModel.php:721 views/list_places_families.php:211
 msgid "Family"
 msgstr "Gezin"
 
@@ -591,7 +591,7 @@ msgid "Prefix editor"
 msgstr "Voorvoegsel editor"
 
 #: admin/index.php:581 admin/views/maps.php:30 admin/views/menu.php:62
-#: views/help.php:105 views/layout.php:654
+#: views/help.php:105 views/layout.php:655
 msgid "World map"
 msgstr "Wereldkaart"
 
@@ -670,7 +670,7 @@ msgstr "Database back-up"
 
 #: admin/index.php:613 admin/views/admin_statistics.php:8
 #: admin/views/menu.php:79 admin/views/users.php:54 views/help.php:95
-#: views/layout.php:645
+#: views/layout.php:646
 msgid "Statistics"
 msgstr "Statistieken"
 
@@ -682,7 +682,7 @@ msgstr "Personen en gezinnen"
 #: admin/views/groups.php:337 admin/views/menu.php:90
 #: app/Controller/SourcesController.php:31 include/ShowSourcesFootnotes.php:26
 #: include/TreeMerge.php:802 views/ancestor_report_pdf.php:283
-#: views/family_pdf.php:545 views/help.php:86 views/layout.php:603
+#: views/family_pdf.php:545 views/help.php:86 views/layout.php:604
 #: views/partial/family_top_line.php:68 views/sources.php:19
 msgid "Sources"
 msgstr "Bronnen"
@@ -886,7 +886,7 @@ msgstr ""
 "Update voltooid en installatiebestanden verwijderd! Klik op %s om terug te "
 "keren naar het hoofdmenu."
 
-#: admin/update/install_update.php:546 admin/views/install.php:979
+#: admin/update/install_update.php:546 admin/views/install.php:980
 #: admin/views/menu.php:38 admin/views/update.php:229
 msgid "Main menu"
 msgstr "Hoofdmenu"
@@ -1318,7 +1318,7 @@ msgstr ""
 msgid "Skipped backup of table:"
 msgstr "Back-up overgeslagen van tabel:"
 
-#: admin/views/backup.php:339
+#: admin/views/backup.php:338
 msgid ""
 "A backup file was saved to the server. We strongly suggest you download a "
 "copy to your computer in case you might need it later."
@@ -1326,11 +1326,11 @@ msgstr ""
 "Het back-upbestand is op de server opgeslagen. We raden sterk aan om een "
 "kopie te downloaden naar je computer."
 
-#: admin/views/backup.php:431
+#: admin/views/backup.php:430
 msgid "Processed lines..."
 msgstr "Verwerkte regels..."
 
-#: admin/views/backup.php:484
+#: admin/views/backup.php:483
 msgid "Database has been restored successfully!"
 msgstr "De database is succesvol hersteld!"
 
@@ -1415,7 +1415,7 @@ msgstr "GEDCOM-nummer (ID)"
 #: admin/views/tree_merge_manual.php:106 admin/views/tree_merge_manual.php:121
 #: admin/views/tree_merge_manual.php:206 admin/views/users.php:129
 #: app/Model/TreeIndexModel.php:74 app/Model/TreeIndexModel.php:179
-#: app/Model/TreeIndexModel.php:623 include/EditorEvent.php:603
+#: app/Model/TreeIndexModel.php:624 include/EditorEvent.php:603
 #: include/EditorEvent.php:725 include/EditorEvent.php:770
 #: views/addresses.php:29 views/latest_changes.php:20 views/layout.php:402
 #: views/list.php:106 views/list.php:167 views/list.php:434
@@ -1459,19 +1459,19 @@ msgstr "Adres toevoegen"
 msgid "No valid address number."
 msgstr "Geen geldig adres nummer."
 
-#: admin/views/edit_address.php:141 admin/views/edit_repository.php:169
-#: admin/views/edit_source.php:199 admin/views/editor_person.php:740
-#: admin/views/editor_person.php:838 admin/views/editor_person.php:936
-#: admin/views/editor_person.php:1033 admin/views/editor_person.php:1109
-#: admin/views/editor_person.php:1241 admin/views/editor_person.php:1386
-#: admin/views/editor_person.php:1462 admin/views/editor_person.php:1652
-#: admin/views/editor_person.php:1711 admin/views/editor_relation.php:518
-#: admin/views/editor_relation.php:594 admin/views/editor_relation.php:687
-#: admin/views/editor_relation.php:821 admin/views/editor_relation.php:896
-#: admin/views/editor_relation.php:993 admin/views/editor_relation.php:1406
-#: admin/views/editor_relation.php:1439 admin/views/editor_relation.php:1458
-#: admin/views/editor_relation.php:1477 admin/views/editor_sources.php:174
-#: admin/views/editor_sources.php:330
+#: admin/views/edit_address.php:141 admin/views/edit_rename_place.php:172
+#: admin/views/edit_repository.php:169 admin/views/edit_source.php:199
+#: admin/views/editor_person.php:740 admin/views/editor_person.php:838
+#: admin/views/editor_person.php:936 admin/views/editor_person.php:1033
+#: admin/views/editor_person.php:1109 admin/views/editor_person.php:1241
+#: admin/views/editor_person.php:1386 admin/views/editor_person.php:1462
+#: admin/views/editor_person.php:1652 admin/views/editor_person.php:1711
+#: admin/views/editor_relation.php:518 admin/views/editor_relation.php:594
+#: admin/views/editor_relation.php:687 admin/views/editor_relation.php:821
+#: admin/views/editor_relation.php:896 admin/views/editor_relation.php:993
+#: admin/views/editor_relation.php:1406 admin/views/editor_relation.php:1439
+#: admin/views/editor_relation.php:1458 admin/views/editor_relation.php:1477
+#: admin/views/editor_sources.php:174 admin/views/editor_sources.php:330
 #: admin/views/partial/editor_addresses.php:169 include/EditorEvent.php:1128
 #: include/ShowSourcePDF.php:82 views/address.php:27 views/list.php:262
 #: views/list.php:282 views/list.php:352 views/list.php:359 views/list.php:689
@@ -1577,7 +1577,7 @@ msgstr "Toevoegen"
 
 #: admin/views/edit_address.php:276 admin/views/edit_address.php:279
 #: admin/views/edit_cms_pages.php:157 admin/views/edit_cms_pages.php:216
-#: admin/views/edit_rename_place.php:76 admin/views/edit_repository.php:227
+#: admin/views/edit_rename_place.php:110 admin/views/edit_repository.php:227
 #: admin/views/edit_repository.php:230 admin/views/edit_source.php:348
 #: admin/views/edit_source.php:350 admin/views/editor_person.php:396
 #: admin/views/editor_person.php:1875 admin/views/editor_relation.php:405
@@ -1588,8 +1588,8 @@ msgstr "Toevoegen"
 msgid "Save"
 msgstr "Opslaan"
 
-#: admin/views/edit_address.php:281 admin/views/edit_repository.php:232
-#: admin/views/edit_source.php:351
+#: admin/views/edit_address.php:281 admin/views/edit_rename_place.php:196
+#: admin/views/edit_repository.php:232 admin/views/edit_source.php:351
 msgid "Delete"
 msgstr "Verwijder"
 
@@ -1789,6 +1789,81 @@ msgstr "Selecteer plaats"
 msgid "Change location"
 msgstr "Wijzig plaats"
 
+#: admin/views/edit_rename_place.php:77 admin/views/maps_locations.php:611
+msgid "Latitude"
+msgstr "Breedtegraad"
+
+#: admin/views/edit_rename_place.php:85 admin/views/maps_locations.php:620
+msgid "Longitude"
+msgstr "Lengtegraad"
+
+#: admin/views/edit_rename_place.php:93
+msgid "Geocode from name"
+msgstr "Geocode op basis van naam"
+
+#: admin/views/edit_rename_place.php:102
+msgid ""
+"Looks up the coordinates of the place name at OpenStreetMap Nominatim, only "
+"when you click the button. Empty fields are saved as no coordinates."
+msgstr ""
+"Zoekt de coördinaten van de plaatsnaam op bij OpenStreetMap Nominatim, maar "
+"alleen als je op de knop klikt. Lege velden worden opgeslagen als ‘geen "
+"coördinaten’."
+
+#: admin/views/edit_rename_place.php:125
+msgid "Searching..."
+msgstr "Zoeken..."
+
+#: admin/views/edit_rename_place.php:136
+msgid "Found. Check the coordinates and save."
+msgstr "Gevonden. Controleer de coördinaten en sla ze op."
+
+#: admin/views/edit_rename_place.php:139
+msgid "Not found. Try a more specific name or enter the coordinates manually."
+msgstr ""
+"Niet gevonden. Probeer een specifiekere naam of voer de coördinaten "
+"handmatig in."
+
+#: admin/views/edit_rename_place.php:144
+msgid "The request failed. Enter the coordinates manually."
+msgstr "Het verzoek is mislukt. Voer de coördinaten handmatig in."
+
+#: admin/views/edit_rename_place.php:156
+msgid "The place is deleted."
+msgstr "De plaats is verwijderd."
+
+#: admin/views/edit_rename_place.php:158
+msgid "The place is still used and is not deleted."
+msgstr "De plaats is nog in gebruik, en is niet verwijderd."
+
+#: admin/views/edit_rename_place.php:162
+msgid "Places without coordinates"
+msgstr "Plaatsen zonder coördinaten"
+
+#: admin/views/edit_rename_place.php:167
+msgid ""
+"Click a place to select it, then use Geocode from name and Save. A place "
+"that is not used can be deleted."
+msgstr ""
+"Klik op een plaats om deze te selecteren, gebruik vervolgens ‘Geocode op "
+"basis van naam’ en klik op ‘Opslaan’. Een plaats die niet wordt gebruikt, "
+"kan worden verwijderd."
+
+#: admin/views/edit_rename_place.php:173 admin/views/editor_person.php:1742
+#: admin/views/editor_person.php:1747 admin/views/editor_relation.php:1121
+#: admin/views/editor_relation.php:1126 include/EditorEvent.php:956
+#: views/list.php:82 views/list.php:83 views/list.php:909
+msgid "Events"
+msgstr "Gebeurtenissen"
+
+#: admin/views/edit_rename_place.php:194
+msgid "Delete this place from the database?"
+msgstr "Deze plaats verwijderen uit de database?"
+
+#: admin/views/edit_rename_place.php:205
+msgid "All places have coordinates."
+msgstr "Alle plaatsen hebben coördinaten."
+
 #: admin/views/edit_repository.php:26
 msgid ""
 "A repository can be connected to a source. Edit a source to connect a "
@@ -1839,7 +1914,7 @@ msgstr "Titel"
 #: admin/views/editor_relation.php:1452 admin/views/editor_relation.php:1471
 #: admin/views/editor_sources.php:167 admin/views/editor_sources.php:323
 #: admin/views/partial/editor_addresses.php:229
-#: app/Model/TreeIndexModel.php:1025 include/EditorEvent.php:1106
+#: app/Model/TreeIndexModel.php:1026 include/EditorEvent.php:1106
 #: include/ShowSourcePDF.php:47 views/list.php:249 views/list.php:269
 #: views/list.php:670 views/list.php:708 views/source.php:43
 #: views/source.php:122 views/sources.php:72
@@ -1978,7 +2053,7 @@ msgid "Favourites list"
 msgstr "Favorieten lijst"
 
 #: admin/views/editor.php:79 admin/views/tree_check.php:65
-#: admin/views/tree_check_changes.php:8 views/help.php:114 views/layout.php:666
+#: admin/views/tree_check_changes.php:8 views/help.php:114 views/layout.php:667
 msgid "Latest changes"
 msgstr "Laatste wijzigingen"
 
@@ -2142,7 +2217,7 @@ msgstr "= klik om een selectie pop-up scherm te openen."
 msgid "= click to open extended editor items."
 msgstr "= klik om uitgebreide muteer items te openen."
 
-#: admin/views/editor.php:667 views/layout.php:890 views/list.php:459
+#: admin/views/editor.php:667 views/layout.php:891 views/list.php:459
 #: views/maps.php:28 views/relations.php:367 views/timeline.php:182
 msgid "Help"
 msgstr "Help"
@@ -2373,8 +2448,8 @@ msgstr "voorganger"
 
 #: admin/views/editor_person.php:1097 include/EditorEvent.php:46
 #: include/EditorEvent.php:654 include/Witness.php:71
-msgid "godfather"
-msgstr "peetvader"
+msgid "godparent"
+msgstr "peetouder"
 
 #: admin/views/editor_person.php:1186 admin/views/editor_person.php:1189
 #: admin/views/editor_person.php:1192 admin/views/editor_person.php:1201
@@ -2534,13 +2609,6 @@ msgstr ""
 #: include/EditorEvent.php:902
 msgid "Religion"
 msgstr "Religie"
-
-#: admin/views/editor_person.php:1742 admin/views/editor_person.php:1747
-#: admin/views/editor_relation.php:1121 admin/views/editor_relation.php:1126
-#: include/EditorEvent.php:956 views/list.php:82 views/list.php:83
-#: views/list.php:909
-msgid "Events"
-msgstr "Gebeurtenissen"
 
 #: admin/views/editor_person.php:1749 include/EditorEvent.php:68
 #: include/EditorEvent.php:766 include/EditorEvent.php:977
@@ -2886,7 +2954,7 @@ msgstr ""
 #: admin/views/editor_user_settings.php:72 admin/views/groups.php:708
 #: admin/views/maps_locations.php:115 admin/views/notes.php:20
 #: admin/views/trees.php:38 views/help.php:68 views/help.php:72
-#: views/help.php:76 views/help.php:81 views/layout.php:571 views/list.php:423
+#: views/help.php:76 views/help.php:81 views/layout.php:572 views/list.php:423
 #: views/list.php:608 views/statistics.php:17
 msgid "Family tree"
 msgstr "Stamboom"
@@ -4282,8 +4350,8 @@ msgstr "Tabellen aanmaken:"
 #: admin/views/install.php:659 admin/views/install.php:689
 #: admin/views/install.php:726 admin/views/install.php:754
 #: admin/views/install.php:788 admin/views/install.php:818
-#: admin/views/install.php:856 admin/views/install.php:879
-#: admin/views/install.php:913 admin/views/install.php:946
+#: admin/views/install.php:857 admin/views/install.php:880
+#: admin/views/install.php:914 admin/views/install.php:947
 #, php-format
 msgid "create table: %s."
 msgstr "tabel aanmaken: %s."
@@ -4294,11 +4362,11 @@ msgstr "tabel aanmaken: %s."
 msgid "filling table: %s."
 msgstr "tabel vullen: %s."
 
-#: admin/views/install.php:978
+#: admin/views/install.php:979
 msgid "No errors above? This means that the database has been processed!"
 msgstr "Geen foutmeldingen hierboven? Dan zijn de tabellen aangemaakt!"
 
-#: admin/views/install.php:979
+#: admin/views/install.php:980
 #, php-format
 msgid "All updates completed, go to: %s"
 msgstr "Alle updates voltooid, ga naar: %s"
@@ -4395,8 +4463,8 @@ msgstr "Gebruikersnaam of e-mailadres"
 msgid "Two factor authentication (2FA) code if needed"
 msgstr "Twee factor authenticatie (2FA) code indien nodig"
 
-#: admin/views/login.php:35 views/help.php:119 views/layout.php:676
-#: views/layout.php:678 views/login.php:16 views/login.php:50
+#: admin/views/login.php:35 views/help.php:119 views/layout.php:677
+#: views/layout.php:679 views/login.php:16 views/login.php:50
 msgid "Login"
 msgstr "Inloggen"
 
@@ -4431,7 +4499,7 @@ msgstr "%d niet-indexeerbare locaties."
 msgid "Check how long the indexing may take (approximately)."
 msgstr "Controleer hoe lang het indexeren (ongeveer) zal duren."
 
-#: admin/views/maps_locations.php:61 app/Model/TreeIndexModel.php:611
+#: admin/views/maps_locations.php:61 app/Model/TreeIndexModel.php:612
 #: views/list.php:159 views/list.php:426
 msgid "All family trees"
 msgstr "Alle stambomen"
@@ -4535,14 +4603,6 @@ msgstr "plaatsen herkend door geo-code en zijn opgeslagen in de database."
 #: admin/views/maps_locations.php:508
 msgid "Location already exists. Updated latitude/longitude"
 msgstr "Locatie bestaat al. Lengte-/breedtegraad is bijgewerkt."
-
-#: admin/views/maps_locations.php:611
-msgid "Latitude"
-msgstr "Breedtegraad"
-
-#: admin/views/maps_locations.php:620
-msgid "Longitude"
-msgstr "Lengtegraad"
 
 #: admin/views/maps_locations.php:627
 msgid "You can also drag the marker."
@@ -4688,7 +4748,7 @@ msgstr ""
 msgid "API key"
 msgstr "API sleutel"
 
-#: admin/views/menu.php:34 views/help.php:64 views/layout.php:541
+#: admin/views/menu.php:34 views/help.php:64 views/layout.php:542
 msgid "Home"
 msgstr "Home"
 
@@ -4696,11 +4756,11 @@ msgstr "Home"
 msgid "Website"
 msgstr "Website"
 
-#: admin/views/menu.php:42 views/layout.php:703
+#: admin/views/menu.php:42 views/layout.php:704
 msgid "Logoff"
 msgstr "Uitloggen"
 
-#: admin/views/menu.php:51 views/layout.php:691
+#: admin/views/menu.php:51 views/layout.php:692
 msgid "Control"
 msgstr "Beheer"
 
@@ -4737,7 +4797,7 @@ msgid "Priority"
 msgstr "Prioriteit"
 
 #: admin/views/partial/editor_addresses.php:11 include/TreeMerge.php:882
-#: views/addresses.php:12 views/layout.php:616
+#: views/addresses.php:12 views/layout.php:617
 msgid "Addresses"
 msgstr "Adressen"
 
@@ -5401,18 +5461,18 @@ msgid "Right"
 msgstr "Rechts"
 
 #: admin/views/settings_homepage.php:91 admin/views/settings_homepage.php:226
-#: admin/views/statistics_families.php:28 app/Model/TreeIndexModel.php:604
+#: admin/views/statistics_families.php:28 app/Model/TreeIndexModel.php:605
 msgid "Select family tree"
 msgstr "Selecteer stamboom"
 
 #: admin/views/settings_homepage.php:92 admin/views/settings_homepage.php:227
-#: app/Model/TreeIndexModel.php:259 app/Model/TreeIndexModel.php:605
+#: app/Model/TreeIndexModel.php:259 app/Model/TreeIndexModel.php:606
 #: views/list.php:158 views/list.php:425
 msgid "Selected family tree"
 msgstr "Geselecteerde stamboom"
 
 #: admin/views/settings_homepage.php:94 admin/views/settings_homepage.php:229
-#: app/Model/TreeIndexModel.php:143 views/help.php:72 views/layout.php:583
+#: app/Model/TreeIndexModel.php:143 views/help.php:72 views/layout.php:584
 msgid "Names"
 msgstr "Namen"
 
@@ -6195,7 +6255,7 @@ msgstr "Alle editors"
 
 #: admin/views/tree_check_changes.php:51
 #: app/Model/ChatGenealogyApiModel.php:304 views/help.php:68
-#: views/layout.php:578 views/statistics.php:20
+#: views/layout.php:579 views/statistics.php:20
 msgid "Persons"
 msgstr "Personen"
 
@@ -7520,7 +7580,7 @@ msgstr "Waarde"
 msgid "Latest update"
 msgstr "Laatste update"
 
-#: app/Model/ChatGenealogyApiModel.php:334 app/Model/TreeIndexModel.php:362
+#: app/Model/ChatGenealogyApiModel.php:334 app/Model/TreeIndexModel.php:363
 msgid "Show more statistics"
 msgstr "Meer statistieken weergeven"
 
@@ -8075,16 +8135,16 @@ msgstr "Selecteer een stamboom"
 msgid "Latest update:"
 msgstr "Laatste update:"
 
-#: app/Model/TreeIndexModel.php:318
+#: app/Model/TreeIndexModel.php:319
 msgid "Owner family tree:"
 msgstr "Eigenaar stamboom:"
 
-#: app/Model/TreeIndexModel.php:353 app/Model/TreeIndexModel.php:355
+#: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356
 #: views/stats_surnames.php:78 views/stats_surnames.php:81
 msgid "Surname"
 msgstr "Achternaam"
 
-#: app/Model/TreeIndexModel.php:353 app/Model/TreeIndexModel.php:355
+#: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356
 #: views/list_names.php:66 views/list_names.php:69
 #: views/stats_firstnames.php:117 views/stats_firstnames.php:119
 #: views/stats_firstnames.php:121 views/stats_firstnames.php:123
@@ -8092,31 +8152,31 @@ msgstr "Achternaam"
 msgid "Total"
 msgstr "Aantal"
 
-#: app/Model/TreeIndexModel.php:582 views/list.php:130
+#: app/Model/TreeIndexModel.php:583 views/list.php:130
 msgid "Enter name or part of name"
 msgstr "Naam of deel van een naam"
 
-#: app/Model/TreeIndexModel.php:584 views/list.php:133
+#: app/Model/TreeIndexModel.php:585 views/list.php:133
 msgid "Enter private name"
 msgstr "Voer naam in"
 
-#: app/Model/TreeIndexModel.php:598
+#: app/Model/TreeIndexModel.php:599
 msgid "Minimum: 3 characters."
 msgstr "Minimaal: 3 karakters."
 
-#: app/Model/TreeIndexModel.php:617 views/list.php:160 views/list.php:427
+#: app/Model/TreeIndexModel.php:618 views/list.php:160 views/list.php:427
 msgid "All but selected tree"
 msgstr "Andere stambomen"
 
-#: app/Model/TreeIndexModel.php:626 views/layout.php:416 views/list.php:170
+#: app/Model/TreeIndexModel.php:627 views/layout.php:416 views/list.php:170
 msgid "Advanced search"
 msgstr "Uitgebreid zoeken"
 
-#: app/Model/TreeIndexModel.php:922
+#: app/Model/TreeIndexModel.php:923
 msgid "Patronyms"
 msgstr "Patroniemen"
 
-#: app/Model/TreeIndexModel.php:1041 app/Model/TreeIndexModel.php:1068
+#: app/Model/TreeIndexModel.php:1042 app/Model/TreeIndexModel.php:1069
 #: views/anniversary.php:161 views/anniversary.php:332 views/list.php:1117
 #: views/list_places_families.php:242
 msgid " persons are not shown due to privacy settings"
@@ -9173,7 +9233,7 @@ msgstr "Gezin"
 msgid "Timeline"
 msgstr "Tijdlijn"
 
-#: include/PersonPopup.php:114 views/help.php:100 views/layout.php:649
+#: include/PersonPopup.php:114 views/help.php:100 views/layout.php:650
 msgid "Relationship calculator"
 msgstr "Verwantschap berekenen"
 
@@ -9181,7 +9241,7 @@ msgstr "Verwantschap berekenen"
 msgid "Hourglass chart"
 msgstr "Zandloper overzicht"
 
-#: include/PersonPopup.php:143 views/layout.php:697
+#: include/PersonPopup.php:143 views/layout.php:698
 msgid "Admin"
 msgstr "Admin"
 
@@ -9522,7 +9582,7 @@ msgstr "Jij"
 msgid "No history yet"
 msgstr "Nog geen geschiedenis"
 
-#: views/cookies.php:1 views/layout.php:893
+#: views/cookies.php:1 views/layout.php:894
 #, php-format
 msgid "%s cookie information"
 msgstr "%s cookie informatie"
@@ -9933,7 +9993,7 @@ msgstr ""
 msgid "Menu items"
 msgstr "Menu items"
 
-#: views/help.php:64 views/help.php:146 views/layout.php:574
+#: views/help.php:64 views/help.php:146 views/layout.php:575
 msgid "Family tree index"
 msgstr "Stamboom index"
 
@@ -9987,7 +10047,7 @@ msgstr ""
 "Ook kunt u hier kiezen tussen uitgebreide of standaardweergave. \n"
 "De resultaten worden alfabetisch gesorteerd op plaatsnaam."
 
-#: views/help.php:81 views/layout.php:593
+#: views/help.php:81 views/layout.php:594
 msgid "Photobook"
 msgstr "Fotoboek"
 
@@ -10003,7 +10063,7 @@ msgstr ""
 
 #: views/help.php:86 views/help.php:90 views/help.php:95 views/help.php:100
 #: views/help.php:105 views/help.php:109 views/help.php:114
-#: views/layout.php:637
+#: views/layout.php:638
 msgid "Tools"
 msgstr "Extra"
 
@@ -10013,7 +10073,7 @@ msgid ""
 msgstr ""
 "Hier bevinden zich alle bronnen gebruikt voor het genealogisch onderzoek."
 
-#: views/help.php:90 views/layout.php:641
+#: views/help.php:90 views/layout.php:642
 msgid "Anniversary list"
 msgstr "Verjaardagen"
 
@@ -10063,7 +10123,7 @@ msgstr ""
 "de database, met de mogelijkheid om geboorten of sterfgevallen in kaart te "
 "brengen."
 
-#: views/help.php:109 views/layout.php:661
+#: views/help.php:109 views/layout.php:662
 msgid "Contact"
 msgstr "Contact"
 
@@ -10115,7 +10175,7 @@ msgstr ""
 "Op de menubalk, rechts van de menuknoppen, ziet u verschillende nationale "
 "vlaggen, waarmee u de weergavetaal kunt wijzigen."
 
-#: views/help.php:129 views/help.php:136 views/layout.php:693
+#: views/help.php:129 views/help.php:136 views/layout.php:694
 #: views/user_settings.php:15
 msgid "User settings"
 msgstr "Gebruikersinstellingen"
@@ -10199,32 +10259,32 @@ msgstr "karakters"
 msgid "Favourites list:"
 msgstr "Favorieten lijst:"
 
-#: views/layout.php:552
+#: views/layout.php:553
 msgid "Information"
 msgstr "Informatie"
 
-#: views/layout.php:562
+#: views/layout.php:563
 msgid "Chat"
 msgstr "Chat"
 
-#: views/layout.php:588
+#: views/layout.php:589
 msgid "Places (by persons)"
 msgstr "Plaatsen (bij personen)"
 
-#: views/layout.php:589
+#: views/layout.php:590
 msgid "Places (by families)"
 msgstr "Plaatsen (bij gezinnen)"
 
-#: views/layout.php:682
+#: views/layout.php:683
 msgid "Register"
 msgstr "Registreren"
 
-#: views/layout.php:875
+#: views/layout.php:876
 #, php-format
 msgid "This website is created using %s, a freeware genealogical  program"
 msgstr "Dit overzicht is gemaakt met %s, een freeware genealogisch programma"
 
-#: views/layout.php:881
+#: views/layout.php:882
 #, php-format
 msgid "European law: %s cookie information"
 msgstr "Europese wet: %s cookie-informatie"
@@ -11212,6 +11272,9 @@ msgstr "Selecteer een thema"
 #: views/user_settings.php:119 views/user_settings.php:122
 msgid "Standard-colours"
 msgstr "Standaard-kleuren"
+
+#~ msgid "godfather"
+#~ msgstr "peetvader"
 
 #~ msgid ""
 #~ "These settings control how the website handles the number of bots and "
