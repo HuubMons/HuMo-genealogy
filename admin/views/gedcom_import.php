@@ -831,7 +831,8 @@ elseif ($trees['step'] == '3') {
         if ($total > 1000000) {
             $devider = 200;
         }
-        $step = round($total / $devider);
+        //$step = round($total / $devider);
+        $step = max(1, round($total / $devider));
     }
     // *** END preparation of progress bar ***
 
@@ -1582,7 +1583,8 @@ elseif ($trees['step'] == '4') {
             if ($nr_records > 1000000) {
                 $devider = 200;
             }
-            $step = round($nr_records / $devider);
+            //$step = round($nr_records / $devider);
+            $step = max(1, round($nr_records / $devider));
         }
 
         // *** Process texts in person table ***
