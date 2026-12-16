@@ -59,7 +59,6 @@ if ($popup == false) {
                                 <li><a class="dropdown-item <?= $page == 'edit_cms_pages' ? 'active' : ''; ?>" href="index.php?page=edit_cms_pages"><?= __('CMS Own pages'); ?></a></li>
                                 <li><a class="dropdown-item <?= $page == 'language_editor' ? 'active' : ''; ?>" href="index.php?page=language_editor"><?= __('Language editor'); ?></a></li>
                                 <li><a class="dropdown-item <?= $page == 'prefix_editor' ? 'active' : ''; ?>" href="index.php?page=prefix_editor"><?= __('Prefix editor'); ?></a></li>
-                                <li><a class="dropdown-item <?= $page == 'maps' ? 'active' : ''; ?>" href="index.php?page=maps"><?= __('World map'); ?></a></li>
                             </ul>
                         </li>
 
@@ -91,6 +90,10 @@ if ($popup == false) {
                             <li><a class="dropdown-item <?= $page == 'edit_repositories' ? 'active' : ''; ?>" href="index.php?page=edit_repositories"><?= __('Repositories'); ?></a></li>
                             <li><a class="dropdown-item <?= $page == 'edit_addresses' ? 'active' : ''; ?>" href="index.php?page=edit_addresses"><?= __('Shared addresses'); ?></a></li>
                             <li><a class="dropdown-item <?= $page == 'edit_places' ? 'active' : ''; ?>" href="index.php?page=edit_places"><?= __('Places'); ?></a></li>
+
+                            <?php if ($group_administrator == 'j') {; ?>
+                                <li><a class="dropdown-item <?= $page == 'maps' ? 'active' : ''; ?>" href="index.php?page=maps"><?= __('World map'); ?></a></li>
+                            <?php } ?>
                         </ul>
                     </li>
 

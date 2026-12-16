@@ -578,7 +578,6 @@ if ($popup == false) {
                             <li><a href="index.php?page=edit_cms_pages"><?= __('CMS Own pages'); ?></a></li>
                             <li><a href="index.php?page=language_editor"><?= __('Language editor'); ?></a></li>
                             <li><a href="index.php?page=prefix_editor"><?= __('Prefix editor'); ?></a></li>
-                            <li><a href="index.php?page=maps"><?= __('World map'); ?></a></li>
                         </ul>
 
                         <!-- Family trees -->
@@ -620,7 +619,8 @@ if ($popup == false) {
                         <li><a href="index.php?page=edit_sources"><?= __('Sources'); ?></a></li>
                         <li><a href="index.php?page=edit_repositories"><?= __('Repositories'); ?></a></li>
                         <li><a href="index.php?page=edit_addresses"><?= __('Shared addresses'); ?></a></li>
-                        <li><a href="index.php?page=edit_places"><?= __('Rename places'); ?></a></li>
+                        <li><a href="index.php?page=edit_places"><?= __('Places'); ?></a></li>
+                        <li><a href="index.php?page=maps"><?= __('World map'); ?></a></li>
                     </ul>
 
                     <!-- Users -->
