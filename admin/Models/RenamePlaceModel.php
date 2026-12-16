@@ -64,13 +64,18 @@ class RenamePlaceModel extends AdminBaseModel
     function get_query()
     {
         $place_qry = "(
-            SELECT l.location_location as place_edit
+            SELECT l.location_location as place_edit,
+                CASE WHEN NOT EXISTS (SELECT 1 FROM humo_events e WHERE e.place_id = l.location_id)
+                      AND NOT EXISTS (SELECT 1 FROM humo_addresses a WHERE a.address_place = l.location_location)
+                      AND NOT EXISTS (SELECT 1 FROM humo_sources s WHERE s.source_place = l.location_location)
+                      AND NOT EXISTS (SELECT 1 FROM humo_connections c WHERE c.connect_place = l.location_location)
+                     THEN 1 ELSE 0 END as place_unused
             FROM humo_location l
             WHERE l.location_location IS NOT NULL AND l.location_location != ''
-            GROUP BY l.location_location
+            GROUP BY l.location_location, place_unused
             )
             UNION (
-            SELECT a.address_place as place_edit
+            SELECT a.address_place as place_edit, 0 as place_unused
             FROM humo_addresses a
             WHERE a.address_place IS NOT NULL AND a.address_place != ''
             GROUP BY a.address_place

@@ -35,7 +35,7 @@ $geocode_sec_r      = $geocode_secs % 60;
     <span class="badge rounded-pill fs-6 me-1" style="background:#c05800">
         <?= (int) $counts['without_coords']; ?> <?= $HtmlEscaper->escHtml(__('without coordinates')); ?>
     </span>
-    <span class="badge rounded-pill fs-6" style="background:#8b1a1a">
+    <span class="badge rounded-pill fs-6" id="not_used_badge" role="button" title="<?= $HtmlEscaper->escHtml(__('Show only not used places')); ?>" style="background:#8b1a1a;cursor:pointer">
         <?= (int) $counts['not_used']; ?> <?= $HtmlEscaper->escHtml(__('not used')); ?>
     </span>
 </div>
@@ -81,6 +81,7 @@ $geocode_sec_r      = $geocode_secs % 60;
                     <?php while ($row = $place['result']->fetch(PDO::FETCH_OBJ)):
                         if ($row->place_edit != ''): ?>
                             <option value="<?= $HtmlEscaper->escHtml((string) $row->place_edit); ?>"
+                                    data-unused="<?= !empty($row->place_unused) ? '1' : '0'; ?>"
                                     <?= $place['select'] == $row->place_edit ? 'selected' : ''; ?>>
                                 <?= $HtmlEscaper->escHtml((string) $row->place_edit); ?>
                             </option>
@@ -93,6 +94,12 @@ $geocode_sec_r      = $geocode_secs % 60;
             <input type="text" id="place_filter" autocomplete="off"
                    placeholder="<?= $HtmlEscaper->escHtml(__('Filter places…')); ?>"
                    class="form-control form-control-sm">
+        </div>
+        <div class="col-auto">
+            <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="place_unused_only">
+                <label class="form-check-label small" for="place_unused_only"><?= $HtmlEscaper->escHtml(__('Only not used')); ?></label>
+            </div>
         </div>
         <div class="col-auto text-muted" style="font-size:12px">
             <?= (int) $counts['total']; ?> <?= $HtmlEscaper->escHtml(__('places')); ?>
@@ -407,13 +414,23 @@ $geocode_sec_r      = $geocode_secs % 60;
 
 <script>
     // *** Filter places dropdown ***
-    document.getElementById('place_filter').addEventListener('input', function() {
-        var filter = this.value.toLowerCase();
-        var opts   = document.getElementById('place_select').options;
+    function applyPlaceFilter() {
+        var filter = document.getElementById('place_filter').value.toLowerCase();
+        var unusedOnly = document.getElementById('place_unused_only').checked;
+        var opts = document.getElementById('place_select').options;
         for (var i = 0; i < opts.length; i++) {
-            opts[i].style.display = (opts[i].value === '' || opts[i].text.toLowerCase().indexOf(filter) !== -1)
-                ? '' : 'none';
+            var matchesText = opts[i].text.toLowerCase().indexOf(filter) !== -1;
+            var matchesUnused = !unusedOnly || opts[i].getAttribute('data-unused') === '1';
+            opts[i].style.display = (opts[i].value === '' || (matchesText && matchesUnused)) ? '' : 'none';
         }
+    }
+    document.getElementById('place_filter').addEventListener('input', applyPlaceFilter);
+    document.getElementById('place_unused_only').addEventListener('change', applyPlaceFilter);
+    document.getElementById('not_used_badge').addEventListener('click', function() {
+        var checkbox = document.getElementById('place_unused_only');
+        checkbox.checked = !checkbox.checked;
+        applyPlaceFilter();
+        document.getElementById('place_select').focus();
     });
 
     // *** Show all hidden rows ***
