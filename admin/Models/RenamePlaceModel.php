@@ -66,17 +66,13 @@ class RenamePlaceModel extends AdminBaseModel
         $place_qry = "(
             SELECT l.location_location as place_edit
             FROM humo_location l
-            INNER JOIN humo_events e ON e.place_id = l.location_id
+            WHERE l.location_location IS NOT NULL AND l.location_location != ''
             GROUP BY l.location_location
             )
             UNION (
             SELECT a.address_place as place_edit
             FROM humo_addresses a
-            WHERE EXISTS (
-                SELECT 1 FROM humo_location l
-                INNER JOIN humo_events e ON e.place_id = l.location_id
-                WHERE l.location_location = a.address_place
-            )
+            WHERE a.address_place IS NOT NULL AND a.address_place != ''
             GROUP BY a.address_place
             )
             ORDER BY place_edit";
@@ -135,7 +131,7 @@ class RenamePlaceModel extends AdminBaseModel
                 COUNT(DISTINCT CASE WHEN l.location_lat IS NOT NULL AND l.location_lng IS NOT NULL THEN l.location_id END) AS with_coords,
                 COUNT(DISTINCT CASE WHEN l.location_lat IS NULL OR l.location_lng IS NULL THEN l.location_id END) AS without_coords
              FROM humo_location l
-             INNER JOIN humo_events e ON e.place_id = l.location_id"
+             WHERE l.location_location IS NOT NULL AND l.location_location != ''"
         );
         $row = $stmt->fetch(\PDO::FETCH_OBJ);
 
@@ -143,7 +139,10 @@ class RenamePlaceModel extends AdminBaseModel
             "SELECT COUNT(DISTINCT l.location_id) AS not_used
              FROM humo_location l
              LEFT JOIN humo_events e ON e.place_id = l.location_id
-             WHERE e.event_id IS NULL"
+             WHERE e.event_id IS NULL
+             AND NOT EXISTS (SELECT 1 FROM humo_addresses a WHERE a.address_place = l.location_location)
+             AND NOT EXISTS (SELECT 1 FROM humo_sources s WHERE s.source_place = l.location_location)
+             AND NOT EXISTS (SELECT 1 FROM humo_connections c WHERE c.connect_place = l.location_location)"
         );
         $row2 = $stmt2->fetch(\PDO::FETCH_OBJ);
 
@@ -156,12 +155,12 @@ class RenamePlaceModel extends AdminBaseModel
     }
 
     /**
-     * Event, address and source usage counts for a selected place.
+     * Event, address, source and connection usage counts for a selected place.
      */
     function get_used_by(string $place): array
     {
         if ($place === '') {
-            return ['events' => 0, 'addresses' => 0, 'sources' => 0];
+            return ['events' => 0, 'addresses' => 0, 'sources' => 0, 'connections' => 0];
         }
 
         $stmt = $this->dbh->prepare(
@@ -181,7 +180,11 @@ class RenamePlaceModel extends AdminBaseModel
         $stmt->execute([':place' => $place]);
         $sources = (int) $stmt->fetchColumn();
 
-        return ['events' => $events, 'addresses' => $addresses, 'sources' => $sources];
+        $stmt = $this->dbh->prepare("SELECT COUNT(*) FROM humo_connections WHERE connect_place = :place");
+        $stmt->execute([':place' => $place]);
+        $connections = (int) $stmt->fetchColumn();
+
+        return ['events' => $events, 'addresses' => $addresses, 'sources' => $sources, 'connections' => $connections];
     }
 
     /**

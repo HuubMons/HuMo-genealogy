@@ -726,26 +726,6 @@ if ($popup == false) {
             $controllerObj = new Genealogy\Admin\Controller\RenamePlaceController($admin_config);
             $place = $controllerObj->detail();
             include_once(__DIR__ . "/views/edit_rename_place.php");
-        } elseif ($page === 'documents' && $group_administrator == 'j') {
-            $controllerObj = new Genealogy\Admin\Controller\DocumentsAdminController($admin_config);
-            $documents_data = $controllerObj->library();
-            include_once(__DIR__ . "/views/documents_library.php");
-        } elseif ($page === 'documents_upload' && $group_administrator == 'j') {
-            $controllerObj = new Genealogy\Admin\Controller\DocumentsAdminController($admin_config);
-            $documents_data = $controllerObj->upload();
-            include_once(__DIR__ . "/views/documents_upload.php");
-        } elseif ($page === 'documents_edit' && $group_administrator == 'j') {
-            $controllerObj = new Genealogy\Admin\Controller\DocumentsAdminController($admin_config);
-            $documents_data = $controllerObj->edit((int)($_GET['id'] ?? 0));
-            include_once(__DIR__ . "/views/documents_edit.php");
-        } elseif ($page === 'documents_delete' && $group_administrator == 'j') {
-            $controllerObj = new Genealogy\Admin\Controller\DocumentsAdminController($admin_config);
-            $controllerObj->delete((int)($_GET['id'] ?? 0));
-            $redirectUrl = 'index.php?page=documents&select_tree_id=' . (int)($_GET['select_tree_id'] ?? 0);
-            // header() fails here because admin chrome already sent HTML output.
-            // Use JS redirect instead; browser fires it immediately.
-            echo '<script>location.replace(' . json_encode($redirectUrl) . ');</script>';
-            // Fall through to let admin/index.php close its HTML normally.
         } elseif ($page === 'editor_person_select') {
             include_once(__DIR__ . "/views/editor_person_select.php");
         } elseif ($page === 'editor_relation_select') {

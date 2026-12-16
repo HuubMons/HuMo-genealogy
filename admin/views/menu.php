@@ -83,7 +83,7 @@ if ($popup == false) {
 
                     <!-- Editor -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle <?= $page == 'editor' || $page == 'edit_sources' || $page == 'edit_repositories' || $page == 'edit_addresses' || $page == 'edit_places' || $page == 'documents' || $page == 'documents_upload' || $page == 'documents_edit' ? 'active' : ''; ?>" href="index.php?page=editor" data-bs-toggle="dropdown"><?= __('Editor'); ?></a>
+                        <a class="nav-link dropdown-toggle <?= $page == 'editor' || $page == 'edit_sources' || $page == 'edit_repositories' || $page == 'edit_addresses' || $page == 'edit_places' ? 'active' : ''; ?>" href="index.php?page=editor" data-bs-toggle="dropdown"><?= __('Editor'); ?></a>
 
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item <?= $page == 'editor' ? 'active' : ''; ?>" href="index.php?page=editor"><?= __('Persons and families'); ?></a></li>
@@ -91,9 +91,6 @@ if ($popup == false) {
                             <li><a class="dropdown-item <?= $page == 'edit_repositories' ? 'active' : ''; ?>" href="index.php?page=edit_repositories"><?= __('Repositories'); ?></a></li>
                             <li><a class="dropdown-item <?= $page == 'edit_addresses' ? 'active' : ''; ?>" href="index.php?page=edit_addresses"><?= __('Shared addresses'); ?></a></li>
                             <li><a class="dropdown-item <?= $page == 'edit_places' ? 'active' : ''; ?>" href="index.php?page=edit_places"><?= __('Places'); ?></a></li>
-                            <?php if ($group_administrator == 'j'): ?>
-                                <li><a class="dropdown-item <?= $page == 'documents' || $page == 'documents_upload' || $page == 'documents_edit' ? 'active' : ''; ?>" href="index.php?page=documents"><?= __('Documents'); ?></a></li>
-                            <?php endif; ?>
                         </ul>
                     </li>
 

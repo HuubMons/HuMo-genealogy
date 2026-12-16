@@ -27,7 +27,7 @@ $geocode_sec_r      = $geocode_secs % 60;
 <!-- Badge bar -->
 <div class="text-center mb-3">
     <span class="badge rounded-pill fs-6 me-1" style="background:#2a7a4f">
-        <?= (int) $counts['total']; ?> <?= $HtmlEscaper->escHtml(__('places used in events')); ?>
+        <?= (int) $counts['total']; ?> <?= $HtmlEscaper->escHtml(__('places')); ?>
     </span>
     <span class="badge rounded-pill fs-6 me-1" style="background:#1a6699">
         <?= (int) $counts['with_coords']; ?> <?= $HtmlEscaper->escHtml(__('with coordinates')); ?>
@@ -107,6 +107,7 @@ $geocode_sec_r      = $geocode_secs % 60;
         if ($ub['events'])    $ub_parts[] = $ub['events'] . ' ' . __('events');
         if ($ub['addresses']) $ub_parts[] = $ub['addresses'] . ' ' . __('addresses');
         if ($ub['sources'])   $ub_parts[] = $ub['sources'] . ' ' . __('sources');
+        if (!empty($ub['connections'])) $ub_parts[] = $ub['connections'] . ' ' . __('connections');
         $has_coords = ($place['lat'] !== '' && $place['lng'] !== '');
         ?>
         <div class="row mb-4">
