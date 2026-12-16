@@ -47,9 +47,9 @@ class GedcomModel
                 $new_upload = $gedcom_directory . '/' . basename($_FILES['upload_file']['name']);
                 // *** Move and check for succesful upload ***
                 if (move_uploaded_file($_FILES['upload_file']['tmp_name'], $new_upload)) {
-                    $trees['upload_success'] = $new_upload . '<br>' . __('File successfully uploaded.') . '</b>';
+                    $trees['upload_success'] = $new_upload . "\n" . __('File successfully uploaded.');
                 } else {
-                    $trees['upload_failed'] = $new_upload . '<br>' . __('Upload has failed.') . '</b>';
+                    $trees['upload_failed'] = $new_upload . "\n" . __('Upload has failed.');
                 }
 
                 // *** If file is zipped, unzip it ***
@@ -69,10 +69,10 @@ class GedcomModel
                         if ($check_gedcom) {
                             $zip->extractTo($gedcom_directory);
                             $zip->close();
-                            $trees['upload_success'] .= '<br>Succesfully unzipped file!';
+                            $trees['upload_success'] .= "\n" . __('Successfully unzipped file!');
                         }
                     } else {
-                        $trees['upload_failed'] .= '<br>Error in unzipping file!';
+                        $trees['upload_failed'] .= "\n" . __('Error in unzipping file!');
                     }
                 }
             } else {

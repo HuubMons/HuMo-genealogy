@@ -46,11 +46,11 @@ if (!defined('ADMIN_PAGE')) {
         <div class="row mb-12">
             <div class="col-md-auto">
                 <?php if ($trees['upload_success']) { ?>
-                    <div class="alert alert-success" role="alert"><b><?= $HtmlEscaper->escHtml((string) $trees['upload_success']); ?></b></div>
+                    <div class="alert alert-success" role="alert"><b><?= nl2br($HtmlEscaper->escHtml((string) $trees['upload_success'])); ?></b></div>
                 <?php } ?>
 
                 <?php if ($trees['upload_failed']) { ?>
-                    <div class="alert alert-danger" role="alert"><b><?= $HtmlEscaper->escHtml((string) $trees['upload_failed']); ?></b></div>
+                    <div class="alert alert-danger" role="alert"><b><?= nl2br($HtmlEscaper->escHtml((string) $trees['upload_failed'])); ?></b></div>
                 <?php } ?>
 
                 <!-- Upload form -->
