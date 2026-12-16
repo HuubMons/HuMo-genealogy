@@ -189,9 +189,9 @@ $geocode_sec_r      = $geocode_secs % 60;
                                        value="<?= $HtmlEscaper->escHtml(__('Save')); ?>"
                                        class="btn btn-sm btn-success">
                                 <?php if (!$ub_parts): ?>
-                                    <button type="submit" name="place_delete" value="1"
-                                            class="btn btn-sm btn-outline-danger"
-                                            onclick="return confirm(<?= $HtmlEscaper->escHtml(json_encode(__('Delete this place from the database?'))); ?>)">
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger place-delete-btn"
+                                            data-place="<?= $HtmlEscaper->escHtml((string) $place['select']); ?>">
                                         <?= $HtmlEscaper->escHtml(__('Delete')); ?>
                                     </button>
                                 <?php endif; ?>
@@ -347,12 +347,12 @@ $geocode_sec_r      = $geocode_secs % 60;
                             <td><?= $oth_count; ?></td>
                             <td>
                                 <?php if ($deletable): ?>
-                                    <form method="POST" action="index.php?page=edit_places" style="display:inline"
-                                          onsubmit="return confirm(<?= $HtmlEscaper->escHtml(json_encode(__('Delete this place from the database?'))); ?>)">
+                                    <form method="POST" action="index.php?page=edit_places" style="display:inline" class="place-delete-form">
                                         <input type="hidden" name="place_old"
                                                value="<?= $HtmlEscaper->escHtml((string) $wc->location_location); ?>">
-                                        <button type="submit" name="place_delete" value="1"
-                                                class="btn btn-sm btn-outline-danger">
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger place-delete-btn"
+                                                data-place="<?= $HtmlEscaper->escHtml((string) $wc->location_location); ?>">
                                             <?= $HtmlEscaper->escHtml(__('Delete')); ?>
                                         </button>
                                     </form>
@@ -387,6 +387,24 @@ $geocode_sec_r      = $geocode_secs % 60;
     </p>
 </div>
 
+
+<!-- Confirmation modal (delete place / geocode all) -->
+<div class="modal fade" id="place_confirm_modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="place_confirm_title"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= $HtmlEscaper->escHtml(__('Close')); ?>"></button>
+            </div>
+            <div class="modal-body" id="place_confirm_body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal"><?= $HtmlEscaper->escHtml(__('Cancel')); ?></button>
+                <button type="button" class="btn btn-sm btn-danger" id="place_confirm_ok"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     // *** Filter places dropdown ***
     document.getElementById('place_filter').addEventListener('input', function() {
@@ -416,8 +434,51 @@ $geocode_sec_r      = $geocode_secs % 60;
                 ? $geocode_min . ' ' . __('min') . ($geocode_sec_r > 0 ? ' ' . $geocode_sec_r . ' ' . __('s') : '')
                 : $geocode_secs . ' ' . __('s'))
         )); ?>;
-        if (confirm(msg)) {
-            document.getElementById('geocode_all_form').submit();
-        }
+        showPlaceConfirm(
+            <?= json_encode(__('Geocode all missing')); ?>,
+            msg,
+            <?= json_encode(__('Continue')); ?>,
+            function() { document.getElementById('geocode_all_form').submit(); }
+        );
     }
+
+    // *** Confirmation modal ***
+    var placeConfirmAction = null;
+    function showPlaceConfirm(title, body, okLabel, action) {
+        document.getElementById('place_confirm_title').textContent = title;
+        document.getElementById('place_confirm_body').textContent = body;
+        document.getElementById('place_confirm_ok').textContent = okLabel;
+        placeConfirmAction = action;
+        new bootstrap.Modal(document.getElementById('place_confirm_modal')).show();
+    }
+    document.getElementById('place_confirm_ok').addEventListener('click', function() {
+        bootstrap.Modal.getInstance(document.getElementById('place_confirm_modal')).hide();
+        if (placeConfirmAction) {
+            var action = placeConfirmAction;
+            placeConfirmAction = null;
+            action();
+        }
+    });
+
+    // *** Delete place buttons ***
+    document.querySelectorAll('.place-delete-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var place = btn.getAttribute('data-place') || '';
+            var form = btn.closest('form');
+            showPlaceConfirm(
+                <?= json_encode(__('Delete place')); ?>,
+                <?= json_encode(__('Delete this place from the database?')); ?> + (place ? ' (' + place + ')' : ''),
+                <?= json_encode(__('Delete')); ?>,
+                function() {
+                    if (!form) return;
+                    var input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'place_delete';
+                    input.value = '1';
+                    form.appendChild(input);
+                    form.submit();
+                }
+            );
+        });
+    });
 </script>
