@@ -90,7 +90,7 @@ if ($popup == false) {
                             <li><a class="dropdown-item <?= $page == 'edit_sources' ? 'active' : ''; ?>" href="index.php?page=edit_sources"><?= __('Sources'); ?></a></li>
                             <li><a class="dropdown-item <?= $page == 'edit_repositories' ? 'active' : ''; ?>" href="index.php?page=edit_repositories"><?= __('Repositories'); ?></a></li>
                             <li><a class="dropdown-item <?= $page == 'edit_addresses' ? 'active' : ''; ?>" href="index.php?page=edit_addresses"><?= __('Shared addresses'); ?></a></li>
-                            <li><a class="dropdown-item <?= $page == 'edit_places' ? 'active' : ''; ?>" href="index.php?page=edit_places"><?= __('Rename places'); ?></a></li>
+                            <li><a class="dropdown-item <?= $page == 'edit_places' ? 'active' : ''; ?>" href="index.php?page=edit_places"><?= __('Places'); ?></a></li>
                         </ul>
                     </li>
 

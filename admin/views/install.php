@@ -951,7 +951,11 @@ if (isset($_POST['install_tables2'])) {
             location_location VARCHAR(120) CHARACTER SET utf8,
             location_lat FLOAT(10,6),
             location_lng FLOAT(10,6),
-            location_status TEXT
+            location_status TEXT,
+            location_new_datetime DATETIME NULL,
+            location_new_user_id INT NULL,
+            location_changed_datetime DATETIME NULL,
+            location_changed_user_id INT NULL
             ) DEFAULT CHARSET=utf8");
 
 

@@ -27,9 +27,10 @@ class TreeCheckController
             $tree_check['limit'] = $tree_check_changesModel->get_limit();
             $tree_check['show_persons'] = $tree_check_changesModel->get_show_persons();
             $tree_check['show_families'] = $tree_check_changesModel->get_show_families();
+            $tree_check['show_places'] = $tree_check_changesModel->get_show_places();
 
             // *** Select persons if no choice is made (first time opening this page) ***
-            if (!$tree_check['show_persons'] && !$tree_check['show_families']) {
+            if (!$tree_check['show_persons'] && !$tree_check['show_families'] && !$tree_check['show_places']) {
                 $tree_check['show_persons'] = true;
             }
 
