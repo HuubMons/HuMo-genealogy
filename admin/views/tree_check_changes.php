@@ -47,11 +47,14 @@ if (!defined('ADMIN_PAGE')) {
         </div>
 
         <div class="col-auto">
-            <input type="checkbox" id="1" name="show_persons" id="show_persons" class="form-check-input" value="1" <?= $tree_check['show_persons'] ? ' checked' : ''; ?>>
+            <input type="checkbox" id="show_persons" name="show_persons" class="form-check-input" value="1" <?= $tree_check['show_persons'] ? ' checked' : ''; ?>>
             <label class="form-check-label" for="show_persons"><?= __('Persons'); ?></label>
 
-            <input type="checkbox" id="1" name="show_families" id="show_families" class="form-check-input ms-2" value="1" <?= $tree_check['show_families'] ? ' checked' : ''; ?>>
+            <input type="checkbox" id="show_families" name="show_families" class="form-check-input ms-2" value="1" <?= $tree_check['show_families'] ? ' checked' : ''; ?>>
             <label class="form-check-label" for="show_families"><?= __('Families'); ?></label>
+
+            <input type="checkbox" id="show_places" name="show_places" class="form-check-input ms-2" value="1" <?= $tree_check['show_places'] ? ' checked' : ''; ?>>
+            <label class="form-check-label" for="show_places"><?= __('Places'); ?></label>
         </div>
 
         <!-- Future options: also select sources, addresses, etc.? -->
