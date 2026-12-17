@@ -2688,8 +2688,25 @@ class EditorModel extends AdminBaseModel
                 $safepath = $selected_subdir . '/';
             }
             $picture_original = $dir . $_FILES['photo_upload']['name'];
-            if (!move_uploaded_file($_FILES['photo_upload']['tmp_name'], $picture_original)) {
-                echo __('Photo upload failed, check folder rights');
+            $upload_error = $_FILES['photo_upload']['error'] ?? UPLOAD_ERR_NO_FILE;
+            if ($upload_error !== UPLOAD_ERR_OK || !move_uploaded_file($_FILES['photo_upload']['tmp_name'], $picture_original)) {
+                // *** Show the real reason, not just "check folder rights" ***
+                if ($upload_error === UPLOAD_ERR_INI_SIZE || $upload_error === UPLOAD_ERR_FORM_SIZE) {
+                    $upload_reason = __('the file is larger than the maximum upload size of the server');
+                } elseif ($upload_error === UPLOAD_ERR_PARTIAL) {
+                    $upload_reason = __('the file was only partially uploaded');
+                } elseif ($upload_error === UPLOAD_ERR_NO_TMP_DIR || $upload_error === UPLOAD_ERR_CANT_WRITE) {
+                    $upload_reason = __('the server could not write the uploaded file');
+                } elseif (!is_dir($dir)) {
+                    $upload_reason = __('the media folder does not exist') . ': ' . $dir;
+                } elseif (!is_writable($dir)) {
+                    $upload_reason = __('the media folder is not writable') . ': ' . $dir;
+                } else {
+                    $upload_reason = __('unknown error') . ' (code ' . (int) $upload_error . ')';
+                }
+                echo '<div class="alert alert-danger" role="alert">'
+                    . __('Photo upload failed') . ': ' . htmlspecialchars($upload_reason, ENT_QUOTES, 'UTF-8')
+                    . '</div>';
             } elseif ($resizePicture->check_media_type($dir, $_FILES['photo_upload']['name'])) {
                 if (empty($_POST['photo_no_resize'])) {
                     $resizePicture->resize_picture($dir, $_FILES['photo_upload']['name']); // resize only big image files
