@@ -2708,6 +2708,11 @@ class EditorModel extends AdminBaseModel
                     . __('Photo upload failed') . ': ' . htmlspecialchars($upload_reason, ENT_QUOTES, 'UTF-8')
                     . '</div>';
             } elseif ($resizePicture->check_media_type($dir, $_FILES['photo_upload']['name'])) {
+                if (!extension_loaded('imagick') && !extension_loaded('gd')) {
+                    echo '<div class="alert alert-warning" role="alert">'
+                        . __('Image uploaded, but it could not be resized and no thumbnail was created, because the Imagick and GD extensions are missing on the server.')
+                        . '</div>';
+                }
                 if (empty($_POST['photo_no_resize'])) {
                     $resizePicture->resize_picture($dir, $_FILES['photo_upload']['name']); // resize only big image files
                 }
