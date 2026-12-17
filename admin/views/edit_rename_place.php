@@ -390,7 +390,7 @@ $geocode_sec_r      = $geocode_secs % 60;
 
     <!-- Bottom note -->
     <p class="text-muted small mt-4 border-top pt-2">
-        <?= $HtmlEscaper->escHtml(__('Map provider and API keys are configured in Control › World map.')); ?>
+        <?= $HtmlEscaper->escHtml(__('Map provider and API keys are configured in Editor › World map.')); ?>
     </p>
 </div>
 
