@@ -1237,6 +1237,13 @@ class EditorEvent
                         </div>
 
                         <div class="col-md-auto">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="photo_no_resize" id="photo_no_resize" value="1">
+                                <label class="form-check-label" for="photo_no_resize"><?= __('Do not resize (not recommended)'); ?></label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-auto">
                             <select size="1" name="select_media_folder" class="form-select form-select-sm">
                                 <option value=""><?= __('Main media folder'); ?></option>
                                 <?php

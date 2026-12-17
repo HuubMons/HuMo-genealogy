@@ -2691,7 +2691,9 @@ class EditorModel extends AdminBaseModel
             if (!move_uploaded_file($_FILES['photo_upload']['tmp_name'], $picture_original)) {
                 echo __('Photo upload failed, check folder rights');
             } elseif ($resizePicture->check_media_type($dir, $_FILES['photo_upload']['name'])) {
-                $resizePicture->resize_picture($dir, $_FILES['photo_upload']['name']); // resize only big image files to H=1080px
+                if (empty($_POST['photo_no_resize'])) {
+                    $resizePicture->resize_picture($dir, $_FILES['photo_upload']['name']); // resize only big image files
+                }
                 $resizePicture->create_thumbnail($dir, $_FILES['photo_upload']['name']);
                 // *** Add picture to array ***
                 $picture_array[] = $_FILES['photo_upload']['name'];
