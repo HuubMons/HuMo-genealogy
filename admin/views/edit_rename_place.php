@@ -414,15 +414,33 @@ $geocode_sec_r      = $geocode_secs % 60;
 
 <script>
     // *** Filter places dropdown ***
+    // Safari ignores display:none on <option> elements, so we rebuild the list instead.
+    var allPlaceOptions = (function() {
+        var sel = document.getElementById('place_select');
+        var list = [];
+        for (var i = 0; i < sel.options.length; i++) {
+            var o = sel.options[i];
+            list.push({ value: o.value, text: o.text, unused: o.getAttribute('data-unused') === '1' });
+        }
+        return list;
+    })();
+
     function applyPlaceFilter() {
         var filter = document.getElementById('place_filter').value.toLowerCase();
         var unusedOnly = document.getElementById('place_unused_only').checked;
-        var opts = document.getElementById('place_select').options;
-        for (var i = 0; i < opts.length; i++) {
-            var matchesText = opts[i].text.toLowerCase().indexOf(filter) !== -1;
-            var matchesUnused = !unusedOnly || opts[i].getAttribute('data-unused') === '1';
-            opts[i].style.display = (opts[i].value === '' || (matchesText && matchesUnused)) ? '' : 'none';
-        }
+        var sel = document.getElementById('place_select');
+        var currentVal = sel.value;
+        sel.innerHTML = '';
+        allPlaceOptions.forEach(function(o) {
+            if (o.value === '') { sel.appendChild(new Option('', '')); return; }
+            var matchesText = o.text.toLowerCase().indexOf(filter) !== -1;
+            var matchesUnused = !unusedOnly || o.unused;
+            if (matchesText && matchesUnused) {
+                var opt = new Option(o.text, o.value);
+                if (o.value === currentVal) opt.selected = true;
+                sel.appendChild(opt);
+            }
+        });
     }
     document.getElementById('place_filter').addEventListener('input', applyPlaceFilter);
     document.getElementById('place_unused_only').addEventListener('change', applyPlaceFilter);
