@@ -21,3 +21,4 @@
 - Fix HTML codes shown after GEDCOM upload (#175).
 - Fix undefined bk_names key in PDF person data (#165).
 - It wasn't possible to show single persons (without family).
+- Fix missing comma between residences with sources in PDF export (#129).

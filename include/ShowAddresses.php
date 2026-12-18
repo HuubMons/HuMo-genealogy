@@ -269,15 +269,15 @@ class ShowAddresses
                     $templ_person["address_source" . $address_nr] = $source_array['text'];
                     // *** Extra item, so it's possible to add a comma or space ***
                     if ($templ_person["address_source" . $address_nr] != '') {
-                        $templ_person["address_add"] = '';
-                        $temp = "address_add";
+                        $templ_person["address_add" . $address_nr] = '';
+                        $temp = "address_add" . $address_nr;
                     }
                 }
                 if ($connect_kind == 'family') {
                     $templ_relation["address_source" . $address_nr] = $source_array['text'];
                     // *** Extra item, so it's possible to add a comma or space ***
-                    $templ_relation["address_add"] = '';
-                    $temp = "address_add";
+                    $templ_relation["address_add" . $address_nr] = '';
+                    $temp = "address_add" . $address_nr;
                 }
                 $text .= $source_array['text'];
             }
@@ -295,16 +295,16 @@ class ShowAddresses
 
                     // *** Extra item, so it's possible to add a comma or space ***
                     if ($templ_person["address_source" . $address_nr] != '') {
-                        $templ_person["address_add"] = '';
-                        $temp = "address_add";
+                        $templ_person["address_add" . $address_nr] = '';
+                        $temp = "address_add" . $address_nr;
                     }
                 }
                 if ($connect_kind == 'family') {
                     $templ_relation["address_source" . $address_nr] = $source_array['text'];
 
                     // *** Extra item, so it's possible to add a comma or space ***
-                    $templ_relation["address_add"] = '';
-                    $temp = "address_add";
+                    $templ_relation["address_add" . $address_nr] = '';
+                    $temp = "address_add" . $address_nr;
                 }
                 $text .= $source_array['text'];
             }
