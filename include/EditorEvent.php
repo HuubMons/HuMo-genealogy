@@ -1219,7 +1219,21 @@ class EditorEvent
 
         if ($event_kind == 'picture' || $event_kind == 'marriage_picture' || $event_kind == 'source_picture') {
             // get subfolders of media dir 
-            $subfolders = glob('../' . $tree_pict_path . '[^.]*', GLOB_ONLYDIR);
+            // Use opendir instead of glob, like thumbs.php and editor_media_select.php:
+            // glob can be blocked on some servers, and it finds nothing when the
+            // media path does not end with a slash.
+            $subfolders = array();
+            $media_dir = '../' . rtrim((string)($tree_pict_path ?? ''), '/') . '/';
+            if (!empty($tree_pict_path) && is_dir($media_dir)) {
+                $dh = opendir($media_dir);
+                while (false !== ($filename = readdir($dh))) {
+                    if ($filename !== '.' && $filename !== '..' && substr($filename, 0, 1) !== '.' && is_dir($media_dir . $filename)) {
+                        $subfolders[] = $media_dir . $filename;
+                    }
+                }
+                closedir($dh);
+                sort($subfolders);
+            }
             $ignore = array('cms', 'slideshow', 'thumbs');
             // *** Upload image ***
         ?>

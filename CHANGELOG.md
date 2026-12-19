@@ -23,3 +23,4 @@
 - It wasn't possible to show single persons (without family).
 - Fix missing comma between residences with sources in PDF export (#129).
 - Fix PHP warnings in descendant chart with incomplete data, filling the error log (#135).
+- Fix subfolder selection when uploading media on servers where glob() is blocked (#135).
