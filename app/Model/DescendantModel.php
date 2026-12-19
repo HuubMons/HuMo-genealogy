@@ -481,9 +481,9 @@ class DescendantModel extends FamilyModel
                                 $countdna = 0;
                                 foreach ($children as $child) {
                                     $childDb = $this->db_functions->get_person_with_id($child->person_id);
-                                    if ($dna == "ydna" and $childDb->pers_sexe == "M" and $genarray[$arraynr]["sex"] == "m" and $genarray[$arraynr]["dna"] == 1) {
+                                    if ($dna == "ydna" and $childDb->pers_sexe == "M" and ($genarray[$arraynr]["sex"] ?? '') == "m" and ($genarray[$arraynr]["dna"] ?? 'no') == 1) {
                                         $countdna++;
-                                    } elseif ($dna == "mtdna" and $genarray[$arraynr]["sex"] == "v" and $genarray[$arraynr]["dna"] == 1) {
+                                    } elseif ($dna == "mtdna" and ($genarray[$arraynr]["sex"] ?? '') == "v" and ($genarray[$arraynr]["dna"] ?? 'no') == 1) {
                                         $countdna++;
                                     }
                                 }
@@ -498,10 +498,10 @@ class DescendantModel extends FamilyModel
                                 $place = $lst_in_array + $chdn_in_gen;
 
                                 //if (isset($genarray[$arraynr]["sex"]) AND isset($genarray[$arraynr]["dna"] )){
-                                if (($dna == "ydnamark" || $dna == "ydna") && $childDb->pers_sexe == "M" && $genarray[$arraynr]["sex"] == "m" && $genarray[$arraynr]["dna"] == 1
+                                if (($dna == "ydnamark" || $dna == "ydna") && $childDb->pers_sexe == "M" && ($genarray[$arraynr]["sex"] ?? '') == "m" && ($genarray[$arraynr]["dna"] ?? 'no') == 1
                                 ) {
                                     $genarray[$place]["dna"] = 1;
-                                } elseif (($dna == "mtdnamark" || $dna == "mtdna") && $genarray[$arraynr]["sex"] == "v" && $genarray[$arraynr]["dna"] == 1) {
+                                } elseif (($dna == "mtdnamark" || $dna == "mtdna") && ($genarray[$arraynr]["sex"] ?? '') == "v" && ($genarray[$arraynr]["dna"] ?? 'no') == 1) {
                                     $genarray[$place]["dna"] = 1;
                                 } elseif ($dna == "ydna" || $dna == "mtdna") {
                                     continue;
@@ -635,6 +635,15 @@ class DescendantModel extends FamilyModel
         $direction = $this->getDirection();
 
         $chosengenanc = $this->getChosengenanc();
+
+        // *** Fill defaults, so incomplete rows (e.g. from bot requests) give no warnings ***
+        foreach ($genarray as $key => $row) {
+            $genarray[$key] = $row + array(
+                "gen" => 0, "par" => -1, "chd" => 0, "nrc" => 0, "2nd" => 0,
+                "posx" => 0, "posy" => 0, "fst" => 0, "lst" => 0,
+                "sex" => '', "dna" => 'no', "non" => 1,
+            );
+        }
 
         if ($direction == 0) {
             // if vertical
@@ -891,7 +900,7 @@ class DescendantModel extends FamilyModel
             $distance = $genarray[$i]["posx"] - $tempx;
 
             $n = $i + 1;
-            while ($genarray[$n]["gen"] == $genarray[$n - 1]["gen"]) {
+            while (isset($genarray[$n]["gen"], $genarray[$n - 1]["gen"]) && $genarray[$n]["gen"] == $genarray[$n - 1]["gen"]) {
                 //while(isset($genarray[$n]["gen"]) AND $genarray[$n]["gen"] == $genarray[$n-1]["gen"]) {
                 if (isset($genarray[$n]["fst"]) && isset($genarray[$n]["lst"])) {
                     $tempx = $genarray[$n]["posx"];
@@ -930,7 +939,9 @@ class DescendantModel extends FamilyModel
             // if horizontal
             $par = $genarray[$i]["par"];
             $tempx = $genarray[$i]["posy"];
-            $genarray[$i]["posy"] = ($genarray[$i]["fst"] + $genarray[$i]["lst"]) / 2;
+            if (isset($genarray[$i]["fst"], $genarray[$i]["lst"])) {
+                $genarray[$i]["posy"] = ($genarray[$i]["fst"] + $genarray[$i]["lst"]) / 2;
+            }
 
             if ($genarray[$i]["gen"] != 0) {
                 $q = $i;
@@ -947,7 +958,7 @@ class DescendantModel extends FamilyModel
             $distance = $genarray[$i]["posy"] - $tempx;
 
             $n = $i + 1;
-            while ($genarray[$n]["gen"] == $genarray[$n - 1]["gen"]) {
+            while (isset($genarray[$n]["gen"], $genarray[$n - 1]["gen"]) && $genarray[$n]["gen"] == $genarray[$n - 1]["gen"]) {
                 if (isset($genarray[$n]["fst"]) && isset($genarray[$n]["lst"])) {
                     $tempx = $genarray[$n]["posy"];
                     $genarray[$n]["posy"] = ($genarray[$n]["fst"] + $genarray[$n]["lst"]) / 2;

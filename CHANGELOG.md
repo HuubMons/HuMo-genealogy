@@ -22,3 +22,4 @@
 - Fix undefined bk_names key in PDF person data (#165).
 - It wasn't possible to show single persons (without family).
 - Fix missing comma between residences with sources in PDF export (#129).
+- Fix PHP warnings in descendant chart with incomplete data, filling the error log (#135).

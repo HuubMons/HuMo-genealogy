@@ -315,7 +315,7 @@ for ($w = 0; $w < count($genarray); $w++) {
     //echo '<div style="position:absolute; background-color:'.$bkcolor.';height:'.$data["vsize"].'px; width:'.$data["hsize"].'px; border:1px brown solid; left:'.$xvalue.'px; top:'.$yvalue.'px">';
 
     $bkgr = "";
-    if (isset($data["dna"]) && ($data["dna"] == "ydnamark" || $data["dna"] == "mtdnamark" || $data["dna"] == "ydna" || $data["dna"] == "mtdna") && $genarray[$w]["dna"] == 1) {
+    if (isset($data["dna"]) && ($data["dna"] == "ydnamark" || $data["dna"] == "mtdnamark" || $data["dna"] == "ydna" || $data["dna"] == "mtdna") && isset($genarray[$w]["dna"]) && $genarray[$w]["dna"] == 1) {
         $bkgr = "border:3px solid #999999;background-color:" . $backgr_col . ";";
         if (isset($genarray[$w]["gednr"]) && $genarray[$w]["gednr"] == $data["base_person_gednr"]) {
             // base person
