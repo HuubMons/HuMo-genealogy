@@ -367,7 +367,7 @@ for ($w = 0; $w < count($genarray); $w++) {
                             //if ($man->pers_death_date OR $man->pers_death_place){
                             if ($man->pers_death_date) {
                                 //$replacement_text.= '<br>'.__('&#134;').$directionMarkers->dirmark1.' '.$datePlace->date_place($man->pers_death_date,$man->pers_death_place);
-                                $replacement_text .= '<br>' . $htmlEscaper->escHtml(__('&#134;')) . $directionMarkers->dirmark1 . ' ' . $htmlEscaper->escHtmlDecoded($datePlace->date_place($man->pers_death_date, ''));
+                                $replacement_text .= '<br>' . $htmlEscaper->escHtmlDecoded(__('&#134;')) . $directionMarkers->dirmark1 . ' ' . $htmlEscaper->escHtmlDecoded($datePlace->date_place($man->pers_death_date, ''));
                             }
                             //elseif ($man->pers_buried_date OR $man->pers_buried_place){
                             elseif ($man->pers_buried_date) {
@@ -387,7 +387,7 @@ for ($w = 0; $w < count($genarray); $w++) {
                                     $replacement_text .= '<br>' . $htmlEscaper->escHtml(__('X'));
                                 } else {
                                     // *** Relation ***
-                                    $replacement_text .= '<br>' . $htmlEscaper->escHtml(__('&amp;'));
+                                    $replacement_text .= '<br>' . $htmlEscaper->escHtmlDecoded(__('&amp;'));
                                 }
 
                                 if ($ownfam->fam_marr_date) {
