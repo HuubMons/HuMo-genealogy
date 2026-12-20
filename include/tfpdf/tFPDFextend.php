@@ -1042,7 +1042,7 @@ class tFPDFextend extends tFPDF
                     }
                     if ($footnote_suffix) {
                         $this->SetTextColor(0);
-                        $this->Write(6, $footnote_suffix);
+                        $this->Write(6, $footnote_suffix . (str_contains(',;', $footnote_suffix) ? ' ' : ''));
                     }
                 } else {
                     // "manual" source list as regular non-clickable text
