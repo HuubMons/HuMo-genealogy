@@ -11,14 +11,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (event.pointerType !== 'mouse' || event.button !== 0) return;
             if (event.target.closest('input, select, textarea, button, label')) return;
             // Links may start a drag too; a short click still opens the person.
-            event.preventDefault();
             dragging = true;
             moved = false;
             startX = lastX = event.clientX;
             startY = lastY = event.clientY;
             startScrollX = chart.scrollLeft;
             startScrollY = chart.scrollTop;
-            chart.setPointerCapture(event.pointerId);
         });
 
         chart.addEventListener('pointermove', function (event) {
@@ -27,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const dy = event.clientY - startY;
             if (!moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
             moved = true;
+            chart.setPointerCapture(event.pointerId);
             chart.style.cursor = 'grabbing';
             // Scroll the chart itself if it can, otherwise the page.
             if (chart.scrollWidth > chart.clientWidth) chart.scrollLeft = startScrollX - dx;
