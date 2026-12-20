@@ -25,5 +25,4 @@
 - Fix PHP warnings in descendant chart with incomplete data, filling the error log (#135).
 - Fix subfolder selection when uploading media on servers where glob() is blocked (#135).
 - Show source details (bronvermelding) also with "Show source", not only as footnote (#134).
-- Drag descendant, ancestor and hourglass charts with the mouse, based on wiggal's idea (#102).
 - Fix dagger and ampersand shown as HTML codes in descendant chart boxes.

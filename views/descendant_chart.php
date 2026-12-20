@@ -277,8 +277,7 @@ if ($hourglass === false) {
         </style>
     <?php
     $direction = in_array($directionMarkers->rtlmarker, ['ltr', 'rtl'], true) ? $directionMarkers->rtlmarker : 'ltr';
-    echo '<div id="descendant-chart" class="wrapper chart-dragscroll" style="direction:' . $direction . ';">';
-    echo '<script src="assets/js/chart_dragscroll.js?v=2"></script>';
+    echo '<div id="descendant-chart" class="wrapper" style="direction:' . $direction . ';">';
 
 }
 

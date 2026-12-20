@@ -208,8 +208,7 @@ $path_tmp .= "main_person=" . rawurlencode((string) $data["main_person"]) . '&am
     echo '<style type="text/css">
 #hourglass-chart { position:relative; width:auto; height:' . $div_hi . 'px; overflow: auto; overflow-y: hidden; }
 </style>';
-    echo '<div id="hourglass-chart" class="chart-dragscroll">';
-    echo '<script src="assets/js/chart_dragscroll.js?v=2"></script>';
+    echo '<div id="hourglass-chart" >';
 
     // *** Print the ancestor chart ***
     $left = 10;
