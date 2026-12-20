@@ -4,16 +4,18 @@
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.chart-dragscroll').forEach(function (chart) {
         chart.style.cursor = 'grab';
-        let startX = 0, startY = 0, startScrollX = 0, startScrollY = 0;
+        let startX = 0, startY = 0, lastX = 0, lastY = 0, startScrollX = 0, startScrollY = 0;
         let dragging = false, moved = false;
 
         chart.addEventListener('pointerdown', function (event) {
             if (event.pointerType !== 'mouse' || event.button !== 0) return;
-            if (event.target.closest('a, input, select, textarea, button, label')) return;
+            if (event.target.closest('input, select, textarea, button, label')) return;
+            // Links may start a drag too; a short click still opens the person.
+            event.preventDefault();
             dragging = true;
             moved = false;
-            startX = event.clientX;
-            startY = event.clientY;
+            startX = lastX = event.clientX;
+            startY = lastY = event.clientY;
             startScrollX = chart.scrollLeft;
             startScrollY = chart.scrollTop;
             chart.setPointerCapture(event.pointerId);
@@ -28,9 +30,11 @@ document.addEventListener('DOMContentLoaded', function () {
             chart.style.cursor = 'grabbing';
             // Scroll the chart itself if it can, otherwise the page.
             if (chart.scrollWidth > chart.clientWidth) chart.scrollLeft = startScrollX - dx;
-            else window.scrollBy(-event.movementX, 0);
+            else window.scrollBy(lastX - event.clientX, 0);
             if (chart.scrollHeight > chart.clientHeight) chart.scrollTop = startScrollY - dy;
-            else window.scrollBy(0, -event.movementY);
+            else window.scrollBy(0, lastY - event.clientY);
+            lastX = event.clientX;
+            lastY = event.clientY;
             event.preventDefault();
         });
 
@@ -40,6 +44,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         chart.addEventListener('pointerup', stop);
         chart.addEventListener('pointercancel', stop);
+
+        // No native drag ghost (red circle) or text selection while dragging.
+        chart.addEventListener('dragstart', function (event) { event.preventDefault(); });
 
         // A drag must not end as a click on a person.
         chart.addEventListener('click', function (event) {
