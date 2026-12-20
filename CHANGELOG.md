@@ -24,3 +24,4 @@
 - Fix missing comma between residences with sources in PDF export (#129).
 - Fix PHP warnings in descendant chart with incomplete data, filling the error log (#135).
 - Fix subfolder selection when uploading media on servers where glob() is blocked (#135).
+- Show source details (bronvermelding) also with "Show source", not only as footnote (#134).

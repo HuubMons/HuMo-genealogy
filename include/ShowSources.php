@@ -234,62 +234,7 @@ class ShowSources
                     }
                     $source_array['text'] .= ' [<a href="' . str_replace("&", "&amp;", $_SERVER['REQUEST_URI']) . '#source_ref' . $j2 . '">' . $rtf_text . $j2 . '</a>]';
 
-                    // *** Show source citation ***
-                    if ($connectDb->connect_role || $connectDb->connect_page || (isset($sourceDb->source_repo_page) && $sourceDb->source_repo_page) || $connectDb->connect_date || $connectDb->connect_place || $connectDb->connect_text) {
-                        $source_array['text'] .= ' <small>' . __('Source citation') . '</small>: ';
-                        $startCitation = false;
-                    }
-
-                    if ($connectDb->connect_date || $connectDb->connect_place) {
-                        if (!$startCitation) {
-                            $startCitation = true;
-                        } else {
-                            $source_array['text'] .= ', ';
-                        }
-
-                        $source_array['text'] .= '<small>' . $datePlace->date_place($connectDb->connect_date, $connectDb->connect_place) . "</small>";
-                    }
-
-                    // *** Show extra source text ***
-                    if ($connectDb->connect_text) {
-                        if (!$startCitation) {
-                            $startCitation = true;
-                        } else {
-                            $source_array['text'] .= ', ';
-                        }
-
-                        //$source_array['text'] .= '<small><b>' . __('extra text') . ':</b> ' . nl2br($connectDb->connect_text) . '</small>';
-                        $source_array['text'] .= '<small><i>' . nl2br($connectDb->connect_text) . '</i></small>';
-                    }
-
-                    // *** Source role ***
-                    if ($connectDb->connect_role) {
-                        if (!$startCitation) {
-                            $startCitation = true;
-                        } else {
-                            $source_array['text'] .= ', ';
-                        }
-                        $source_array['text'] .= '<small><b>' . __('role') . '</b>: ' . $connectDb->connect_role . '</small>';
-                    }
-
-                    // *** Source page (connection table) ***
-                    if ($connectDb->connect_page) {
-                        if (!$startCitation) {
-                            $startCitation = true;
-                        } else {
-                            $source_array['text'] .= ', ';
-                        }
-                        $source_array['text'] .= '<small><b>' . __('page') . '</b>: ' . $connectDb->connect_page . '</small>';
-                    }
-                    // *** Page by source ***
-                    if (isset($sourceDb->source_repo_page) && $sourceDb->source_repo_page) {
-                        if (!$startCitation) {
-                            $startCitation = true;
-                        } else {
-                            $source_array['text'] .= ', ';
-                        }
-                        $source_array['text'] .= '<small><b>' . __('page') . '</b>: ' . $sourceDb->source_repo_page . '</small>';
-                    }
+                    $source_array['text'] .= $this->show_source_details($connectDb, $sourceDb ?? null);
                 } else {
                     // *** Link to shared source ***
                     if ($connectDb->connect_source_id && $source_status === 'publish') {
@@ -377,12 +322,6 @@ class ShowSources
                             $source_array['text'] .= ' ' . $processText->process_text($sourceDb->source_text);
                         }
 
-                        // *** Added june 2023, also show page info ***
-                        // *** Source page (connection table) ***
-                        if ($connectDb->connect_page) {
-                            $source_array['text'] .= ' (' . $connectDb->connect_page . ')';
-                        }
-
                         // *** User group option to only show title of source ***
                         if ($user['group_sources'] != 't') {
                             // *** Show own code if there are no footnotes ***
@@ -401,11 +340,10 @@ class ShowSources
                         }
                     }
 
-                    // *** Show (extra) source text ***
-                    // TODO: show citation here?
-                    //if ($connectDb->connect_text && $source_status === 'publish') {
-                    //    $source_array['text'] .= ', ' . __('source text') . ': ' . nl2br($connectDb->connect_text);
-                    //}
+                    // *** Show source details, also with "Show source" ***
+                    if ($source_status === 'publish') {
+                        $source_array['text'] .= $this->show_source_details($connectDb, $sourceDb ?? null);
+                    }
 
                     // *** Show picture by source ***
                     $showMedia = new ShowMedia;
@@ -422,5 +360,69 @@ class ShowSources
         } else {
             return '';
         }
+    }
+
+    // *** Source details (bronvermelding): date/place, extra text, role and page ***
+    private function show_source_details($connectDb, $sourceDb): string
+    {
+        $datePlace = new DatePlace();
+        $text = '';
+        // *** Show source details ***
+        if ($connectDb->connect_role || $connectDb->connect_page || (isset($sourceDb->source_repo_page) && $sourceDb->source_repo_page) || $connectDb->connect_date || $connectDb->connect_place || $connectDb->connect_text) {
+            $text .= ' <small>' . __('Source citation') . '</small>: ';
+            $startDetails = false;
+        }
+
+        if ($connectDb->connect_date || $connectDb->connect_place) {
+            if (!$startDetails) {
+                $startDetails = true;
+            } else {
+                $text .= ', ';
+            }
+
+            $text .= '<small>' . $datePlace->date_place($connectDb->connect_date, $connectDb->connect_place) . "</small>";
+        }
+
+        // *** Show extra source text ***
+        if ($connectDb->connect_text) {
+            if (!$startDetails) {
+                $startDetails = true;
+            } else {
+                $text .= ', ';
+            }
+
+            //$text .= '<small><b>' . __('extra text') . ':</b> ' . nl2br($connectDb->connect_text) . '</small>';
+            $text .= '<small><i>' . nl2br($connectDb->connect_text) . '</i></small>';
+        }
+
+        // *** Source role ***
+        if ($connectDb->connect_role) {
+            if (!$startDetails) {
+                $startDetails = true;
+            } else {
+                $text .= ', ';
+            }
+            $text .= '<small><b>' . __('role') . '</b>: ' . $connectDb->connect_role . '</small>';
+        }
+
+        // *** Source page (connection table) ***
+        if ($connectDb->connect_page) {
+            if (!$startDetails) {
+                $startDetails = true;
+            } else {
+                $text .= ', ';
+            }
+            $text .= '<small><b>' . __('page') . '</b>: ' . $connectDb->connect_page . '</small>';
+        }
+        // *** Page by source ***
+        if (isset($sourceDb->source_repo_page) && $sourceDb->source_repo_page) {
+            if (!$startDetails) {
+                $startDetails = true;
+            } else {
+                $text .= ', ';
+            }
+            $text .= '<small><b>' . __('page') . '</b>: ' . $sourceDb->source_repo_page . '</small>';
+        }
+        return $text;
     }
 }
