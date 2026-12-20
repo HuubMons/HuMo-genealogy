@@ -967,7 +967,7 @@ class tFPDFextend extends tFPDF
                     $this->SetTextColor(0);
 
                     // *** Show source details (bronvermelding) ***
-                    if (($pdf_source_array['connect_role'][$detail_id] ?? '') || ($pdf_source_array['connect_page'][$detail_id] ?? '') || (isset(($pdf_source_array['source_repo_page'][$detail_id] ?? '')) && ($pdf_source_array['source_repo_page'][$detail_id] ?? '')) || ($pdf_source_array['connect_text'][$detail_id] ?? '') || ($pdf_source_array['connect_date_place'][$detail_id] ?? '')) {
+                    if (($pdf_source_array['connect_role'][$detail_id] ?? '') || ($pdf_source_array['connect_page'][$detail_id] ?? '') || ($pdf_source_array['source_repo_page'][$detail_id] ?? '') || ($pdf_source_array['connect_text'][$detail_id] ?? '') || ($pdf_source_array['connect_date_place'][$detail_id] ?? '')) {
                         $startDetails = true;
                         $this->SetFont($this->pdf_font, '', 10);
                         $this->Write(6, ' ' . __('Source citation') . ': ');
@@ -1027,7 +1027,7 @@ class tFPDFextend extends tFPDF
                     }
 
                     // Page by source
-                    if (isset(($pdf_source_array['source_repo_page'][$detail_id] ?? '')) && ($pdf_source_array['source_repo_page'][$detail_id] ?? '')) {
+                    if ($pdf_source_array['source_repo_page'][$detail_id] ?? '') {
                         if (!$startDetails) {
                             $startDetails = true;
                         } else {
