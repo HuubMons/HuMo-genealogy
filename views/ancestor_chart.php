@@ -43,7 +43,7 @@ include __DIR__ . '/partial/ancestor_header.php';
 ?>
 
 <div class="container-xl chart-dragscroll" style="height: 1000px; width:1000px;">
-<script src="assets/js/chart_dragscroll.js"></script>
+<script src="assets/js/chart_dragscroll.js?v=2"></script>
     <!-- First column name -->
     <!-- No _ character allowed in name of CSS class because of javascript -->
     <div class="ancestorName <?= $data["sexe"][1] == 'M' ? 'box_man' : 'box_woman'; ?>" align="left" style="top: <?= $column1_top; ?>px; left: <?= $column1_left; ?>px; height: 80px; width:200px;">

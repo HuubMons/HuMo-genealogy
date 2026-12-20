@@ -34,9 +34,9 @@ document.addEventListener('DOMContentLoaded', function () {
             const canScrollX = (style.overflowX === 'auto' || style.overflowX === 'scroll') && chart.scrollWidth > chart.clientWidth;
             const canScrollY = (style.overflowY === 'auto' || style.overflowY === 'scroll') && chart.scrollHeight > chart.clientHeight;
             if (canScrollX) chart.scrollLeft = startScrollX - dx;
-            else window.scrollBy(lastX - event.clientX, 0);
+            else document.scrollingElement.scrollLeft += lastX - event.clientX;
             if (canScrollY) chart.scrollTop = startScrollY - dy;
-            else window.scrollBy(0, lastY - event.clientY);
+            else document.scrollingElement.scrollTop += lastY - event.clientY;
             lastX = event.clientX;
             lastY = event.clientY;
             event.preventDefault();
