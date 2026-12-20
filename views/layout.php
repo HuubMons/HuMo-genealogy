@@ -148,11 +148,23 @@ $menu_top = getActiveTopMenu($page);
 //  echo 'active';
 //}
 
-// *** Use your own favicon.ico in media folder ***
-if (file_exists('media/favicon.ico')) {
-    $faviconLink = $mediaPath->give_media_path("media/", "favicon.ico");
-} else {
-    $faviconLink = 'favicon.ico';
+// *** Use your own favicon in the media folder ***
+$faviconLink = 'favicon.ico';
+$faviconType = 'image/x-icon';
+$faviconFiles = [
+    'svg' => 'image/svg+xml',
+    'ico' => 'image/x-icon',
+    'png' => 'image/png',
+    'jpg' => 'image/jpeg',
+    'jpeg' => 'image/jpeg',
+];
+foreach ($faviconFiles as $faviconExtension => $faviconMimeType) {
+    $faviconFilename = 'favicon.' . $faviconExtension;
+    if (file_exists('media/' . $faviconFilename)) {
+        $faviconLink = $mediaPath->give_media_path("media/", $faviconFilename);
+        $faviconType = $faviconMimeType;
+        break;
+    }
 }
 
 // Show menu
@@ -241,7 +253,7 @@ if ($page == 'family') {
     <!-- TODO check print version -->
     <link href="css/print.css" rel="stylesheet" type="text/css" media="print">
 
-    <link rel="icon" href="<?= $HtmlEscaper->escHtml((string) $faviconLink); ?>" type="image/x-icon">
+    <link rel="icon" href="<?= $HtmlEscaper->escHtml((string) $faviconLink); ?>" type="<?= $HtmlEscaper->escHtml($faviconType); ?>">
 
     <?php
     /**

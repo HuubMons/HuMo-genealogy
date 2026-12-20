@@ -106,7 +106,7 @@ foreach (timezone_identifiers_list() as $key => $zone) {
         <div class="row">
             <div class="col-md-4"></div>
             <div class="col-md-auto">
-                <label for="formFile" class="form-label"><?= sprintf(__('Upload favicon.ico file. File size max: %1$d kB.'), '100'); ?></label>
+                <label for="formFile" class="form-label"><?= sprintf(__('Upload favicon (.ico, .svg, .png, .jpg or .jpeg). File size max: %1$d kB.'), '100'); ?></label>
             </div>
         </div>
 

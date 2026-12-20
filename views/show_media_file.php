@@ -90,8 +90,9 @@ if (isset($_GET['page']) && $_GET['page'] == 'show_media_file' && isset($_GET['m
         }
     }
 
-    // In this if we make exception for favicon.ico, logo.png and logo.jpg which must be served always
-    if ($file_allowed || ($media_filename == 'logo.png' || $media_filename == 'logo.jpg' || $media_filename == 'favicon.ico')) {
+    // Public exceptions for the site's favicon and logo.
+    $public_media_files = ['logo.png', 'logo.jpg', 'favicon.ico', 'favicon.svg', 'favicon.png', 'favicon.jpg', 'favicon.jpeg'];
+    if ($file_allowed || in_array($media_filename, $public_media_files, true)) {
         if (file_exists($media_dir . $media_filename)) {
             // We check what content type is file to put header
             $content_type_header = mime_content_type($media_dir . $media_filename);

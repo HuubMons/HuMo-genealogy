@@ -366,12 +366,25 @@ if (isset($_SESSION['current_ip_address']) == FALSE) {
     $_SESSION['current_ip_address'] = $visitor_ip;
 }
 
-// *** Use your own favicon.ico in media folder ***
-if (file_exists('../media/favicon.ico')) {
-    $favicon = '<link href="' . $htmlEscaper->escHtml('../' . $mediaPath->give_media_path("media/", "favicon.ico")) . '" rel="shortcut icon" type="image/x-icon">';
-} else {
-    $favicon = '<link href="../favicon.ico" rel="shortcut icon" type="image/x-icon">';
+// *** Use your own favicon in the media folder ***
+$faviconLink = '../favicon.ico';
+$faviconType = 'image/x-icon';
+$faviconFiles = [
+    'svg' => 'image/svg+xml',
+    'ico' => 'image/x-icon',
+    'png' => 'image/png',
+    'jpg' => 'image/jpeg',
+    'jpeg' => 'image/jpeg',
+];
+foreach ($faviconFiles as $faviconExtension => $faviconMimeType) {
+    $faviconFilename = 'favicon.' . $faviconExtension;
+    if (file_exists('../media/' . $faviconFilename)) {
+        $faviconLink = '../' . $mediaPath->give_media_path("media/", $faviconFilename);
+        $faviconType = $faviconMimeType;
+        break;
+    }
 }
+$favicon = '<link href="' . $htmlEscaper->escHtml($faviconLink) . '" rel="shortcut icon" type="' . $htmlEscaper->escHtml($faviconType) . '">';
 ?>
 
 <!DOCTYPE html>
