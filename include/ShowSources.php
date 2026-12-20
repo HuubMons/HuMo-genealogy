@@ -55,6 +55,7 @@ class ShowSources
             foreach ($connect_sql as $connectDb) {
                 // *** Get shared source, and check for restriction (in source and user group) ***
                 $source_status = 'publish';
+                $sourceDb = null;
                 if ($connectDb->connect_source_id) {
                     $sourceDb = $db_functions->get_source($connectDb->connect_source_id);
                     if ($user['group_show_restricted_source'] == 'n' && $sourceDb->source_status == 'restricted') {
@@ -66,15 +67,9 @@ class ShowSources
                 if ($screen_mode == 'PDF' && $source_status === 'publish') {
                     // *** Show sources as footnotes ***
                     if (!isset($source_footnotes) && $validateGedcomber->validate($connectDb->connect_source_id)) {
-                        $source_footnotes[] = $sourceDb->source_id;
+                        $source_footnotes[] = $sourceDb->source_id ?? 0;
                         $pdf_footnotes[] = $pdf->AddLink();
                         $pdf_source[$connectDb->connect_source_id] = $connectDb->connect_source_id;
-
-                        $pdf_source_array['connect_role'][] = $connectDb->connect_role;
-                        $pdf_source_array['connect_page'][] = $connectDb->connect_page;
-                        $pdf_source_array['source_repo_page'][] = $sourceDb->source_repo_page;
-                        $pdf_source_array['connect_text'][] = $connectDb->connect_text;
-                        $pdf_source_array['connect_date_place'][] = $datePlace->date_place($connectDb->connect_date, $connectDb->connect_place);
                     }
 
                     // *** Show text "Source by person/Sources by person" ***
@@ -91,32 +86,33 @@ class ShowSources
                     }
 
                     // *** Check if source is allready listed in the sourcelist ***
-                    if (!in_array($sourceDb->source_id, $source_footnotes) && $validateGedcomber->validate($connectDb->connect_source_id)) {
+                    if (!in_array($sourceDb->source_id ?? 0, $source_footnotes) && $validateGedcomber->validate($connectDb->connect_source_id)) {
                         // *** Add source in sourcelist ***
                         $pdf_source[$connectDb->connect_source_id] = $connectDb->connect_source_id;
                         $pdf_footnotes[] = $pdf->AddLink();
-                        $source_footnotes[] = $sourceDb->source_id;
-
-                        $pdf_source_array['connect_role'][] = $connectDb->connect_role;
-                        $pdf_source_array['connect_page'][] = $connectDb->connect_page;
-                        $pdf_source_array['source_repo_page'][] = $sourceDb->source_repo_page;
-                        $pdf_source_array['connect_text'][] = $connectDb->connect_text;
-                        $pdf_source_array['connect_date_place'][] = $datePlace->date_place($connectDb->connect_date, $connectDb->connect_place);
-
+                        $source_footnotes[] = $sourceDb->source_id ?? 0;
                         $j = array_key_last($source_footnotes);
                         $j++;
                     } else {
                         // *** Link to existing source ***
-                        $j = array_search($sourceDb->source_id, $source_footnotes);
+                        $j = array_search($sourceDb->source_id ?? 0, $source_footnotes);
                         $j++;
                     }
+
+                    // *** Source details belong to this connection, also when
+                    // the shared source is already in the source list ***
+                    $pdf_source_array['connect_role'][$connectDb->connect_id] = $connectDb->connect_role;
+                    $pdf_source_array['connect_page'][$connectDb->connect_id] = $connectDb->connect_page;
+                    $pdf_source_array['source_repo_page'][$connectDb->connect_id] = $sourceDb->source_repo_page ?? '';
+                    $pdf_source_array['connect_text'][$connectDb->connect_id] = $connectDb->connect_text;
+                    $pdf_source_array['connect_date_place'][$connectDb->connect_id] = $datePlace->date_place($connectDb->connect_date, $connectDb->connect_place);
 
                     // *** New source (in footnotes) ***
                     if ($data["source_presentation"] == 'footnote') {
                         if ($source_array['text']) {
                             $source_array['text'] .= '~';
                         }
-                        $source_array['text'] .= $j;
+                        $source_array['text'] .= $j . '-' . $connectDb->connect_id;
                     } else {
                         // *** Texts for all sources, except person_source and family_source ***
                         if ($connect_sub_kind != 'person_source' && $connect_sub_kind != 'family_source') {
@@ -129,16 +125,16 @@ class ShowSources
                             }
                         }
 
-                        if ($sourceDb->source_title) {
+                        if (!empty($sourceDb->source_title)) {
                             $source_array['text'] .= trim($sourceDb->source_title);
                         } else {
                             // *** Standard source without title ***
-                            $source_array['text'] .= $sourceDb->source_text;
+                            $source_array['text'] .= $sourceDb->source_text ?? '';
                         }
 
                         // *** User group option to only show title of source ***
                         if ($user['group_sources'] != 't') {
-                            if ($sourceDb->source_date or $sourceDb->source_place) {
+                            if (!empty($sourceDb->source_date) or !empty($sourceDb->source_place)) {
                                 $source_array['text'] .= " " . $datePlace->date_place($sourceDb->source_date, $sourceDb->source_place);
                             }
                         }
@@ -316,9 +312,9 @@ class ShowSources
                         }
 
                         //$source_array['text'].= ': ';
-                        if ($sourceDb->source_title) {
+                        if (!empty($sourceDb->source_title)) {
                             $source_array['text'] .= ' ' . trim($sourceDb->source_title);
-                        } elseif ($sourceDb->source_text) {
+                        } elseif (!empty($sourceDb->source_text)) {
                             $source_array['text'] .= ' ' . $processText->process_text($sourceDb->source_text);
                         }
 

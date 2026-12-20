@@ -26,3 +26,4 @@
 - Fix subfolder selection when uploading media on servers where glob() is blocked (#135).
 - Show source details (bronvermelding) also with "Show source", not only as footnote (#134).
 - Fix dagger and ampersand shown as HTML codes in descendant chart boxes.
+- Fix repeated source details in PDF export when a source is used more than once (#130).
