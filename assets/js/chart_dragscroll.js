@@ -27,10 +27,15 @@ document.addEventListener('DOMContentLoaded', function () {
             moved = true;
             chart.setPointerCapture(event.pointerId);
             chart.style.cursor = 'grabbing';
-            // Scroll the chart itself if it can, otherwise the page.
-            if (chart.scrollWidth > chart.clientWidth) chart.scrollLeft = startScrollX - dx;
+            // Scroll the chart itself if it really can (overflow auto/scroll),
+            // otherwise the page. A chart with overflow visible reports a
+            // large scrollWidth but does not scroll itself.
+            const style = getComputedStyle(chart);
+            const canScrollX = (style.overflowX === 'auto' || style.overflowX === 'scroll') && chart.scrollWidth > chart.clientWidth;
+            const canScrollY = (style.overflowY === 'auto' || style.overflowY === 'scroll') && chart.scrollHeight > chart.clientHeight;
+            if (canScrollX) chart.scrollLeft = startScrollX - dx;
             else window.scrollBy(lastX - event.clientX, 0);
-            if (chart.scrollHeight > chart.clientHeight) chart.scrollTop = startScrollY - dy;
+            if (canScrollY) chart.scrollTop = startScrollY - dy;
             else window.scrollBy(0, lastY - event.clientY);
             lastX = event.clientX;
             lastY = event.clientY;
