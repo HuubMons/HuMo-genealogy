@@ -267,9 +267,8 @@ if ($hourglass === false) {
         }
         ?>
 
-        <!-- TODO check div. It's too wide (is set in doublescroll script). Doublescroll isn't in use anymore. -->
         <style type="text/css">
-            #doublescroll {
+            #descendant-chart {
                 position: relative;
                 width: auto;
                 height: <?= $htmlEscaper->escHtml((string) (float) $the_height); ?>px;
@@ -278,13 +277,9 @@ if ($hourglass === false) {
         </style>
     <?php
     $direction = in_array($directionMarkers->rtlmarker, ['ltr', 'rtl'], true) ? $directionMarkers->rtlmarker : 'ltr';
-    echo '<div id="doublescroll" class="wrapper" style="direction:' . $direction . ';">';
+    echo '<div id="descendant-chart" class="wrapper chart-dragscroll" style="direction:' . $direction . ';">';
+    echo '<script src="assets/js/chart_dragscroll.js"></script>';
 
-    // Test bootstrap container
-    //echo '<div class="container-xxl overflow-auto">';
-    //echo '<div style="height:200px;"></div>';
-    //echo '<div class="container-md overflow-auto" style="z-index:10; top:300px;">';
-    //echo '<div class="container-xxl overflow-auto">';
 }
 
 // *** Also used for hourglass script.

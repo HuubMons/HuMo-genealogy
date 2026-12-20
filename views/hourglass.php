@@ -200,17 +200,16 @@ $path_tmp .= "main_person=" . rawurlencode((string) $data["main_person"]) . '&am
 
 <?php
 // Start DIV FOR IMAGE (to print image of chart with plotter) ^^^^^
-// following div gets width and length in imaging java function showimg() (at bottom) otherwise double scrollbars won't work.
+// following div gets width and length in imaging java function showimg() (at bottom).
 ?>
 <div id="png">
 
     <?php
-    // Start DIV FOR DOUBLESCROLL (horizontal scrollbars top and bottom ^^^^^^^^^^^^^^^^^^^^^^^
     echo '<style type="text/css">
-#doublescroll { position:relative; width:auto; height:' . $div_hi . 'px; overflow: auto; overflow-y: hidden; }
-#doublescroll p { margin: 0; padding: 1em; white-space: nowrap; }
+#hourglass-chart { position:relative; width:auto; height:' . $div_hi . 'px; overflow: auto; overflow-y: hidden; }
 </style>';
-    echo '<div id="doublescroll">';
+    echo '<div id="hourglass-chart" class="chart-dragscroll">';
+    echo '<script src="assets/js/chart_dragscroll.js"></script>';
 
     // *** Print the ancestor chart ***
     $left = 10;
