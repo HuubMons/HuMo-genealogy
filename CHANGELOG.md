@@ -6,6 +6,7 @@
 
 - In "Rename places" page: edit latitude, longitude, geocode and delete unused places (by Joe). (#173, #177)
 - GEDCOM import: "SNOTE" is now supported. (#171)
+- Support SVG favicon upload and display (#178).
 
 ### IMPROVED
 
@@ -27,3 +28,4 @@
 - Show source details (bronvermelding) also with "Show source", not only as footnote (#134).
 - Fix dagger and ampersand shown as HTML codes in descendant chart boxes.
 - Fix repeated source details in PDF export when a source is used more than once (#130).
+- Fix foster parents shown as ancestors after Brother's Keeper GEDCOM import (#162).

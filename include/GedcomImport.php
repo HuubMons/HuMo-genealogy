@@ -3327,15 +3327,26 @@ class GedcomImport
                     $this->relations_persons['relation_type'][$this->relations_persons_nr] = 'child';
                 }
 
-                // Oct. 2025: not sure if this code is still needed.
-                // *** Adoption by person, used in Legacy and RootsMagic ***
-                // 2 _FREL Adopted ===>>> Adopted by father.
-                // 2 _MREL Adopted ===>>> Adopted by mother.
-                /*
-                if ($this->buffer[7]=='2 _FREL' OR $this->buffer[7]=='2 _MREL'){
-                    //
+                // *** Child relationship to father/ mother, for example a Brother's Keeper
+                //     foster child (also used in Legacy and RootsMagic) ***
+                // 2 _FREL Foster
+                // 2 _MREL Foster
+                // Values can be Natural, Foster, Adopted, Step, etc.
+                // A child with only non-natural parents in this family should not
+                // become a normal child relation: the biological parents are the
+                // parent relation, the other family is saved as adoption event
+                // through the second FAMC in the person record.
+                if (($this->buffer[7] === '2 _FREL' || $this->buffer[7] === '2 _MREL')
+                    && $this->relations_persons_nr > 0
+                    && $this->relations_persons['relation_type'][$this->relations_persons_nr] === 'child') {
+                    $this->processed = true;
+                    $relation_value = strtolower(trim(substr($this->buffer[0], 8)));
+                    if (in_array($relation_value, ['natural', 'birth', 'biological'], true)) {
+                        $this->relations_persons['child_natural'][$this->relations_persons_nr] = true;
+                    } else {
+                        $this->relations_persons['child_non_natural'][$this->relations_persons_nr] = true;
+                    }
                 }
-                */
             }
 
             // Haza-data
@@ -4408,6 +4419,13 @@ class GedcomImport
         $stmt = $this->dbh->prepare($sql);
         if ($this->relations_persons_nr > 0) {
             for ($i = 1; $i <= $this->relations_persons_nr; $i++) {
+                // *** Skip foster/ adoptive/ step child relation, see _FREL/ _MREL above.
+                //     Keep the relation if one parent is natural. ***
+                if ($this->relations_persons['relation_type'][$i] === 'child'
+                    && !empty($this->relations_persons['child_non_natural'][$i])
+                    && empty($this->relations_persons['child_natural'][$i])) {
+                    continue;
+                }
                 // *** Relation order ***
                 if (isset($this->relations_persons['relation_order'][$i])) {
                     $relation_order = $this->relations_persons['relation_order'][$i];
