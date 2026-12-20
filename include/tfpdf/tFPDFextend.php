@@ -951,13 +951,15 @@ class tFPDFextend extends tFPDF
             foreach ($footnote_nr_array as $footnote_nr) {
                 $ofs = 0;
                 $detail_id = null;
-                if (is_numeric($footnote_nr)) {
-                    $ofs = $footnote_nr - 1;
-                } elseif (preg_match('/^(\d+)-(\d+)$/', trim($footnote_nr), $matches)) {
-                    // *** Footnote number - connection id, for source details ***
+                $footnote_suffix = '';
+                if (preg_match('/^(\d+)(?:-(\d+))?([,.;:]*)$/', trim($footnote_nr), $matches)) {
+                    // *** Footnote number - connection id, for source details.
+                    // Punctuation after the source, for example a comma, is
+                    // kept apart and printed after the source details ***
                     $footnote_nr = $matches[1];
                     $ofs = $footnote_nr - 1;
-                    $detail_id = $matches[2];
+                    $detail_id = $matches[2] ?? null;
+                    $footnote_suffix = $matches[3] ?? '';
                 } // offset starts with 0
                 if ($ofs >= 0 && isset($pdf_footnotes[$ofs])) {
                     // is footnote to source from general source list
@@ -1037,6 +1039,10 @@ class tFPDFextend extends tFPDF
                         $this->Write(6, __('page'));
                         $this->SetFont($this->pdf_font, '', 10);
                         $this->Write(6, ': ' . ($pdf_source_array['source_repo_page'][$detail_id] ?? ''));
+                    }
+                    if ($footnote_suffix) {
+                        $this->SetTextColor(0);
+                        $this->Write(6, $footnote_suffix);
                     }
                 } else {
                     // "manual" source list as regular non-clickable text
