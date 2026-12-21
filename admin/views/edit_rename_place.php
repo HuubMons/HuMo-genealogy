@@ -27,16 +27,16 @@ $geocode_sec_r      = $geocode_secs % 60;
 <!-- Badge bar -->
 <div class="text-center mb-3">
     <span class="badge rounded-pill fs-6 me-1" style="background:#2a7a4f">
-        <?= (int) $counts['total']; ?> <?= $HtmlEscaper->escHtml(__('places')); ?>
+        <?= $HtmlEscaper->escHtml(sprintf(__('%d places'), (int) $counts['total'])); ?>
     </span>
     <span class="badge rounded-pill fs-6 me-1" style="background:#1a6699">
-        <?= (int) $counts['with_coords']; ?> <?= $HtmlEscaper->escHtml(__('with coordinates')); ?>
+        <?= $HtmlEscaper->escHtml(sprintf(__('%d with coordinates'), (int) $counts['with_coords'])); ?>
     </span>
     <span class="badge rounded-pill fs-6 me-1" style="background:#c05800">
-        <?= (int) $counts['without_coords']; ?> <?= $HtmlEscaper->escHtml(__('without coordinates')); ?>
+        <?= $HtmlEscaper->escHtml(sprintf(__('%d without coordinates'), (int) $counts['without_coords'])); ?>
     </span>
-    <span class="badge rounded-pill fs-6" id="not_used_badge" role="button" title="<?= $HtmlEscaper->escHtml(__('Show only not used places')); ?>" style="background:#8b1a1a;cursor:pointer">
-        <?= (int) $counts['not_used']; ?> <?= $HtmlEscaper->escHtml(__('not used')); ?>
+    <span class="badge rounded-pill fs-6" id="not_used_badge" role="button" title="<?= $HtmlEscaper->escHtml(__('Only not used')); ?>" style="background:#8b1a1a;cursor:pointer">
+        <?= $HtmlEscaper->escHtml(sprintf(__('%d not used'), (int) $counts['not_used'])); ?>
     </span>
 </div>
 
@@ -48,15 +48,14 @@ $geocode_sec_r      = $geocode_secs % 60;
         <div class="alert alert-<?= $gr['found'] > 0 ? 'success' : 'warning'; ?> mb-3">
             <?php
             printf(
-                $HtmlEscaper->escHtml(__('%d of %d locations geocoded successfully.')),
+                $HtmlEscaper->escHtml(__('%1$d of %2$d locations geocoded successfully.')),
                 (int) $gr['found'],
                 (int) $gr['total']
             );
             ?>
             <span class="text-muted small ms-2">(<?= $gr['use_google'] ? 'Google' : 'OpenStreetMap'; ?>)</span>
             <?php if (!empty($gr['not_found'])): ?>
-                <br><?= $HtmlEscaper->escHtml(__('Not found:')); ?>
-                <?= $HtmlEscaper->escHtml(implode(', ', $gr['not_found'])); ?>
+                <br><?= $HtmlEscaper->escHtml(sprintf(__('Not found: %s'), implode(', ', $gr['not_found']))); ?>
             <?php endif; ?>
         </div>
     <?php endif; ?>
@@ -102,7 +101,7 @@ $geocode_sec_r      = $geocode_secs % 60;
             </div>
         </div>
         <div class="col-auto text-muted" style="font-size:12px">
-            <?= (int) $counts['total']; ?> <?= $HtmlEscaper->escHtml(__('places')); ?>
+            <?= $HtmlEscaper->escHtml(sprintf(__('%d places'), (int) $counts['total'])); ?>
         </div>
     </div>
 
@@ -111,10 +110,10 @@ $geocode_sec_r      = $geocode_secs % 60;
         <?php
         $ub      = $place['used_by'];
         $ub_parts = [];
-        if ($ub['events'])    $ub_parts[] = $ub['events'] . ' ' . __('events');
-        if ($ub['addresses']) $ub_parts[] = $ub['addresses'] . ' ' . __('addresses');
-        if ($ub['sources'])   $ub_parts[] = $ub['sources'] . ' ' . __('sources');
-        if (!empty($ub['connections'])) $ub_parts[] = $ub['connections'] . ' ' . __('connections');
+        if ($ub['events'])    $ub_parts[] = sprintf(__('%d events'), (int) $ub['events']);
+        if ($ub['addresses']) $ub_parts[] = sprintf(__('%d addresses'), (int) $ub['addresses']);
+        if ($ub['sources'])   $ub_parts[] = sprintf(__('%d sources'), (int) $ub['sources']);
+        if (!empty($ub['connections'])) $ub_parts[] = sprintf(__('%d connections'), (int) $ub['connections']);
         $has_coords = ($place['lat'] !== '' && $place['lng'] !== '');
         ?>
         <div class="row mb-4">
@@ -294,14 +293,12 @@ $geocode_sec_r      = $geocode_secs % 60;
                     </button>
                     <input type="hidden" name="place_geocode_all" value="1">
                     <span class="text-muted small ms-1">
-                        ~<?php
-                        if ($geocode_min > 0) {
-                            echo $geocode_min . ' ' . __('min');
-                            if ($geocode_sec_r > 0) echo ' ' . $geocode_sec_r . ' ' . __('s');
-                        } else {
-                            echo $geocode_secs . ' ' . __('s');
-                        }
-                        ?> <?= $HtmlEscaper->escHtml(__('estimated')); ?>
+                        <?= $HtmlEscaper->escHtml(sprintf(
+                            __('Estimated time: %s'),
+                            $geocode_min > 0
+                                ? sprintf(__('%1$d min %2$d sec.'), (int) $geocode_min, (int) $geocode_sec_r)
+                                : sprintf(__('%d sec.'), (int) $geocode_secs)
+                        )); ?>
                     </span>
                 </form>
             <?php endif; ?>
@@ -318,7 +315,7 @@ $geocode_sec_r      = $geocode_secs % 60;
                         <th><?= $HtmlEscaper->escHtml(__('Place')); ?></th>
                         <th><?= $HtmlEscaper->escHtml(__('Events')); ?></th>
                         <th>
-                            <abbr title="<?= $HtmlEscaper->escHtml(__('Shared addresses and source records that mention this place name')); ?>">
+                            <abbr title="<?= $HtmlEscaper->escHtml(__('Other uses (shared addresses and source records)')); ?>">
                                 <?= $HtmlEscaper->escHtml(__('Other uses')); ?>
                             </abbr>
                         </th>
@@ -371,9 +368,8 @@ $geocode_sec_r      = $geocode_secs % 60;
                     <?php if ($extra_count > 0): ?>
                         <tr id="show_more_row">
                             <td colspan="4" class="text-muted">
-                                … <?= $extra_count; ?> <?= $HtmlEscaper->escHtml(__('more')); ?>
                                 <a href="#" id="show_more_link">
-                                    <?= $HtmlEscaper->escHtml(__('Show all')); ?>
+                                    <?= $HtmlEscaper->escHtml(sprintf(__('Show all %d'), (int) $without_total)); ?>
                                 </a>
                             </td>
                         </tr>
@@ -381,7 +377,7 @@ $geocode_sec_r      = $geocode_secs % 60;
                 </tbody>
             </table>
             <p class="text-muted small mt-1">
-                <?= $HtmlEscaper->escHtml(__('Other uses = shared addresses and source records.')); ?>
+                <?= $HtmlEscaper->escHtml(__('Other uses (shared addresses and source records)')); ?>
             </p>
         <?php else: ?>
             <p class="text-success"><?= $HtmlEscaper->escHtml(__('All places have coordinates.')); ?></p>
@@ -463,11 +459,11 @@ $geocode_sec_r      = $geocode_secs % 60;
     // *** Geocode-all confirmation ***
     function confirmGeocodeAll() {
         var msg = <?= json_encode(sprintf(
-            __('This will look up coordinates for %d locations one by one (1 per second). Estimated time: %s. Continue?'),
+            __('This will look up coordinates for %1$d locations one by one (1 per second). Estimated time: %2$s. Continue?'),
             $geocode_count,
             ($geocode_min > 0
-                ? $geocode_min . ' ' . __('min') . ($geocode_sec_r > 0 ? ' ' . $geocode_sec_r . ' ' . __('s') : '')
-                : $geocode_secs . ' ' . __('s'))
+                ? sprintf(__('%1$d min %2$d sec.'), (int) $geocode_min, (int) $geocode_sec_r)
+                : sprintf(__('%d sec.'), (int) $geocode_secs))
         )); ?>;
         showPlaceConfirm(
             <?= json_encode(__('Geocode all missing')); ?>,
