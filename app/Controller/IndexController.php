@@ -94,7 +94,8 @@ class IndexController
             }
         };
 
-        // *** Check for limited website status ***
+        // *** Check for limited website status.
+        //     Empty or 0 max_visitors means: no visitor limit. ***
         $index['website_limited'] = 'n';
         $time_limit = 10 * 60;
 
@@ -106,7 +107,7 @@ class IndexController
             } else {
                 $db_functions->update_settings('website_status', 'active');
             }
-        } elseif ($active_users >= (int)$humo_option["max_visitors"] && $humo_option["max_visitors_action"] == 'close_pages') {
+        } elseif ((int)$humo_option["max_visitors"] > 0 && $active_users >= (int)$humo_option["max_visitors"] && $humo_option["max_visitors_action"] == 'close_pages') {
             $index['website_limited'] = 'y';
 
             // *** Also save start time ***
@@ -130,7 +131,7 @@ class IndexController
             } else {
                 $db_functions->update_settings('website_status', 'active');
             }
-        } elseif ($active_users >= (int)$humo_option["max_visitors"] && $humo_option["max_visitors_action"] == 'close_website') {
+        } elseif ((int)$humo_option["max_visitors"] > 0 && $active_users >= (int)$humo_option["max_visitors"] && $humo_option["max_visitors_action"] == 'close_website') {
             $close_website = true;
 
             // *** Also save start time ***

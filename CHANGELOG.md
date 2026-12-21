@@ -29,3 +29,4 @@
 - Fix dagger and ampersand shown as HTML codes in descendant chart boxes.
 - Fix repeated source details in PDF export when a source is used more than once (#130).
 - Fix foster parents shown as ancestors after Brother's Keeper GEDCOM import (#162).
+- Fix empty maximum visitors setting limiting the website permanently (#140).
