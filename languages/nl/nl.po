@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: HuMo-genealogy\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 09:01+0100\n"
-"PO-Revision-Date: 2026-12-21 09:19+0100\n"
+"PO-Revision-Date: 2026-12-21 09:34+0100\n"
 "Last-Translator: Huub Mons\n"
 "Language-Team: \n"
 "Language: nl_NL\n"
@@ -111,8 +111,8 @@ msgstr "MySQL verbinding: OK!"
 #: admin/Models/AdminIndexModel.php:30
 msgid "There is no MySQL connection: please check host/ username and password."
 msgstr ""
-"Er is geen MySQL verbinding: controleer de host/ gebruikersnaam en "
-"wachtwoord instellingen."
+"Er is geen MySQL verbinding: controleer de host/ gebruikersnaam en wachtwoord "
+"instellingen."
 
 #: admin/Models/AdminIndexModel.php:40
 msgid "Database connection: OK!"
@@ -125,8 +125,8 @@ msgstr ""
 
 #: admin/Models/AdminIndexModel.php:50 admin/update/install_update.php:473
 msgid ""
-"The configuration file is not writable! Please change the include/"
-"db_login.php file manually."
+"The configuration file is not writable! Please change the include/db_login.php "
+"file manually."
 msgstr ""
 "Het configuratie bestand is \"read-only\"! Wijzig het include/db_login.php "
 "bestand met de hand."
@@ -245,8 +245,7 @@ msgstr "bron"
 msgid "person"
 msgstr "persoon"
 
-#: admin/Models/AdminSourcesModel.php:105
-#: admin/Models/AdminSourcesModel.php:159
+#: admin/Models/AdminSourcesModel.php:105 admin/Models/AdminSourcesModel.php:159
 #: admin/Models/AdminSourcesModel.php:165 admin/views/edit_address.php:54
 #: admin/views/edit_repository.php:139 admin/views/gedcom_export.php:286
 #: admin/views/partial/editor_addresses.php:280
@@ -296,12 +295,11 @@ msgstr "tekst"
 msgid "relation"
 msgstr "relatie"
 
-#: admin/Models/AdminSourcesModel.php:172
-#: admin/Models/AdminSourcesModel.php:179 admin/views/editor_person.php:1748
-#: admin/views/editor_person.php:1761 admin/views/editor_relation.php:1127
-#: admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1026
-#: include/EditorEvent.php:40 include/EditorEvent.php:939
-#: include/TreeMerge.php:652
+#: admin/Models/AdminSourcesModel.php:172 admin/Models/AdminSourcesModel.php:179
+#: admin/views/editor_person.php:1748 admin/views/editor_person.php:1761
+#: admin/views/editor_relation.php:1127 admin/views/editor_relation.php:1138
+#: app/Model/TreeIndexModel.php:1026 include/EditorEvent.php:40
+#: include/EditorEvent.php:939 include/TreeMerge.php:652
 msgid "Event"
 msgstr "Gebeurtenis"
 
@@ -361,11 +359,9 @@ msgstr ""
 #: admin/views/thumbs.php:211 admin/views/thumbs.php:222
 #: admin/views/thumbs.php:232 admin/views/thumbs.php:252
 #: admin/views/thumbs.php:550 admin/views/thumbs.php:933
-#: admin/views/tree_merge_settings.php:42
-#: admin/views/tree_merge_settings.php:55
-#: admin/views/tree_merge_settings.php:68
-#: admin/views/tree_merge_settings.php:85 admin/views/trees.php:29
-#: admin/views/users.php:18 views/mailform.php:81
+#: admin/views/tree_merge_settings.php:42 admin/views/tree_merge_settings.php:55
+#: admin/views/tree_merge_settings.php:68 admin/views/tree_merge_settings.php:85
+#: admin/views/trees.php:29 admin/views/users.php:18 views/mailform.php:81
 msgid "Yes"
 msgstr "Ja"
 
@@ -392,11 +388,9 @@ msgstr "Ja"
 #: admin/views/thumbs.php:211 admin/views/thumbs.php:222
 #: admin/views/thumbs.php:232 admin/views/thumbs.php:251
 #: admin/views/thumbs.php:549 admin/views/thumbs.php:934
-#: admin/views/tree_merge_settings.php:43
-#: admin/views/tree_merge_settings.php:56
-#: admin/views/tree_merge_settings.php:69
-#: admin/views/tree_merge_settings.php:86 admin/views/trees.php:30
-#: admin/views/users.php:19 views/mailform.php:82
+#: admin/views/tree_merge_settings.php:43 admin/views/tree_merge_settings.php:56
+#: admin/views/tree_merge_settings.php:69 admin/views/tree_merge_settings.php:86
+#: admin/views/trees.php:30 admin/views/users.php:19 views/mailform.php:82
 msgid "No"
 msgstr "Nee"
 
@@ -414,7 +408,7 @@ msgstr "the server kon het bestand niet schrijven"
 
 #: admin/Models/EditorModel.php:2701
 msgid "the media folder does not exist"
-msgstr "Deze mediamap bestaat niet"
+msgstr "deze mediamap bestaat niet"
 
 #: admin/Models/EditorModel.php:2703
 msgid "the media folder is not writable"
@@ -449,14 +443,14 @@ msgid "Also remove colour marks of"
 msgstr "Verwijder ook kleuren markering van"
 
 #: admin/Models/EditorModel.php:3031 admin/views/gedcom_export.php:228
-#: include/EditorEvent.php:865 include/PersonPopup.php:86
-#: views/hourglass.php:170 views/partial/descendant_header.php:5
+#: include/EditorEvent.php:865 include/PersonPopup.php:86 views/hourglass.php:170
+#: views/partial/descendant_header.php:5
 msgid "Descendants"
 msgstr "Afstammelingen"
 
 #: admin/Models/EditorModel.php:3032 admin/views/gedcom_export.php:232
-#: include/EditorEvent.php:866 include/PersonPopup.php:94
-#: views/hourglass.php:149 views/partial/ancestor_header.php:5
+#: include/EditorEvent.php:866 include/PersonPopup.php:94 views/hourglass.php:149
+#: views/partial/ancestor_header.php:5
 msgid "Ancestors"
 msgstr "Voorouders"
 
@@ -498,13 +492,12 @@ msgstr "Persoon"
 
 #: admin/Models/TreeCheckChangesModel.php:145 admin/views/editor.php:380
 #: admin/views/editor_relation.php:176 admin/views/editor_relation.php:179
-#: admin/views/statistics_families.php:70
-#: admin/views/statistics_general.php:287
+#: admin/views/statistics_families.php:70 admin/views/statistics_general.php:287
 #: app/Controller/DescendantChartController.php:97
 #: app/Controller/FamilyController.php:44
 #: app/Controller/HourglassController.php:79
-#: app/Controller/OutlineReportController.php:59
-#: app/Model/TreeIndexModel.php:721 views/list_places_families.php:211
+#: app/Controller/OutlineReportController.php:59 app/Model/TreeIndexModel.php:721
+#: views/list_places_families.php:211
 msgid "Family"
 msgstr "Gezin"
 
@@ -548,8 +541,7 @@ msgstr "Fout: gebruikersnaam mag niet leeg zijn."
 msgid "Error: password cannot be empty."
 msgstr "Fout: wachtwoord mag niet leeg zijn."
 
-#: admin/include/index_check_update.php:7
-#: admin/include/index_check_update.php:11
+#: admin/include/index_check_update.php:7 admin/include/index_check_update.php:11
 #: admin/include/index_check_update.php:274
 #: admin/include/index_check_update.php:279
 #: admin/include/index_check_update.php:288
@@ -636,8 +628,7 @@ msgstr "Homepage favorieten"
 msgid "Slideshow on the homepage"
 msgstr "Diashow op de homepage"
 
-#: admin/index.php:585 admin/views/menu.php:58
-#: admin/views/settings_admin.php:50
+#: admin/index.php:585 admin/views/menu.php:58 admin/views/settings_admin.php:50
 msgid "Special settings"
 msgstr "Speciale instellingen"
 
@@ -731,15 +722,13 @@ msgstr "Privacyfilter"
 msgid "Gedcom export"
 msgstr "GEDCOM-export"
 
-#: admin/index.php:624 admin/views/backup.php:32
-#: admin/views/index_admin.php:365 admin/views/index_admin.php:369
-#: admin/views/menu.php:77
+#: admin/index.php:624 admin/views/backup.php:32 admin/views/index_admin.php:365
+#: admin/views/index_admin.php:369 admin/views/menu.php:77
 msgid "Database backup"
 msgstr "Database back-up"
 
-#: admin/index.php:625 admin/views/admin_statistics.php:8
-#: admin/views/menu.php:78 admin/views/users.php:54 views/help.php:95
-#: views/layout.php:658
+#: admin/index.php:625 admin/views/admin_statistics.php:8 admin/views/menu.php:78
+#: admin/views/users.php:54 views/help.php:95 views/layout.php:658
 msgid "Statistics"
 msgstr "Statistieken"
 
@@ -747,17 +736,15 @@ msgstr "Statistieken"
 msgid "Persons and families"
 msgstr "Personen en gezinnen"
 
-#: admin/index.php:632 admin/views/edit_source.php:67
-#: admin/views/groups.php:337 admin/views/menu.php:89
-#: app/Controller/SourcesController.php:31 include/ShowSourcesFootnotes.php:26
-#: include/TreeMerge.php:802 views/ancestor_report_pdf.php:283
-#: views/family_pdf.php:545 views/help.php:86 views/layout.php:616
-#: views/partial/family_top_line.php:68 views/sources.php:19
+#: admin/index.php:632 admin/views/edit_source.php:67 admin/views/groups.php:337
+#: admin/views/menu.php:89 app/Controller/SourcesController.php:31
+#: include/ShowSourcesFootnotes.php:26 include/TreeMerge.php:802
+#: views/ancestor_report_pdf.php:283 views/family_pdf.php:545 views/help.php:86
+#: views/layout.php:616 views/partial/family_top_line.php:68 views/sources.php:19
 msgid "Sources"
 msgstr "Bronnen"
 
-#: admin/index.php:633 admin/views/edit_repository.php:25
-#: admin/views/menu.php:90
+#: admin/index.php:633 admin/views/edit_repository.php:25 admin/views/menu.php:90
 msgid "Repositories"
 msgstr "Bewaarplaatsen"
 
@@ -1019,8 +1006,7 @@ msgstr "%s versie:"
 #, php-format
 msgid "c) Unzip the file and replace the old %s files by the new %s files."
 msgstr ""
-"c) Unzip bestanden en vervang de oude %s-bestanden door de nieuwe %s-"
-"bestanden."
+"c) Unzip bestanden en vervang de oude %s-bestanden door de nieuwe %s-bestanden."
 
 #: admin/update/install_update.php:579
 msgid "Full installation and update instructions can be found at:"
@@ -1037,8 +1023,8 @@ msgstr "Semi-automatische update"
 
 #: admin/update/install_update.php:588
 msgid ""
-"In some cases the automatic update doesn't work. Then use this semi-"
-"automatic update method."
+"In some cases the automatic update doesn't work. Then use this semi-automatic "
+"update method."
 msgstr ""
 "In sommige gevallen werkt de automatische update niet. Gebruik dan deze semi-"
 "automatische update methode."
@@ -1295,8 +1281,7 @@ msgstr "dec"
 msgid "%s backup"
 msgstr "%s back-up"
 
-#: admin/views/backup.php:35 admin/views/backup.php:54
-#: admin/views/backup.php:78
+#: admin/views/backup.php:35 admin/views/backup.php:54 admin/views/backup.php:78
 msgid "Create backup file"
 msgstr "Maak een back-upbestand"
 
@@ -1311,15 +1296,14 @@ msgid ""
 "Recommended backups:<br>\n"
 "<b>1) Best option: use PhpMyAdmin. Export all tables from the %s database "
 "(TIP: use the zip option for a compressed file).</b><br>\n"
-"2) Just for sure: export a GEDCOM file. This is not a full family tree "
-"backup! But it will contain all basic genealogical data.<br>\n"
+"2) Just for sure: export a GEDCOM file. This is not a full family tree backup! "
+"But it will contain all basic genealogical data.<br>\n"
 "3) Use the %s backup page."
 msgstr ""
-"Als je %s gebruikt om te muteren, maak dan meerdere back-ups. Aanbevolen "
-"back-ups:<br>\n"
+"Als je %s gebruikt om te muteren, maak dan meerdere back-ups. Aanbevolen back-"
+"ups:<br>\n"
 "<b>1) Beste optie: gebruik PhpMyAdmin. Exporteer alle tabellen uit de %s "
-"database (TIP: gebruik de zip optie voor een gecomprimeerd bestand).</"
-"b><br>\n"
+"database (TIP: gebruik de zip optie voor een gecomprimeerd bestand).</b><br>\n"
 "2) Voor de zekerheid: exporteer een GEDCOM-bestand. Dit is geen volledige "
 "stamboom back-up! Maar het bevat alle basis genealogische data.<br>\n"
 "3) Gebruik de %s back-up bladzijde."
@@ -1330,12 +1314,12 @@ msgstr "Download back-upbestand"
 
 #: admin/views/backup.php:86
 msgid ""
-"We recommend downloading the most recent backup file in case the data on "
-"your server (including the backup file) might get deleted or corrupted."
+"We recommend downloading the most recent backup file in case the data on your "
+"server (including the backup file) might get deleted or corrupted."
 msgstr ""
-"Wij raden aan het meest recente back-upbestand te downloaden voor het geval "
-"de gegevens op je server (inclusief het back-upbestand) verwijderd of "
-"beschadigd raken."
+"Wij raden aan het meest recente back-upbestand te downloaden voor het geval de "
+"gegevens op je server (inclusief het back-upbestand) verwijderd of beschadigd "
+"raken."
 
 #: admin/views/backup.php:98 admin/views/backup.php:153
 #: admin/views/backup.php:159
@@ -1348,9 +1332,8 @@ msgid ""
 "the admin/backup_files folder yourself with an ftp program or the control "
 "panel of your webhost"
 msgstr ""
-"De upload is mislukt. (probeer het opnieuw of zet zelf het bestand in de "
-"admin/backup_files map met een ftp-programma of het controle paneel van de "
-"webhost"
+"De upload is mislukt. (probeer het opnieuw of zet zelf het bestand in de admin/"
+"backup_files map met een ftp-programma of het controle paneel van de webhost"
 
 #: admin/views/backup.php:108
 msgid ""
@@ -1386,8 +1369,7 @@ msgstr "Geen back-upbestand gevonden!"
 
 #: admin/views/backup.php:215
 msgid "Creating backup file. This may take some time. Please wait..."
-msgstr ""
-"Back-upbestand wordt gemaakt. Dit kan even duren, moment alstublieft..."
+msgstr "Back-upbestand wordt gemaakt. Dit kan even duren, moment alstublieft..."
 
 #: admin/views/backup.php:252
 msgid "Skipped backup of table:"
@@ -1395,11 +1377,11 @@ msgstr "Back-up overgeslagen van tabel:"
 
 #: admin/views/backup.php:338
 msgid ""
-"A backup file was saved to the server. We strongly suggest you download a "
-"copy to your computer in case you might need it later."
+"A backup file was saved to the server. We strongly suggest you download a copy "
+"to your computer in case you might need it later."
 msgstr ""
-"Het back-upbestand is op de server opgeslagen. We raden sterk aan om een "
-"kopie te downloaden naar je computer."
+"Het back-upbestand is op de server opgeslagen. We raden sterk aan om een kopie "
+"te downloaden naar je computer."
 
 #: admin/views/backup.php:430
 msgid "Processed lines..."
@@ -1448,23 +1430,21 @@ msgstr "Geen datums"
 
 #: admin/views/cal_date.php:218
 msgid ""
-"Calculation of birth dates is completed. Sometimes more dates will be found "
-"if calculation is restarted!"
+"Calculation of birth dates is completed. Sometimes more dates will be found if "
+"calculation is restarted!"
 msgstr ""
-"Berekening van geboortedatums is gereed. Soms worden meer datums gevonden "
-"als de berekening opnieuw wordt gestart!"
+"Berekening van geboortedatums is gereed. Soms worden meer datums gevonden als "
+"de berekening opnieuw wordt gestart!"
 
 #: admin/views/edit_address.php:23
 msgid ""
-"These addresses can be connected to multiple persons, families and other "
-"items."
+"These addresses can be connected to multiple persons, families and other items."
 msgstr ""
 "Deze adressen kunnen gekoppeld worden aan meerdere personen, gezinnen en "
 "andere items."
 
 #: admin/views/edit_address.php:27
-msgid ""
-"Are you sure you want to remove this address and ALL address references?"
+msgid "Are you sure you want to remove this address and ALL address references?"
 msgstr "Weet je zeker dat je dit adres met ALLE koppelingen wilt verwijderen?"
 
 #: admin/views/edit_address.php:39
@@ -1483,17 +1463,16 @@ msgstr "GEDCOM-nummer (ID)"
 #: admin/views/editor_person.php:357 admin/views/editor_person_select.php:94
 #: admin/views/editor_relation.php:284 admin/views/editor_relation.php:451
 #: admin/views/editor_relation.php:470 admin/views/editor_relation.php:1313
-#: admin/views/editor_relation_select.php:160
-#: admin/views/editor_sources.php:383 admin/views/gedcom_export.php:161
-#: admin/views/language_editor.php:246 admin/views/maps_locations.php:605
-#: admin/views/settings_homepage.php:93 admin/views/settings_homepage.php:228
-#: admin/views/tree_merge_manual.php:106 admin/views/tree_merge_manual.php:121
-#: admin/views/tree_merge_manual.php:206 admin/views/users.php:129
-#: app/Model/TreeIndexModel.php:74 app/Model/TreeIndexModel.php:179
-#: app/Model/TreeIndexModel.php:624 include/EditorEvent.php:603
-#: include/EditorEvent.php:725 include/EditorEvent.php:770
-#: views/addresses.php:29 views/latest_changes.php:20 views/layout.php:414
-#: views/list.php:106 views/list.php:167 views/list.php:434
+#: admin/views/editor_relation_select.php:160 admin/views/editor_sources.php:383
+#: admin/views/gedcom_export.php:161 admin/views/language_editor.php:246
+#: admin/views/maps_locations.php:605 admin/views/settings_homepage.php:93
+#: admin/views/settings_homepage.php:228 admin/views/tree_merge_manual.php:106
+#: admin/views/tree_merge_manual.php:121 admin/views/tree_merge_manual.php:206
+#: admin/views/users.php:129 app/Model/TreeIndexModel.php:74
+#: app/Model/TreeIndexModel.php:179 app/Model/TreeIndexModel.php:624
+#: include/EditorEvent.php:603 include/EditorEvent.php:725
+#: include/EditorEvent.php:770 views/addresses.php:29 views/latest_changes.php:20
+#: views/layout.php:414 views/list.php:106 views/list.php:167 views/list.php:434
 #: views/list_places_families.php:95 views/photoalbum.php:104
 #: views/relations.php:88 views/relations.php:96 views/relations.php:212
 #: views/relations.php:215 views/relations.php:223 views/sources.php:29
@@ -1512,8 +1491,7 @@ msgstr "Geen adressen gevonden."
 #: admin/views/edit_address.php:81
 msgid "Results are limited, use search to find more addresses."
 msgstr ""
-"De resultaten zijn beperkt, gebruik de zoekfunctie om meer adressen te "
-"vinden."
+"De resultaten zijn beperkt, gebruik de zoekfunctie om meer adressen te vinden."
 
 #: admin/views/edit_address.php:88 admin/views/edit_address.php:280
 #: admin/views/edit_cms_pages.php:116 admin/views/edit_repository.php:71
@@ -1551,9 +1529,8 @@ msgstr "Geen geldig adres nummer."
 msgid "Start typing to search for a place."
 msgstr "Begin te typen om een plaats te zoeken."
 
-#: admin/views/edit_address.php:151
-#: admin/views/partial/editor_addresses.php:198 views/address.php:17
-#: views/addresses.php:26 views/addresses.php:42
+#: admin/views/edit_address.php:151 admin/views/partial/editor_addresses.php:198
+#: views/address.php:17 views/addresses.php:26 views/addresses.php:42
 msgid "Street"
 msgstr "Straat"
 
@@ -1623,10 +1600,10 @@ msgstr "Tekst"
 #: admin/views/editor_person.php:1684 admin/views/editor_person.php:1879
 #: admin/views/log.php:108 admin/views/partial/editor_addresses.php:13
 #: admin/views/partial/editor_addresses.php:308
-#: admin/views/partial/editor_notes.php:26
-#: admin/views/settings_homepage.php:244 admin/views/settings_homepage.php:327
-#: admin/views/users.php:192 include/EditorEvent.php:339
-#: include/EditorEvent.php:341 include/EditorEvent.php:343
+#: admin/views/partial/editor_notes.php:26 admin/views/settings_homepage.php:244
+#: admin/views/settings_homepage.php:327 admin/views/users.php:192
+#: include/EditorEvent.php:339 include/EditorEvent.php:341
+#: include/EditorEvent.php:343
 msgid "Add"
 msgstr "Toevoegen"
 
@@ -1657,12 +1634,12 @@ msgstr "Voorbeeld"
 #: admin/views/edit_cms_pages.php:9
 #, php-format
 msgid ""
-"Here you can add your own pages to %s! It's possible to use categories in "
-"the menu (like \"Family history\", \"Family stories\")."
+"Here you can add your own pages to %s! It's possible to use categories in the "
+"menu (like \"Family history\", \"Family stories\")."
 msgstr ""
-"Hier kun je eigen bladzijden toevoegen aan %s! Het is mogelijk om "
-"categorieën in het menu te zetten (bijvoorbeeld 'Familie geschiedenis' of "
-"'Familie verhalen')."
+"Hier kun je eigen bladzijden toevoegen aan %s! Het is mogelijk om categorieën "
+"in het menu te zetten (bijvoorbeeld 'Familie geschiedenis' of 'Familie "
+"verhalen')."
 
 #: admin/views/edit_cms_pages.php:13
 msgid "Pages"
@@ -1702,8 +1679,7 @@ msgstr "Verwijder bladzijde"
 
 #: admin/views/edit_cms_pages.php:82 admin/views/edit_cms_pages.php:207
 #: admin/views/editor_relation.php:164 admin/views/editor_relation.php:1241
-#: admin/views/editor_sources.php:58
-#: admin/views/partial/editor_addresses.php:124
+#: admin/views/editor_sources.php:58 admin/views/partial/editor_addresses.php:124
 #: admin/views/settings_homepage.php:80 admin/views/tree_admin.php:50
 #: include/EditorEvent.php:520
 msgid "Drag to change order (saves automatically)"
@@ -1724,8 +1700,8 @@ msgstr "Bladzijde toevoegen"
 
 #: admin/views/edit_cms_pages.php:102
 msgid ""
-"\"Hide page in menu\" is a special option. These pages can be accessed using "
-"a direct link."
+"\"Hide page in menu\" is a special option. These pages can be accessed using a "
+"direct link."
 msgstr ""
 "*Verberg bladzijde in menu* is een speciale optie. Deze bladzijden kunnen "
 "worden weergegeven met een directe link."
@@ -1797,8 +1773,7 @@ msgid ""
 "To point to a folder outside (and parallel to) the humo-gen folder, "
 "use ../../../../foldername"
 msgstr ""
-"Verwijs naar de map in de hoofd humo-gen map, gebruik ../../../"
-"foldername<br>\n"
+"Verwijs naar de map in de hoofd humo-gen map, gebruik ../../../foldername<br>\n"
 "Verwijs naar de map buiten (en parallel aan) de humo-gen folder, "
 "gebruik ../../../../foldername"
 
@@ -1917,8 +1892,8 @@ msgstr "Geocode op basis van naam"
 #: admin/views/edit_rename_place.php:175
 msgid ""
 "Drag the marker to fine-tune the location — the coordinate fields update "
-"automatically. The Geocode button looks up coordinates by name. Click Save "
-"to apply all changes."
+"automatically. The Geocode button looks up coordinates by name. Click Save to "
+"apply all changes."
 msgstr ""
 "Sleep de markering om de locatie nauwkeurig aan te passen — de coördinaten "
 "worden automatisch bijgewerkt. Met de knop ‘Geocode’ kunt u coördinaten op "
@@ -1939,8 +1914,8 @@ msgstr "Gevonden. Controleer de coördinaten op de kaart en sla daarna op."
 #: admin/views/edit_rename_place.php:268
 msgid "Not found. Try a more specific name or enter coordinates manually."
 msgstr ""
-"Niet gevonden. Probeer een specifiekere naam of voer de coördinaten "
-"handmatig in."
+"Niet gevonden. Probeer een specifiekere naam of voer de coördinaten handmatig "
+"in."
 
 #: admin/views/edit_rename_place.php:273
 msgid "Request failed. Enter coordinates manually."
@@ -2017,8 +1992,8 @@ msgid ""
 "This will look up coordinates for %1$d locations one by one (1 per second). "
 "Estimated time: %2$s. Continue?"
 msgstr ""
-"Hiermee worden de coördinaten van %1$d locaties één voor één opgezocht "
-"(1 per seconde). Geschatte tijd: %2$s. Doorgaan?"
+"Hiermee worden de coördinaten van %1$d locaties één voor één opgezocht (1 per "
+"seconde). Geschatte tijd: %2$s. Doorgaan?"
 
 #: admin/views/edit_rename_place.php:471
 msgid "Continue"
@@ -2081,10 +2056,9 @@ msgstr "Titel"
 #: admin/views/editor_relation.php:1400 admin/views/editor_relation.php:1433
 #: admin/views/editor_relation.php:1452 admin/views/editor_relation.php:1471
 #: admin/views/editor_sources.php:167 admin/views/editor_sources.php:323
-#: admin/views/partial/editor_addresses.php:229
-#: app/Model/TreeIndexModel.php:1026 include/EditorEvent.php:1106
-#: include/ShowSourcePDF.php:47 views/list.php:249 views/list.php:269
-#: views/list.php:670 views/list.php:708 views/source.php:43
+#: admin/views/partial/editor_addresses.php:229 app/Model/TreeIndexModel.php:1026
+#: include/EditorEvent.php:1106 include/ShowSourcePDF.php:47 views/list.php:249
+#: views/list.php:269 views/list.php:670 views/list.php:708 views/source.php:43
 #: views/source.php:122 views/sources.php:72
 msgid "Date"
 msgstr "Datum"
@@ -2103,8 +2077,8 @@ msgstr "URL/ Internet link"
 
 #: admin/views/edit_source.php:68
 msgid ""
-"These sources can be connected to multiple persons, families, events and "
-"other items."
+"These sources can be connected to multiple persons, families, events and other "
+"items."
 msgstr ""
 "Deze bronnen kunnen gekoppeld zijn aan meerdere personen, gezinnen, "
 "gebeurtenissen en andere items."
@@ -2304,30 +2278,29 @@ msgstr "Ouders"
 
 #: admin/views/editor.php:590 admin/views/editor.php:599
 #: admin/views/editor.php:1155 admin/views/editor.php:1201
-#: admin/views/statistics_families.php:76
-#: admin/views/statistics_families.php:88 include/EditorEvent.php:743
-#: include/EditorEvent.php:752 include/Editor_cls.php:311
-#: include/PersonData.php:1043 include/PersonData.php:1063
-#: include/PersonData.php:1080 include/PersonData.php:1331
-#: include/PersonName.php:499 include/PersonName.php:501
-#: include/PersonName.php:502 include/PersonName.php:503
-#: include/PersonName.php:504 include/PersonNameExtended.php:59
-#: include/PersonNameExtended.php:60 include/PersonNameExtended.php:247
-#: include/PersonNameExtended.php:248 include/PersonNameExtended.php:276
-#: include/PersonNameExtended.php:277 include/PersonNameExtended.php:316
-#: include/PersonNameExtended.php:318 include/PersonNameExtended.php:334
-#: include/PersonNameExtended.php:335 include/PersonNameExtended.php:405
-#: include/PersonNameExtended.php:425 include/Witness.php:221
-#: include/Witness.php:228 views/ancestor_sheet_pdf.php:100
-#: views/ancestor_sheet_pdf.php:207 views/descendant_chart.php:468
-#: views/list.php:1009 views/list_places_families.php:381
+#: admin/views/statistics_families.php:76 admin/views/statistics_families.php:88
+#: include/EditorEvent.php:743 include/EditorEvent.php:752
+#: include/Editor_cls.php:311 include/PersonData.php:1043
+#: include/PersonData.php:1063 include/PersonData.php:1080
+#: include/PersonData.php:1331 include/PersonName.php:499
+#: include/PersonName.php:501 include/PersonName.php:502
+#: include/PersonName.php:503 include/PersonName.php:504
+#: include/PersonNameExtended.php:59 include/PersonNameExtended.php:60
+#: include/PersonNameExtended.php:247 include/PersonNameExtended.php:248
+#: include/PersonNameExtended.php:276 include/PersonNameExtended.php:277
+#: include/PersonNameExtended.php:316 include/PersonNameExtended.php:318
+#: include/PersonNameExtended.php:334 include/PersonNameExtended.php:335
+#: include/PersonNameExtended.php:405 include/PersonNameExtended.php:425
+#: include/Witness.php:221 include/Witness.php:228
+#: views/ancestor_sheet_pdf.php:100 views/ancestor_sheet_pdf.php:207
+#: views/descendant_chart.php:468 views/list.php:1009
+#: views/list_places_families.php:381
 msgid "N.N."
 msgstr "N.N."
 
 #: admin/views/editor.php:593 admin/views/editor_person.php:298
 #: admin/views/editor_relation.php:184 admin/views/editor_relation.php:427
-#: admin/views/editor_relation.php:459
-#: admin/views/editor_relation_select.php:177
+#: admin/views/editor_relation.php:459 admin/views/editor_relation_select.php:177
 #: admin/views/tree_check_invalid.php:257 include/CalculateDates.php:323
 #: include/CalculateDates.php:343 include/CalculateDates.php:356
 #: include/EditorEvent.php:746 include/LanguageDate.php:110
@@ -2363,19 +2336,19 @@ msgstr "Voorbeelden van datum invoer:"
 
 #: admin/views/editor.php:662
 msgid ""
-"13 october 1813, 13 oct 1813, 13-10-1813, 13/10/1813, 13.10.1813, "
-"13,10,1813, between 1986 and 1987, 13 oct 1100 BC."
+"13 october 1813, 13 oct 1813, 13-10-1813, 13/10/1813, 13.10.1813, 13,10,1813, "
+"between 1986 and 1987, 13 oct 1100 BC."
 msgstr ""
-"13 oktober 1813, 13 okt 1813, 13-10-1813, 13/10/1813, 13.10.1813, "
-"13,10,1813, tussen 1986 en 1987, 13 okt 1100 BC."
+"13 oktober 1813, 13 okt 1813, 13-10-1813, 13/10/1813, 13.10.1813, 13,10,1813, "
+"tussen 1986 en 1987, 13 okt 1100 BC."
 
 #: admin/views/editor.php:663
 msgid ""
-"In all text fields it's possible to add a hidden text/ own remarks by using "
-"# characters. Example: #Check birthday.#"
+"In all text fields it's possible to add a hidden text/ own remarks by using # "
+"characters. Example: #Check birthday.#"
 msgstr ""
-"Het is mogelijk om verborgen teksten of opmerkingen te plaatsen in alle "
-"tekst velden met # tekens. Bijv.: #Controleer geboortedatum#"
+"Het is mogelijk om verborgen teksten of opmerkingen te plaatsen in alle tekst "
+"velden met # tekens. Bijv.: #Controleer geboortedatum#"
 
 #: admin/views/editor.php:664
 msgid "= click to open selection popup screen."
@@ -2757,19 +2730,19 @@ msgstr "Gebruik eigen code voor je eigen opmerkingen."
 
 #: admin/views/editor_person.php:1590
 msgid ""
-"It's possible to use own code for special privacy options, see Admin > Users "
-"> Groups."
+"It's possible to use own code for special privacy options, see Admin > Users > "
+"Groups."
 msgstr ""
 "Het is mogelijk om een eigen code te gebruiken voor speciale privacyopties, "
 "zie Beheer > Gebruikers > Groepen."
 
 #: admin/views/editor_person.php:1593
 msgid ""
-"You can add your own icons by a person! Add the icon in the images folder "
-"e.g. 'person.gif', and add 'person' in the own code field."
+"You can add your own icons by a person! Add the icon in the images folder e.g. "
+"'person.gif', and add 'person' in the own code field."
 msgstr ""
-"Je kunt eigen iconen bij een persoon toe te voegen! Zet het icoon in de "
-"images map bijv. 'person.gif', en zet 'person' in het eigen code veld."
+"Je kunt eigen iconen bij een persoon toe te voegen! Zet het icoon in de images "
+"map bijv. 'person.gif', en zet 'person' in het eigen code veld."
 
 #: admin/views/editor_person.php:1672 admin/views/editor_person.php:1694
 #: admin/views/editor_person.php:1697 admin/views/editor_relation.php:942
@@ -3021,8 +2994,7 @@ msgstr "Selecteer ouders"
 
 #: admin/views/editor_relation_select.php:191
 msgid "Results are limited, use search to find more parents."
-msgstr ""
-"Resultaten zijn beperkt, gebruik de zoek optie om meer ouders te vinden."
+msgstr "Resultaten zijn beperkt, gebruik de zoek optie om meer ouders te vinden."
 
 #: admin/views/editor_sources.php:286 include/ShowSources.php:368
 #: include/tfpdf/tFPDFextend.php:975
@@ -3113,17 +3085,17 @@ msgstr "Weergave van stambomen per gebruiker."
 
 #: admin/views/editor_user_settings.php:49
 msgid ""
-"These are settings PER USER, it's also possible to set these setting PER "
-"USER GROUP."
+"These are settings PER USER, it's also possible to set these setting PER USER "
+"GROUP."
 msgstr ""
-"Dit zijn instellingen PER GEBRUIKER, het is ook mogelijk deze instellingen "
-"PER GEBRUIKERSGROEP in te stellen."
+"Dit zijn instellingen PER GEBRUIKER, het is ook mogelijk deze instellingen PER "
+"GEBRUIKERSGROEP in te stellen."
 
 #: admin/views/editor_user_settings.php:72 admin/views/groups.php:708
 #: admin/views/maps_locations.php:115 admin/views/notes.php:20
-#: admin/views/trees.php:38 views/help.php:68 views/help.php:72
-#: views/help.php:76 views/help.php:81 views/layout.php:584 views/list.php:423
-#: views/list.php:608 views/statistics.php:17
+#: admin/views/trees.php:38 views/help.php:68 views/help.php:72 views/help.php:76
+#: views/help.php:81 views/layout.php:584 views/list.php:423 views/list.php:608
+#: views/statistics.php:17
 msgid "Family tree"
 msgstr "Stamboom"
 
@@ -3285,8 +3257,8 @@ msgstr "Gedeelde adressen omzetten naar afzonderlijke adressen"
 
 #: admin/views/gedcom_export.php:424
 msgid ""
-"\"Shared addresses\" is <b>only compatible</b> with HuMo-genealogy and "
-"Haza-21 programs.<br>\n"
+"\"Shared addresses\" is <b>only compatible</b> with HuMo-genealogy and Haza-21 "
+"programs.<br>\n"
 "Other programs: convert shared addresses. The \"shared address\" option will "
 "be lost."
 msgstr ""
@@ -3339,8 +3311,8 @@ msgid ""
 "Another option is to upload GEDCOM files manually by using FTP to folder: /"
 "humo-gen/admin/gedcom_files/"
 msgstr ""
-"Het is ook mogelijk om GEDCOM-bestanden te uploaden met FTP naar de map: /"
-"humo-gen/admin/gedcom_files/"
+"Het is ook mogelijk om GEDCOM-bestanden te uploaden met FTP naar de map: /humo-"
+"gen/admin/gedcom_files/"
 
 #: admin/views/gedcom_import.php:80
 msgid "Are you sure to remove GEDCOM files?"
@@ -3353,8 +3325,7 @@ msgstr "Het GEDCOM-bestand is VERWIJDERD."
 #: admin/views/gedcom_import.php:93
 msgid "If needed remove GEDCOM files (except test GEDCOM file):"
 msgstr ""
-"Indien nodig, verwijder oude GEDCOM-bestanden (behalve het GEDCOM-"
-"testbestand):"
+"Indien nodig, verwijder oude GEDCOM-bestanden (behalve het GEDCOM-testbestand):"
 
 #: admin/views/gedcom_import.php:100
 msgid "Remove all GEDCOM files"
@@ -3390,8 +3361,7 @@ msgstr "GEDCOM-instellingen"
 #: admin/views/gedcom_import.php:169
 msgid "Add a general source connected to all persons in this GEDCOM file."
 msgstr ""
-"Voeg een algemene bron toe, verbonden met alle personen in dit GEDCOM-"
-"bestand."
+"Voeg een algemene bron toe, verbonden met alle personen in dit GEDCOM-bestand."
 
 #: admin/views/gedcom_import.php:176
 msgid ""
@@ -3403,14 +3373,14 @@ msgstr ""
 #: admin/views/gedcom_import.php:183
 msgid "Order children by date (only needed if children are in wrong order)"
 msgstr ""
-"Sorteer kinderen op datum (alleen nodig als kinderen in de verkeerde "
-"volgorde staan)"
+"Sorteer kinderen op datum (alleen nodig als kinderen in de verkeerde volgorde "
+"staan)"
 
 #: admin/views/gedcom_import.php:190
 msgid "Order families by date (only needed if families are in wrong order)"
 msgstr ""
-"Sorteer gezinnen op datum (alleen nodig als gezinnen in de verkeerde "
-"volgorde staan)"
+"Sorteer gezinnen op datum (alleen nodig als gezinnen in de verkeerde volgorde "
+"staan)"
 
 #: admin/views/gedcom_import.php:206
 msgid ""
@@ -3425,8 +3395,8 @@ msgid ""
 "In Geneanet add HuMo-genealogy picture id in the source by a person. Using "
 "this example: #media1254,media13454#"
 msgstr ""
-"Voeg in Geneanet het HuMo-genealogie foto-id toe aan de bron bij een "
-"persoon. Bijvoorbeeld: #media1254,media13454#"
+"Voeg in Geneanet het HuMo-genealogie foto-id toe aan de bron bij een persoon. "
+"Bijvoorbeeld: #media1254,media13454#"
 
 #: admin/views/gedcom_import.php:217
 msgid "Only process picture file name. For example: picture.jpg [DEFAULT]"
@@ -3450,11 +3420,9 @@ msgstr ""
 "Niet-verwerkte items weergeven bij inlezen GEDCOM (kan lange lijst zijn!)"
 
 #: admin/views/gedcom_import.php:251
-msgid ""
-"Show all numbers when processing GEDCOM (useful when a time-out occurs!)"
+msgid "Show all numbers when processing GEDCOM (useful when a time-out occurs!)"
 msgstr ""
-"Alle nummers van items weergeven bij inlezen GEDCOM (handig bij een "
-"vastloper!)"
+"Alle nummers van items weergeven bij inlezen GEDCOM (handig bij een vastloper!)"
 
 #: admin/views/gedcom_import.php:258
 msgid "Debug mode"
@@ -3492,10 +3460,9 @@ msgid ""
 "<br>Use this if the server has a time-out setting (set less seconds then "
 "server time-out).<br>0 = disable controlled time-out."
 msgstr ""
-"seconden. Gecontroleerde time-out, het GEDCOM-script wordt opnieuw gestart "
-"en voortgezet.<br>Gebruik dit als de server een time-out-instelling heeft "
-"(minder seconden instellen dan server time-out). <br> 0 =  time-out "
-"uitschakelen."
+"seconden. Gecontroleerde time-out, het GEDCOM-script wordt opnieuw gestart en "
+"voortgezet.<br>Gebruik dit als de server een time-out-instelling heeft (minder "
+"seconden instellen dan server time-out). <br> 0 =  time-out uitschakelen."
 
 #: admin/views/gedcom_import.php:298
 #, php-format
@@ -3531,8 +3498,8 @@ msgstr "ALLEEN gebruiken bij een timeout, voor vervolg klik op:"
 msgid ""
 "The data in this GEDCOM will be appended to the existing data in this tree!"
 msgstr ""
-"De gegevens van deze GEDCOM zullen worden toegevoegd bij de bestaande "
-"gegevens in deze stamboom!"
+"De gegevens van deze GEDCOM zullen worden toegevoegd bij de bestaande gegevens "
+"in deze stamboom!"
 
 #: admin/views/gedcom_import.php:701
 msgid ""
@@ -3658,8 +3625,8 @@ msgid ""
 "TIP: Use <a href=\"index.php?page=cal_date\">\"Calculated birth dates\"</a> "
 "for a better privacy filter."
 msgstr ""
-"TIP: Gebruik <a href=\"index.php?page=cal_date\">\"Berekende "
-"geboortedatum\"</a> voor een beter privacy filter."
+"TIP: Gebruik <a href=\"index.php?page=cal_date\">\"Berekende geboortedatum\"</"
+"a> voor een beter privacy filter."
 
 #: admin/views/gedcom_import2.php:21
 #, php-format
@@ -3701,8 +3668,8 @@ msgid ""
 "Group \"admin\" = website administrator.<br>\n"
 "Group \"family\" = family members or genealogists."
 msgstr ""
-"Het is mogelijk om meerdere gebruikers te hebben in %s. Elke gebruiker kan "
-"aan 1 groep worden gekoppeld.<br>\n"
+"Het is mogelijk om meerdere gebruikers te hebben in %s. Elke gebruiker kan aan "
+"1 groep worden gekoppeld.<br>\n"
 "Voorbeelden:<br>\n"
 "Groep \"guest\" (gast) = <b>gasten op de website (die niet zijn ingelogd).</"
 "b><br>\n"
@@ -3795,8 +3762,8 @@ msgstr ""
 
 #: admin/views/groups.php:194
 msgid ""
-"TOOLS menu: show \"Contact\" submenu (only shown if tree owner and email "
-"were entered)"
+"TOOLS menu: show \"Contact\" submenu (only shown if tree owner and email were "
+"entered)"
 msgstr ""
 "EXTRA menu: toon \"Contact\" submenu (wordt alleen getoond als de stamboom "
 "eigenaar en e-mailadres zijn ingevuld)"
@@ -3807,8 +3774,7 @@ msgstr "EXTRA menu: toon \"Laatste wijzigingen\" submenu"
 
 #: admin/views/groups.php:204
 msgid "Show \"Login\" link (can be changed in group \"guest\" only)"
-msgstr ""
-"Toon \"Inloggen\"-link (kan alleen in groep \"guest\" gewijzigd worden)"
+msgstr "Toon \"Inloggen\"-link (kan alleen in groep \"guest\" gewijzigd worden)"
 
 #: admin/views/groups.php:210
 msgid "Is allowed to change password"
@@ -3827,8 +3793,8 @@ msgid ""
 "(option can only be disabled if option \"Show photobook in submenu\" is "
 "disabled)"
 msgstr ""
-"(optie kan alleen worden uitgeschakeld als optie \"Toon fotoboek in "
-"submenu\" is uitgeschakeld)"
+"(optie kan alleen worden uitgeschakeld als optie \"Toon fotoboek in submenu\" "
+"is uitgeschakeld)"
 
 #: admin/views/groups.php:228
 msgid "Show Gedcom number (from gedcom file)"
@@ -3977,8 +3943,8 @@ msgid ""
 "Show hidden text/ own remarks (text between # characters in text fields, "
 "example: #check birthday#)"
 msgstr ""
-"Toon verborgen tekst/opmerkingen (tekst tussen # tekens in tekst velden, "
-"bijv. #controleer geb. datum#)"
+"Toon verborgen tekst/opmerkingen (tekst tussen # tekens in tekst velden, bijv. "
+"#controleer geb. datum#)"
 
 #: admin/views/groups.php:404
 msgid "Show text with person"
@@ -4045,11 +4011,10 @@ msgstr "Privacyfilter-instellingen"
 #: admin/views/groups.php:506
 #, php-format
 msgid ""
-"%s (alive or deceased), Aldfaer (death sign), Haza-data (filter living "
-"persons)"
+"%s (alive or deceased), Aldfaer (death sign), Haza-data (filter living persons)"
 msgstr ""
-"%s (levend of overleden), Aldfaer (vinkje ovl.) of Haza-data (levende "
-"personen filteren)"
+"%s (levend of overleden), Aldfaer (vinkje ovl.) of Haza-data (levende personen "
+"filteren)"
 
 #: admin/views/groups.php:512
 msgid "Privacy filter, filter persons born in or after this year"
@@ -4075,8 +4040,7 @@ msgstr "Privacyfilter-uitzonderingen"
 #: admin/views/groups.php:556
 msgid "DO show privacy data of persons (with the following text in own code)"
 msgstr ""
-"Privacygegevens van personen WEL weergeven (met de volgende tekst in "
-"eigencode)"
+"Privacygegevens van personen WEL weergeven (met de volgende tekst in eigencode)"
 
 #: admin/views/groups.php:573
 msgid "HIDE privacy data of persons (with the following text in own code)"
@@ -4095,12 +4059,11 @@ msgstr "Extra privacy filter opties"
 #: admin/views/groups.php:612
 msgid ""
 "Show persons with no date information<br>\n"
-"<i>with these persons the privacy filter cannot calculate if they are alive</"
-"i>"
+"<i>with these persons the privacy filter cannot calculate if they are alive</i>"
 msgstr ""
 "Personen ZONDER datum gegevens weergeven<br>\n"
-"<i>Het privacy filter kan bij deze personen niet berekenen of ze levend "
-"zijn</i>"
+"<i>Het privacy filter kan bij deze personen niet berekenen of ze levend zijn</"
+"i>"
 
 #: admin/views/groups.php:618
 msgid "With privacy show names"
@@ -4200,11 +4163,11 @@ msgstr "Database naam"
 #: admin/views/index_admin.php:85
 #, php-format
 msgid ""
-"<b>There is no database connection! To connect the MySQL database to %s, "
-"fill in these settings:</b>"
+"<b>There is no database connection! To connect the MySQL database to %s, fill "
+"in these settings:</b>"
 msgstr ""
-"<b>Er is geen database koppeling! Om de MySQL database te koppelen aan %s, "
-"vul de volgende gegevens in:</b>"
+"<b>Er is geen database koppeling! Om de MySQL database te koppelen aan %s, vul "
+"de volgende gegevens in:</b>"
 
 #: admin/views/index_admin.php:91
 msgid "Database setting"
@@ -4256,8 +4219,8 @@ msgstr "Instellingen opslaan en verbinding met database"
 
 #: admin/views/index_admin.php:148
 msgid ""
-"Sometimes it's needed to add these lines to a /php.ini and admin/php.ini "
-"files to activate the PDO driver:"
+"Sometimes it's needed to add these lines to a /php.ini and admin/php.ini files "
+"to activate the PDO driver:"
 msgstr ""
 "Soms is het nodig om deze regels toe te voegen aan een /php.ini en admin/"
 "php.ini bestand om PDO te activeren:"
@@ -4417,16 +4380,15 @@ msgid ""
 "(Re) create statistics tree table. <b>EXISTING STATISTICS TREES WILL BE "
 "REMOVED!</b>"
 msgstr ""
-"Statistieken tabel (opnieuw) maken. <b>ALLE STATISTIEKEN WORDEN VERWIJDERD!</"
-"b>"
+"Statistieken tabel (opnieuw) maken. <b>ALLE STATISTIEKEN WORDEN VERWIJDERD!</b>"
 
 #: admin/views/install.php:94
 msgid ""
 "(Re) create user table. <b>The user table will be filled with new users. "
 "Please add passwords:</b>"
 msgstr ""
-"Gebruikerstabel (opnieuw) maken. <b>De gebruikerstabel wordt gevuld met "
-"nieuwe gebruikers. Vul de wachtwoorden in:</b>"
+"Gebruikerstabel (opnieuw) maken. <b>De gebruikerstabel wordt gevuld met nieuwe "
+"gebruikers. Vul de wachtwoorden in:</b>"
 
 #: admin/views/install.php:101 admin/views/log.php:46 admin/views/users.php:49
 msgid "User"
@@ -4542,9 +4504,9 @@ msgid ""
 "items in this editor. If you find language errors in a language, please "
 "contact the programmers. They will change this in a next version!"
 msgstr ""
-"Dit is de talen editor van %s. Hier kunnen taal items gewijzigd worden. Als "
-"je fouten ziet in de talen, neem dan contact op met de programmeurs. Zij "
-"zullen dit wijzigen in een volgende versie!"
+"Dit is de talen editor van %s. Hier kunnen taal items gewijzigd worden. Als je "
+"fouten ziet in de talen, neem dan contact op met de programmeurs. Zij zullen "
+"dit wijzigen in een volgende versie!"
 
 #: admin/views/language_editor.php:164
 msgid "Translate into the right column. The untranslated items appear first."
@@ -4680,8 +4642,8 @@ msgstr "Er zijn geen nieuwe locaties gevonden om toe te voegen aan de database"
 #, php-format
 msgid "There are %s new unique birth/ death locations to add to the database."
 msgstr ""
-"Er zijn %s nieuwe unieke geboorteplaatsen/overlijdensplaatsen om toe te "
-"voegen aan de database."
+"Er zijn %s nieuwe unieke geboorteplaatsen/overlijdensplaatsen om toe te voegen "
+"aan de database."
 
 #: admin/views/maps_locations.php:123
 #, php-format
@@ -4713,15 +4675,15 @@ msgstr "Begonnen met toevoegen aan de database."
 msgid ""
 "<b>A location database could not be created.</b>\n"
 "<p>This could mean that the PHP function \"allow_url_fopen\" was disabled by "
-"your webhost for security considerations and the PHP extension \"curl\" "
-"(which is an alternative to allow_url_fopen) is not loaded on the server.\n"
+"your webhost for security considerations and the PHP extension \"curl\" (which "
+"is an alternative to allow_url_fopen) is not loaded on the server.\n"
 "<p>You could contact your webhost and request to either have "
 "\"allow_url_fopen\" enabled or \"curl\" loaded."
 msgstr ""
 "<b>De locatie database kon niet worden gemaakt.</b>\n"
 "<p>Vermoedelijk is de PHP functie \"allow_url_fopen\" uitgeschakeld bij je "
-"provider voor veiligheidsredenen en de PHP extensie \"curl\" (een "
-"alternatief voor allow_url_fopen) is niet geladen op de server.\n"
+"provider voor veiligheidsredenen en de PHP extensie \"curl\" (een alternatief "
+"voor allow_url_fopen) is niet geladen op de server.\n"
 "<p>Neem contact op met je provider en verzoek om \"allow_url_fopen\" in te "
 "schakelen of om \"curl\" te laden."
 
@@ -4748,8 +4710,7 @@ msgstr ""
 
 #: admin/views/maps_locations.php:306
 #, php-format
-msgid ""
-"In total %1$d out of %2$d new locations were passed for query to Google."
+msgid "In total %1$d out of %2$d new locations were passed for query to Google."
 msgstr ""
 "In totaal %1$d van de %2$d nieuwe locaties zijn door Google gecontroleerd."
 
@@ -4778,12 +4739,12 @@ msgstr "Wijzig deze plaats"
 
 #: admin/views/maps_settings.php:21
 msgid ""
-"The slider has 10 steps. By default the starting year is 1560 with 9 "
-"intervals of 50 years up till 2010 and beyond.<br>You can set the starting "
-"year yourself for each tree, to suit it to the earliest years in that "
-"tree<br>The 9 intervals will be calculated automatically. Some example "
-"starting years for round intervals:<br>1110 (intv. 100), 1560 (intv. 50), "
-"1695 (intv. 35),1740 (intv. 30), 1785 (intv. 25), 1830 (intv. 20)"
+"The slider has 10 steps. By default the starting year is 1560 with 9 intervals "
+"of 50 years up till 2010 and beyond.<br>You can set the starting year yourself "
+"for each tree, to suit it to the earliest years in that tree<br>The 9 "
+"intervals will be calculated automatically. Some example starting years for "
+"round intervals:<br>1110 (intv. 100), 1560 (intv. 50), 1695 (intv. 35),1740 "
+"(intv. 30), 1785 (intv. 25), 1830 (intv. 20)"
 msgstr ""
 "De keuze balk heeft 10 stappen. Standaard is het begin jaar 1560 met 9 "
 "intervallen van 50 jaar tot 2010 en verder.<br>Je kunt het start jaar "
@@ -4836,8 +4797,8 @@ msgstr "OpenStreetMap API Sleutel"
 #: admin/views/maps_worldmap.php:64
 #, php-format
 msgid ""
-"To use the Google maps options, you need a Google account. Go to: %1$s "
-"create API key %2$s and follow the instructions."
+"To use the Google maps options, you need a Google account. Go to: %1$s create "
+"API key %2$s and follow the instructions."
 msgstr ""
 "Om de Google maps-opties te gebruiken, is een Google-account nodig. Ga naar: "
 "%1$s genereer een API sleutel %2$s en volg de instructies."
@@ -4852,8 +4813,8 @@ msgstr ""
 
 #: admin/views/maps_worldmap.php:69
 msgid ""
-"Set restriction to <strong>\"HTTP referrers\"</strong> and enter your "
-"website domain name."
+"Set restriction to <strong>\"HTTP referrers\"</strong> and enter your website "
+"domain name."
 msgstr ""
 "Stel restrictie in op <strong>\"HTTP referrers\"</strong> en voer uw domein "
 "naam in."
@@ -4868,8 +4829,8 @@ msgstr "Als uw domein lijkt op \"mydomain.com\", gebruik dan:"
 
 #: admin/views/maps_worldmap.php:73
 msgid ""
-"Or: set restriction to <strong>\"IP addresses\"</strong> and enter your "
-"server IP."
+"Or: set restriction to <strong>\"IP addresses\"</strong> and enter your server "
+"IP."
 msgstr ""
 "Of: stel restrictie in op <strong>\"IP adresses\"</strong> en sla het server "
 "IP adres op."
@@ -4887,8 +4848,8 @@ msgid ""
 "Your server also has an IPv6 address. If the above IP doesn't work, try the "
 "IPv6 which would seem to be:"
 msgstr ""
-"Uw server heeft een IPv6 adres. Als het IP adres hierboven niet werkt, "
-"probeer dan dit IPv6 adres:"
+"Uw server heeft een IPv6 adres. Als het IP adres hierboven niet werkt, probeer "
+"dan dit IPv6 adres:"
 
 #: admin/views/maps_worldmap.php:80
 msgid ""
@@ -4975,8 +4936,8 @@ msgid ""
 "A shared address is only supported by the Haza-data and HuMo-genealogy "
 "programs."
 msgstr ""
-"Een gedeeld adres wordt alleen ondersteund door de Haza-data en HuMo-"
-"genealogy programma's."
+"Een gedeeld adres wordt alleen ondersteund door de Haza-data en HuMo-genealogy "
+"programma's."
 
 #: admin/views/partial/editor_addresses.php:73
 #: admin/views/settings_homepage.php:102 admin/views/settings_homepage.php:237
@@ -5071,11 +5032,10 @@ msgstr "Wijzig favicon icoon"
 
 #: admin/views/settings.php:109
 #, php-format
-msgid ""
-"Upload favicon (.ico, .svg, .png, .jpg or .jpeg). File size max: %1$d kB."
+msgid "Upload favicon (.ico, .svg, .png, .jpg or .jpeg). File size max: %1$d kB."
 msgstr ""
-"Upload favicon bestand (.ico, .svg, .png, .jpg or .jpeg). Bestandsgrootte "
-"max: %1$d kB."
+"Upload favicon bestand (.ico, .svg, .png, .jpg or .jpeg). Bestandsgrootte max: "
+"%1$d kB."
 
 #: admin/views/settings.php:115
 msgid "Scripts in &lt;head&gt; section for all pages"
@@ -5093,8 +5053,7 @@ msgstr "Tekst aan onderzijde van alle bladzijden"
 msgid ""
 "Can be used for statistics, counter, etc. It's possible to use HTML codes!"
 msgstr ""
-"Kan gebruikt worden voor statistieken, tellers, etc. HTML codes zijn "
-"mogelijk!"
+"Kan gebruikt worden voor statistieken, tellers, etc. HTML codes zijn mogelijk!"
 
 #: admin/views/settings.php:146
 #, php-format
@@ -5164,8 +5123,7 @@ msgstr "Alleen basis genealogie pagina’s weergeven voor bezoekers"
 
 #: admin/views/settings.php:268
 msgid ""
-"This option will hide ancestor, descendant and other report pages for "
-"visitors."
+"This option will hide ancestor, descendant and other report pages for visitors."
 msgstr ""
 "Met deze optie worden voorouders-, afstamming- en andere rapporten verborgen "
 "voor bezoekers."
@@ -5250,8 +5208,8 @@ msgstr "Wachtwoord vergeten e-mail adres"
 #: admin/views/settings.php:452
 msgid "To enable password forgotten option: set a sender e-mail address."
 msgstr ""
-"Als u de optie wachtwoord vergeten wilt inschakelen: stel een e-mailadres "
-"van de afzender in."
+"Als u de optie wachtwoord vergeten wilt inschakelen: stel een e-mailadres van "
+"de afzender in."
 
 #: admin/views/settings.php:460 admin/views/settings.php:468
 msgid "Email Settings"
@@ -5377,8 +5335,8 @@ msgstr "Minimaal aantal karakters in zoek vak"
 msgid ""
 "Minimum characters in search boxes (standard value=3. For Chinese set to 1)."
 msgstr ""
-"Minimaal aantal karakters in zoek vak (standaard waarde=3, voor chinees "
-"zetten op 1)."
+"Minimaal aantal karakters in zoek vak (standaard waarde=3, voor chinees zetten "
+"op 1)."
 
 #: admin/views/settings.php:635 views/fanchart.php:633
 msgid "Date display"
@@ -5454,8 +5412,8 @@ msgstr "Gebruik logo afbeelding in plaats van tekst"
 #, php-format
 msgid "Upload logo image. Recommended size: 165 x 25 px. Picture max: %1$d MB."
 msgstr ""
-"Upload logo afbeelding. Aanbevolen grootte: 165 x 25 px. Afbeelding max: "
-"%1$d MB."
+"Upload logo afbeelding. Aanbevolen grootte: 165 x 25 px. Afbeelding max: %1$d "
+"MB."
 
 #: admin/views/settings.php:769
 msgid "Link homepage"
@@ -5600,8 +5558,7 @@ msgid "Position"
 msgstr "Positie"
 
 #: admin/views/settings_homepage.php:28 admin/views/statistics_general.php:70
-#: admin/views/tree_check_changes.php:71
-#: admin/views/tree_check_integrity.php:29
+#: admin/views/tree_check_changes.php:71 admin/views/tree_check_integrity.php:29
 #: app/Model/ChatGenealogyApiModel.php:303 views/stats_persons.php:6
 #: views/stats_tree.php:11
 msgid "Item"
@@ -5728,9 +5685,9 @@ msgstr ""
 "Eigen code is de code die moet worden ingevoerd in uw genealogieprogramma "
 "onder \"eigen code of REFN\" <p> Doe het volgende: <br> 1) Voer in uw "
 "genealogieprogramma een code in. Voer bijvoorbeeld bij de stamvader de code "
-"\"stamvader\" in. <br> 2) Voer dezelfde code in deze tabel in (meerdere "
-"codes zijn mogelijk) <br> 3) Na verwerking van het GEDCOM-bestand verschijnt "
-"er een extra link in het hoofdmenu, dwz naar de stamvader! <br>"
+"\"stamvader\" in. <br> 2) Voer dezelfde code in deze tabel in (meerdere codes "
+"zijn mogelijk) <br> 3) Na verwerking van het GEDCOM-bestand verschijnt er een "
+"extra link in het hoofdmenu, dwz naar de stamvader! <br>"
 
 #: admin/views/settings_homepage.php:360
 msgid ""
@@ -5772,8 +5729,7 @@ msgstr ""
 "Hebreeuwse datum na Gregoriaanse datum weergeven: 23 dec 1980 (16 Tevet 5741)"
 
 #: admin/views/settings_special.php:25
-msgid ""
-"Place yellow Stars of David before holocaust victims in lists and reports"
+msgid "Place yellow Stars of David before holocaust victims in lists and reports"
 msgstr ""
 "Plaats gele Davidsterren voor holocaustslachtoffers in lijsten en rapporten"
 
@@ -5795,8 +5751,8 @@ msgstr ""
 
 #: admin/views/settings_special.php:42
 msgid ""
-"Add field for Hebrew name in name section of editor (instead of in "
-"\"events\" list)"
+"Add field for Hebrew name in name section of editor (instead of in \"events\" "
+"list)"
 msgstr ""
 "Voeg veld toe voor Hebreeuwse naam in naam deel van muteerscherm (i.p.v. "
 "\"gebeurtenissen\" lijst)."
@@ -5810,8 +5766,8 @@ msgstr ""
 
 #: admin/views/settings_special.php:52
 msgid ""
-"Add field for Bar/ Bat Mitsva before baptise fields (instead of in "
-"\"events\" list)"
+"Add field for Bar/ Bat Mitsva before baptise fields (instead of in \"events\" "
+"list)"
 msgstr ""
 "Voeg veld toe voor Bar/ Bat Mitsva voor geboortevelden (i.p.v. "
 "\"gebeurtenissen\" lijst)"
@@ -5838,8 +5794,7 @@ msgstr "Totaal aantal bezochte gezinnen:"
 msgid "Family statistics (numbers since last GEDCOM update)"
 msgstr "Familiestatistieken (aantallen sinds laatste GEDCOM-update)"
 
-#: admin/views/statistics_families.php:48
-#: admin/views/statistics_general.php:192
+#: admin/views/statistics_families.php:48 admin/views/statistics_general.php:192
 msgid "Most visited families:"
 msgstr "Meest bezochte gezinnen:"
 
@@ -5898,8 +5853,7 @@ msgstr "N.N."
 msgid "Collection of country statistics is disabled!"
 msgstr "Verwerken van landenstatistieken is uitgeschakeld!"
 
-#: admin/views/statistics_general.php:201
-#: admin/views/statistics_general.php:231
+#: admin/views/statistics_general.php:201 admin/views/statistics_general.php:231
 msgid "family"
 msgstr "gezin"
 
@@ -5928,8 +5882,8 @@ msgid ""
 "Statistics will be removed PERMANENTLY. Make a backup first to save the "
 "statistics data"
 msgstr ""
-"LET OP: de statistieken worden DEFINITIEF verwijderd. Maak eventueel een "
-"back-up van de database om gegevens te bewaren"
+"LET OP: de statistieken worden DEFINITIEF verwijderd. Maak eventueel een back-"
+"up van de database om gegevens te bewaren"
 
 #: admin/views/statistics_remove.php:42
 msgid "Remove ALL statistics BEFORE this date:"
@@ -6044,8 +5998,8 @@ msgstr "Op Apache kunnen we beide modi gebruiken (mediaprivacy aan en uit)."
 
 #: admin/views/thumbs.php:305
 msgid ""
-"This directory is outside the document root so media privacy mode is only "
-"one working for this directory."
+"This directory is outside the document root so media privacy mode is only one "
+"working for this directory."
 msgstr ""
 "Deze map bevindt zich buiten de document root, dus de media privacy modus "
 "werkt alleen voor deze map."
@@ -6065,8 +6019,8 @@ msgstr ""
 #: admin/views/thumbs.php:335
 #, php-format
 msgid ""
-"Couldn't create \"%s\" in this directory. You will be unable to upload "
-"files. Check if directory has write permissions."
+"Couldn't create \"%s\" in this directory. You will be unable to upload files. "
+"Check if directory has write permissions."
 msgstr ""
 "Kan \"%s\" niet aanmaken in deze map. U kunt geen bestanden uploaden. "
 "Controleer of de map schrijfrechten heeft."
@@ -6133,8 +6087,7 @@ msgstr "Testbestand \"%s\" verwijderd."
 #: admin/views/thumbs.php:418
 #, php-format
 msgid ""
-"Directory index for \"%s\" is not publicly accessible or indexing is "
-"disabled."
+"Directory index for \"%s\" is not publicly accessible or indexing is disabled."
 msgstr ""
 "Directory-index voor \"%s\" is niet openbaar toegankelijk of indexering is "
 "uitgeschakeld."
@@ -6169,11 +6122,11 @@ msgstr ""
 
 #: admin/views/thumbs.php:557
 msgid ""
-"If enabled, media files will be served by using an URL, otherwise media "
-"files will be served directly."
+"If enabled, media files will be served by using an URL, otherwise media files "
+"will be served directly."
 msgstr ""
-"Als deze optie is ingeschakeld, dan worden mediabestanden getoond via een "
-"URL, anders worden mediabestanden direct getoond."
+"Als deze optie is ingeschakeld, dan worden mediabestanden getoond via een URL, "
+"anders worden mediabestanden direct getoond."
 
 #: admin/views/thumbs.php:558
 msgid "Only use this option if showing of media is disabled for visitors."
@@ -6184,8 +6137,8 @@ msgstr ""
 #: admin/views/thumbs.php:571
 msgid ""
 "- Creating thumbnails<br>\n"
-"- ATTENTION: it may be necessary to (temporarily) change access to the "
-"folder with the pictures (rwxrwxrwx)<br>\n"
+"- ATTENTION: it may be necessary to (temporarily) change access to the folder "
+"with the pictures (rwxrwxrwx)<br>\n"
 "- Sometimes the php.ini has to be changed slightly, remove the ; before the "
 "line with:"
 msgstr ""
@@ -6218,37 +6171,37 @@ msgstr "Maak categorieën voor je fotoboeken"
 #: admin/views/thumbs.php:785
 msgid ""
 "Here you can create categories for all your photo albums.</li><li><b>A "
-"category will not be displayed in the photobook menu unless there is at "
-"least one picture for it.</b></li><li>Click \"Default\" to create one "
-"default name in all languages. Choose a language from the list to set a "
-"specific name for that language.<br><b>TIP:</b> First set an English name as "
-"default for all languages, then create specific names for those languages "
-"that you know. That way no tabs will display without a name in any language. "
-"In any case, setting a default name will not overwrite names for specific "
-"languages that you have already set.</li><li>The category prefix has to be "
-"made up of two letters and an underscore (like: <b>sp_</b> or <b>ws_</b>).</"
-"li><li>Pictures that you want to appear in a specific category have to be "
-"named with that prefix like: <b>sp_</b>John Smith.jpg</li><li>Pictures that "
-"you want to be displayed in the default photo category don't need a prefix."
+"category will not be displayed in the photobook menu unless there is at least "
+"one picture for it.</b></li><li>Click \"Default\" to create one default name "
+"in all languages. Choose a language from the list to set a specific name for "
+"that language.<br><b>TIP:</b> First set an English name as default for all "
+"languages, then create specific names for those languages that you know. That "
+"way no tabs will display without a name in any language. In any case, setting "
+"a default name will not overwrite names for specific languages that you have "
+"already set.</li><li>The category prefix has to be made up of two letters and "
+"an underscore (like: <b>sp_</b> or <b>ws_</b>).</li><li>Pictures that you want "
+"to appear in a specific category have to be named with that prefix like: "
+"<b>sp_</b>John Smith.jpg</li><li>Pictures that you want to be displayed in the "
+"default photo category don't need a prefix."
 msgstr ""
-"Hier kun je categorieën maken voor je fotoboeken.</li><li><b>Er moet "
-"minimaal één foto in de categorie staan voordat de categorie wordt getoond.</"
-"b></li><li>Klik \"Standaard\" voor een standaardnaam in meerdere talen. "
-"Selecteer een taal om een naam in die taal aan te maken.<br><b>TIP:</b> Stel "
-"eerst een Engelse naam in als standaard voor alle talen, en maak dan "
-"specifieke namen voor de talen die je kent. Dan wordt er altijd een naam "
-"getoond.</li><li>Het categorievoorvoegsel moet bestaan uit 2 letters en een "
-"_ teken (zoals: <b>sp_</b> or <b>ws_</b>).</li><li>Afbeeldingen die in een "
-"categorie moeten komen moeten beginnen met het voorvoegsel: <b>sp_</b>John "
-"Smith.jpg</li><li>Standaard afbeeldingen hoeven geen voorvoegsel te hebben."
+"Hier kun je categorieën maken voor je fotoboeken.</li><li><b>Er moet minimaal "
+"één foto in de categorie staan voordat de categorie wordt getoond.</b></"
+"li><li>Klik \"Standaard\" voor een standaardnaam in meerdere talen. Selecteer "
+"een taal om een naam in die taal aan te maken.<br><b>TIP:</b> Stel eerst een "
+"Engelse naam in als standaard voor alle talen, en maak dan specifieke namen "
+"voor de talen die je kent. Dan wordt er altijd een naam getoond.</li><li>Het "
+"categorievoorvoegsel moet bestaan uit 2 letters en een _ teken (zoals: <b>sp_</"
+"b> or <b>ws_</b>).</li><li>Afbeeldingen die in een categorie moeten komen "
+"moeten beginnen met het voorvoegsel: <b>sp_</b>John Smith.jpg</"
+"li><li>Standaard afbeeldingen hoeven geen voorvoegsel te hebben."
 
 #: admin/views/thumbs.php:786
 msgid ""
-"A (sub)directory could also be a category. Example: category prefix = ab_, "
-"the directory name = ab."
+"A (sub)directory could also be a category. Example: category prefix = ab_, the "
+"directory name = ab."
 msgstr ""
-"Een (sub)directory kan ook een categorie zijn. Voorbeeld: "
-"categorievoorvoegsel = ab_, de mapnaam = ab."
+"Een (sub)directory kan ook een categorie zijn. Voorbeeld: categorievoorvoegsel "
+"= ab_, de mapnaam = ab."
 
 #: admin/views/thumbs.php:794
 msgid "Category name"
@@ -6357,8 +6310,8 @@ msgstr ""
 
 #: admin/views/tree_check.php:55
 msgid ""
-"This item checks for impossible dates (such as \"31 apr 1920\"), future "
-"dates, incomplete dates (\"3 apr\") and invalid GEDCOM date entries."
+"This item checks for impossible dates (such as \"31 apr 1920\"), future dates, "
+"incomplete dates (\"3 apr\") and invalid GEDCOM date entries."
 msgstr ""
 "Dit item controleert onmogelijke datums (zoals \"31 apr 1920\"), toekomstige "
 "datums, onvolledige datums (\"3 apr\") en ongeldige GEDCOM-noteringen."
@@ -6384,8 +6337,7 @@ msgstr ""
 "\"int\", \"cal\""
 
 #: admin/views/tree_check.php:59
-msgid ""
-"Only valid double prefixes: \"from 1898 to 1899\", \"bet 1850 and 1860\""
+msgid "Only valid double prefixes: \"from 1898 to 1899\", \"bet 1850 and 1860\""
 msgstr ""
 "De enige geldige dubbele voorzetsels: \"from 1898 to 1899\", \"bet 1850 and "
 "1860\""
@@ -6395,9 +6347,8 @@ msgid ""
 "Invalid GEDCOM entries: \"1877-1879\" (-> bet 1877 and 1879), \"12 april "
 "2003\" (-> 12 apr 2003), \"cir 1884\" (-> abt 1884), \"1845 ?\" (abt 1845)"
 msgstr ""
-"Ongeldige GEDCOM-noteringen: \"1877-1879\" (-> bet 1877 and 1879), \"12 "
-"april 2003\" (-> 12 apr 2003), \"cir 1884\" (-> abt 1884), \"1845 ?\" (abt "
-"1845)"
+"Ongeldige GEDCOM-noteringen: \"1877-1879\" (-> bet 1877 and 1879), \"12 april "
+"2003\" (-> 12 apr 2003), \"cir 1884\" (-> abt 1884), \"1845 ?\" (abt 1845)"
 
 #: admin/views/tree_check.php:63
 msgid ""
@@ -6409,8 +6360,7 @@ msgstr "Met deze optie kunt u de databasetabellen controleren."
 msgid ""
 "Here you can view the latest changes that were made to data in your database."
 msgstr ""
-"Hier kunt u de laatste veranderingen zien die in de database zijn "
-"aangebracht."
+"Hier kunt u de laatste veranderingen zien die in de database zijn aangebracht."
 
 #: admin/views/tree_check_changes.php:16
 msgid "Select editor:"
@@ -6420,9 +6370,8 @@ msgstr "Selecteer editor:"
 msgid "All editors"
 msgstr "Alle editors"
 
-#: admin/views/tree_check_changes.php:51
-#: app/Model/ChatGenealogyApiModel.php:304 views/help.php:68
-#: views/layout.php:591 views/statistics.php:20
+#: admin/views/tree_check_changes.php:51 app/Model/ChatGenealogyApiModel.php:304
+#: views/help.php:68 views/layout.php:591 views/statistics.php:20
 msgid "Persons"
 msgstr "Personen"
 
@@ -6513,8 +6462,7 @@ msgstr "Huwelijksdatum - minder dan x jaar na geboortedatum."
 #: admin/views/tree_check_consistency.php:205
 msgid "Marriage age - age difference of more than x years between partners."
 msgstr ""
-"Leeftijd bij huwelijk - leeftijdsverschil van meer dan x jaren tussen "
-"partners."
+"Leeftijd bij huwelijk - leeftijdsverschil van meer dan x jaren tussen partners."
 
 #: admin/views/tree_check_consistency.php:212
 msgid "Death date - after burial date."
@@ -6546,8 +6494,7 @@ msgstr "Leeftijd (volgens begrafenisdatum) - meer dan x jaren."
 
 #: admin/views/tree_check_consistency.php:271
 msgid "Age (up till today) - more than x years. <b>(may give long list!)</b>."
-msgstr ""
-"Leeftijd (tot nu) - meer dan x jaren <b>(kan een lange lijst zijn!)</b>."
+msgstr "Leeftijd (tot nu) - meer dan x jaren <b>(kan een lange lijst zijn!)</b>."
 
 #: admin/views/tree_check_consistency.php:288
 #: admin/views/tree_check_invalid.php:16 include/EditorEvent.php:130
@@ -6818,10 +6765,8 @@ msgid "Invalid person dates:"
 msgstr "Ongeldige persoons datums:"
 
 #: admin/views/tree_check_invalid.php:58 admin/views/tree_check_invalid.php:110
-#: admin/views/tree_check_invalid.php:129
-#: admin/views/tree_check_invalid.php:148
-#: admin/views/tree_check_invalid.php:167
-#: admin/views/tree_check_invalid.php:186
+#: admin/views/tree_check_invalid.php:129 admin/views/tree_check_invalid.php:148
+#: admin/views/tree_check_invalid.php:167 admin/views/tree_check_invalid.php:186
 #: admin/views/tree_check_invalid.php:205
 msgid "No invalid dates found"
 msgstr "Geen ongeldige datums gevonden"
@@ -6862,8 +6807,7 @@ msgstr "Klik op gebeurtenissen bij huwelijk"
 msgid "Click relevant person source"
 msgstr "Klik op relevante persoons bron"
 
-#: admin/views/tree_check_invalid.php:334
-#: admin/views/tree_check_invalid.php:407
+#: admin/views/tree_check_invalid.php:334 admin/views/tree_check_invalid.php:407
 msgid "Click addresses"
 msgstr "Klik op adressen"
 
@@ -6879,8 +6823,7 @@ msgstr "Klik op relevante gebeurtenissen bron"
 msgid "Address editor"
 msgstr "Adres editor"
 
-#: admin/views/tree_check_invalid.php:419
-#: admin/views/tree_check_invalid.php:434
+#: admin/views/tree_check_invalid.php:419 admin/views/tree_check_invalid.php:434
 #: admin/views/tree_check_invalid.php:448
 msgid "search for:"
 msgstr "zoek naar:"
@@ -6901,10 +6844,8 @@ msgstr "E-mailadres"
 
 #: admin/views/tree_data.php:17
 msgid ""
-"E-mail address will not be shown on the site: an e-mail form will be "
-"generated!"
-msgstr ""
-"E-mailadres komt niet op de site: er wordt een e-mailformulier gemaakt!"
+"E-mail address will not be shown on the site: an e-mail form will be generated!"
+msgstr "E-mailadres komt niet op de site: er wordt een e-mailformulier gemaakt!"
 
 #: admin/views/tree_data.php:54
 msgid "Standard"
@@ -6940,8 +6881,8 @@ msgid ""
 "they are identical, press \"Merge right into left\"."
 msgstr ""
 "Vergelijk deze twee personen zorgvuldig. Alleen als u <b>helemaal zeker</b> "
-"bent dat het dezelfde persoon betreft, druk op de knop \"Combineer rechts "
-"met links\"."
+"bent dat het dezelfde persoon betreft, druk op de knop \"Combineer rechts met "
+"links\"."
 
 #: admin/views/tree_merge.php:51 admin/views/tree_merge.php:132
 #: admin/views/tree_merge.php:180
@@ -7001,8 +6942,7 @@ msgstr " is succesvol gecombineerd met "
 #: admin/views/tree_merge.php:213
 #, php-format
 msgid ""
-"After this merge there are %d surrounding relatives to be checked for "
-"merging!"
+"After this merge there are %d surrounding relatives to be checked for merging!"
 msgstr ""
 "Na deze combinatie zijn er %d familieleden te onderzoeken voor mogelijk "
 "combineren!"
@@ -7019,8 +6959,8 @@ msgstr ""
 "gebruiken om te zien welke familieleden er ook gecombineerd moeten worden.</"
 "b><br>\n"
 "Terwijl de optie \"Familieleden combineren\" wordt uitgevoerd, worden "
-"automatisch nieuwe familieleden toegevoegd als dit nodig is na een "
-"combinatie.<br>\n"
+"automatisch nieuwe familieleden toegevoegd als dit nodig is na een combinatie."
+"<br>\n"
 "Dit is de makkelijkste manier om er zeker van te zijn dat u niemand over het "
 "hoofd ziet."
 
@@ -7078,9 +7018,9 @@ msgid ""
 "It is recommended to continue with <b>\"Relatives merge\"</b> to consider "
 "merging persons affected by previous merges that were performed."
 msgstr ""
-"We dringen er op aan nu door te gaan met de optie \"Familieleden "
-"combineren\", zodat U personen kunt combineren die zijn aangetast door de "
-"vorige combinatie(s)."
+"We dringen er op aan nu door te gaan met de optie \"Familieleden combineren\", "
+"zodat U personen kunt combineren die zijn aangetast door de vorige "
+"combinatie(s)."
 
 #: admin/views/tree_merge.php:291
 msgid "You may wish to proceed with duplicate merge or manual merge."
@@ -7119,15 +7059,14 @@ msgid ""
 "As a last resort you can perform manual merges."
 msgstr ""
 "<b>BELANGRIJK:</b> Geen van deze knoppen zal onmiddellijk een combinatie "
-"veroorzaken. U zult eerst meer informatie krijgen en dan kunt u besluiten of "
-"u door wilt gaan en de combinaties wilt maken.<br><br>\n"
+"veroorzaken. U zult eerst meer informatie krijgen en dan kunt u besluiten of u "
+"door wilt gaan en de combinaties wilt maken.<br><br>\n"
 "<b>TIP:</b> Begin met het automatisch combineren om eerst alle "
 "vanzelfsprekende combinaties weg te werken. (Als er geen automatische "
-"combinaties worden gevonden, probeer dan eerst het \"dubbelen zoeken\")."
-"<br>\n"
+"combinaties worden gevonden, probeer dan eerst het \"dubbelen zoeken\").<br>\n"
 "Het automatisch of dubbelen combineren zal wellicht meerdere familieleden "
-"opleveren die ook gecombineerd moeten worden. Ga daarom zo gauw mogelijk "
-"door met de \"Familieleden combineren\" optie.<br>\n"
+"opleveren die ook gecombineerd moeten worden. Ga daarom zo gauw mogelijk door "
+"met de \"Familieleden combineren\" optie.<br>\n"
 "Als u klaar bent met het familieleden combineren, zult u doorgaans de meeste "
 "of alle nodige combinaties hebben voltooid.<br>\n"
 "Als er toch nog over zijn, kunt u deze altijd combineren met de optie "
@@ -7148,72 +7087,70 @@ msgstr ""
 #: admin/views/tree_merge.php:359
 msgid ""
 "This button will become available if you have made merges, and surrounding "
-"relatives (parents, children or spouses) have to be considered for merging "
-"too.<br>\n"
+"relatives (parents, children or spouses) have to be considered for merging too."
+"<br>\n"
 "By pressing this button, you can then continue to check the surrounding "
 "relatives, pair by pair, and merge them if necessary. If those merges will "
 "create additional surrounding relatives to consider, they will be "
 "automatically added to the list.<br>\n"
-"Surrounding relatives are saved to the database and you can also return to "
-"it at a later stage."
+"Surrounding relatives are saved to the database and you can also return to it "
+"at a later stage."
 msgstr ""
 "Deze knop zal bruikbaar worden als er al combinaties zijn uitgevoerd en zijn "
-"er familieleden gevonden (ouders, kinderen, echtgenoten) die ook op "
-"combineren moeten worden onderzocht.<br>\n"
+"er familieleden gevonden (ouders, kinderen, echtgenoten) die ook op combineren "
+"moeten worden onderzocht.<br>\n"
 "Met deze knop kunt U dan een voor een paren van familieleden bekijken en "
-"besluiten of ze gecombineerd moeten worden. Als deze volgende combinaties "
-"weer nieuwe mogelijke combinaties zullen opleveren, worden die automatisch "
+"besluiten of ze gecombineerd moeten worden. Als deze volgende combinaties weer "
+"nieuwe mogelijke combinaties zullen opleveren, worden die automatisch "
 "toegevoegd aan de lijst van te bekijken familieleden.<br>\n"
 "De lijst van de mogelijk te combineren familieleden wordt opgeslagen in de "
 "database, zodat U er ook later weer mee door kan gaan."
 
 #: admin/views/tree_merge.php:372
 msgid ""
-"You will be presented, one after the other, with pairs of possible "
-"duplicates to consider for merging.<br>\n"
+"You will be presented, one after the other, with pairs of possible duplicates "
+"to consider for merging.<br>\n"
 "After a merge you can switch to \"relatives merge\" and after that return to "
 "duplicate search where you left off."
 msgstr ""
-"U krijgt één voor één paren van mogelijke dubbelen te zien om te beslissen "
-"of u ze wilt combineren.<br>\n"
+"U krijgt één voor één paren van mogelijke dubbelen te zien om te beslissen of "
+"u ze wilt combineren.<br>\n"
 "Na iedere combinatie kunt u overstappen op \"Familieleden combineren\" en "
 "daarna weer terug gaan naar het dubbelen combineren."
 
 #: admin/views/tree_merge.php:383
 msgid "You can pick two persons out of the database to consider for merging."
 msgstr ""
-"Kies twee personen uit de database om te zien of ze gecombineerd moeten "
-"worden."
+"Kies twee personen uit de database om te zien of ze gecombineerd moeten worden."
 
 #: admin/views/tree_merge.php:392
-msgid ""
-"Here you can change the default filters for the different merge options."
+msgid "Here you can change the default filters for the different merge options."
 msgstr ""
 "Hier kunt u de standaardinstellingen aanpassen voor de verschillende "
 "combinerings opties."
 
 #: admin/views/tree_merge_automatic.php:13
 msgid ""
-"Automatic merge will go through the entire database and merge all persons "
-"who comply with ALL the following conditions:<br>\n"
-"<ul><li>Both persons have a first name and a last name and they are "
-"identical</li>\n"
+"Automatic merge will go through the entire database and merge all persons who "
+"comply with ALL the following conditions:<br>\n"
+"<ul><li>Both persons have a first name and a last name and they are identical</"
+"li>\n"
 "<li>Both persons have parents with first and last names and those names are "
 "identical</li>\n"
 "<li>Both persons' parents have a marriage date and it is identical (This can "
 "be disabled under \"Settings\")</li>\n"
 "<li>Both persons have a birth date and it is identical OR both have a death "
 "date and it is identical</li></ul>\n"
-"<b>Please note that the automatic merge may take quite some time, depending "
-"on the size of the database and the number of merges.</b><br>\n"
+"<b>Please note that the automatic merge may take quite some time, depending on "
+"the size of the database and the number of merges.</b><br>\n"
 "You will be notified of results as the action is completed"
 msgstr ""
 "De optie \"automatisch combineren\" zal de hele database doorgaan en alle "
 "personen combineren die aan ALLE volgende voorwaarden voldoen:<br>\n"
-"<ul><li>Beide personen hebben een voor- en achternaam en deze zijn identiek."
-"</li>\n"
-"<li>Beide personen hebben ouders die voor- en achternamen hebben en deze "
-"namen zijn identiek.</li>\n"
+"<ul><li>Beide personen hebben een voor- en achternaam en deze zijn identiek.</"
+"li>\n"
+"<li>Beide personen hebben ouders die voor- en achternamen hebben en deze namen "
+"zijn identiek.</li>\n"
 "<li>De ouders van beide personen hebben een trouw datum en deze is identiek "
 "(dit kan worden uitgezet in \"Instellingen\").</li>\n"
 "<li>Beide personen hebben een geboortedatum en die datum is identiek OF "
@@ -7236,40 +7173,39 @@ msgid ""
 "By default, people with blank first or last names are included. You can "
 "disable that under \"Settings\" in the main menu.</li>\n"
 "<li>Same birthdate or same deathdate.<br>\n"
-"By default, when one or both persons have a missing birth/death date they "
-"will still be included when the name matches.\n"
+"By default, when one or both persons have a missing birth/death date they will "
+"still be included when the name matches.\n"
 "You can change that under \"Settings\" in the main menu.</li></ul>\n"
-"The found duplicates will be presented to you, one pair after the other, "
-"with their details.<br>\n"
+"The found duplicates will be presented to you, one pair after the other, with "
+"their details.<br>\n"
 "You can then decide whether to accept the default merge, or change which "
 "details of the right person will be merged into the left.<br>\n"
-"If you decide not to merge this pair, you can \"skip\" to the next pair."
-"<br>\n"
+"If you decide not to merge this pair, you can \"skip\" to the next pair.<br>\n"
 "If after the merge there are surrounding relatives that might need merging "
 "too, you will be urged to move to \"Relatives merge\"<br>\n"
-"If you have interrupted a duplicate merge in this session (for example to "
-"move to \"relatives merge\"),\n"
+"If you have interrupted a duplicate merge in this session (for example to move "
+"to \"relatives merge\"),\n"
 "this page will also show a \"Continue duplicate merge\" button so you can "
 "continue where you left off.<br>\n"
-"<b>Please note that generating the duplicates may take some time, depending "
-"on the size of the tree.</b>"
+"<b>Please note that generating the duplicates may take some time, depending on "
+"the size of the tree.</b>"
 msgstr ""
-"Met \"Dubbelen combineren\" zal het programma alle personen zoeken die "
-"voldoen aan een vast aantal criteria voor identieke gegevens.\n"
+"Met \"Dubbelen combineren\" zal het programma alle personen zoeken die voldoen "
+"aan een vast aantal criteria voor identieke gegevens.\n"
 "Dit zijn de criteria:\n"
 "<ul><li>Zelfde achternaam en voornaam.<br>\n"
 "Als standaard worden ook personen zonder voor- of achternaam onderzocht. U "
 "kunt dit veranderen onder \"Instellingen\" in het hoofd merge menu.</li>\n"
 "<li>Zelfde geboortedatum of zelfde overlijdensdatum.<br>\n"
-"Als standaard worden personen met dezelfde voor- en achternaam opgenomen, "
-"ook al ontbreekt een geboorte- of overlijdensdatum.\n"
+"Als standaard worden personen met dezelfde voor- en achternaam opgenomen, ook "
+"al ontbreekt een geboorte- of overlijdensdatum.\n"
 "U kunt dit veranderen onder \"Instellingen\" in het hoofd merge menu.</li?</"
 "ul>\n"
 "De gevonden dubbelen zullen U een voor een getoond worden, met hun details."
 "<br>\n"
 " Dan kunt U beslissen of U de standaard combinatie wilt aannemen of zelf "
-"aanpassen welke gegevens van de rechter persoon zullen worden overgenomen "
-"naar de linker persoon.<br>\n"
+"aanpassen welke gegevens van de rechter persoon zullen worden overgenomen naar "
+"de linker persoon.<br>\n"
 "Als U besluit dit paar niet te combineren, kunt U het overslaan en doorgaan "
 "naar het volgend paar.<br>\n"
 "Als er na het combineren familieleden zijn die misschien ook moeten worden "
@@ -7299,8 +7235,8 @@ msgid ""
 "You can enter names (or part of names) or GEDCOM no. (INDI), or leave boxes "
 "empty"
 msgstr ""
-"U kunt een naam (of een gedeelte ervan) of GEDCOM-nr. in de zoekvakjes "
-"zetten, of een vakje leeg laten"
+"U kunt een naam (of een gedeelte ervan) of GEDCOM-nr. in de zoekvakjes zetten, "
+"of een vakje leeg laten"
 
 #: admin/views/tree_merge_manual.php:97
 msgid ""
@@ -7308,8 +7244,8 @@ msgid ""
 "list with all persons in the database. (May take a few seconds)</b>"
 msgstr ""
 "<b>TIP: als u \"zoeken\" klikt met lege voornaam <u>en</u> achternaam vakjes "
-"krijgt u een lijst met alle namen in de database (kan een paar seconden "
-"duren).</b>"
+"krijgt u een lijst met alle namen in de database (kan een paar seconden duren)."
+"</b>"
 
 #: admin/views/tree_merge_manual.php:105
 msgid "GEDCOM no. (\"I43\")"
@@ -7337,44 +7273,21 @@ msgid "Max characters to match firstname:"
 msgstr "Maximaal aantal letters om als indentiek te worden beschouwd:"
 
 #: admin/views/tree_merge_settings.php:30
-#, fuzzy
 msgid ""
 "In different trees, first names may be listed differently: Thomas Julian "
 "Booth, Thomas J. Booth, Thomas Booth etc. By default a match of the first 10 "
 "characters of the first name will be considered a match. You can change this "
 "to another value. Try and find the right balance: if you set a low number of "
-"chars you will get many unwanted possible matches. If you set it too high, "
-"you may miss possible matches as in the example names above."
+"chars you will get many unwanted possible matches. If you set it too high, you "
+"may miss possible matches as in the example names above."
 msgstr ""
-"In verschillende GEDCOM-bestanden kunnen de namen anders zijn vermeld: Jan "
-"Willem Willeman, Jan W. Willeman, Jan Willeman etc.Als standaard worden de "
-"eerste 10 letters van de voornaam gebruikt om identieke namen te vinden. U "
-"kunt dit op een ander nummer instellen. Probeer het juiste evenwicht te "
-"vinden: als U een laag nummer instelt, kunt U makkelijk een heel groot "
-"aantal mogelijke dubbelen krijgen. Als U het te hoog zet, kunt U mogelijke "
-"dubbelen missen. Als standaard zullen twee personen met ontbrekende "
-"achternamen worden opgenomen als mogelijke dubbelen. Twee personen die "
-"\"Jaap\" heten (zonder achternaam) zullen als mogelijke dubbelen worden "
-"beschouwd. Als U veel van dit soort gevallen heeft, kan dit een heel lange "
-"lijst opleveren. In dit geval wilt U deze optie misschien uitzetten, zodat "
-"alleen personen die een achternaam hebben zullen worden opgenomen. Zelfde "
-"als hierboven, maar voor voornamen. Als dit aanstaat (standaard), dan zullen "
-"alle personen die \"Willemse\" heten (zonder voornaam) als mogelijke "
-"dubbelen worden beschouwd. Als U veel van dit soort gevallen heeft, kan dit "
-"een lange lijst geven en wilt U het misschien liever uitzetten. Als "
-"standaard, bij personen met dezelfde namen, worden ze ook als mogelijke "
-"dubbelen beschouwd wanner een van hen of beiden geen geboorte/overlijdens "
-"datum hebben. In bepaalde gevallen kan dit een lange lijst van mogelijke "
-"dubbelen geven. U kunt dit uitzetten, zodat alleen personen die naast een "
-"identieke naam ook een identieke geboorte- of overlijdensdatum hebben, als "
-"mogelijke dubbelen zullen worden beschouwd. Dit kan de lijst drastisch "
-"verkorten, maar U kunt er natuurlijk ook vele mogelijke dubbelen door "
-"missen. Automatisch combineren is een gevaarlijke bezigheid. Daarom worden "
-"er vele criteria gebruikt om er absoluut zeker van te zijn dat het om "
-"identieke personen gaat. Naast identieke voor- en achternaam, identieke "
-"geboorte- of overlijdensdatums en identieke namen van alle ouders, wordt ook "
-"de trouwdatum van de ouderparen vergeleken. Als U dit een beetje teveel "
-"vindt, kunt U de trouwdatum van de ouders uitzetten."
+"In verschillende stambomen kunnen voornamen anders vermeld staan: Thomas "
+"Julian Booth, Thomas J. Booth, Thomas Booth enzovoort. Standaard wordt een "
+"overeenkomst van de eerste 10 tekens van de voornaam als een match beschouwd. "
+"Dit kan worden gewijzigd in een andere waarde. Probeer de juiste balans te "
+"vinden: bij een laag aantal tekens ontstaan veel ongewenste mogelijke matches. "
+"Bij een te hoog aantal kunnen mogelijke matches worden gemist, zoals in de "
+"voorbeeldnamen hierboven."
 
 #: admin/views/tree_merge_settings.php:39
 msgid "include blank lastnames"
@@ -7383,16 +7296,16 @@ msgstr "inclusief lege achternamen"
 #: admin/views/tree_merge_settings.php:47
 msgid ""
 "By default two persons with missing lastnames will be included as possible "
-"duplicates. Two persons called \"John\" without lastname will be considered "
-"a possible match. If you have many cases like this you could get a very long "
+"duplicates. Two persons called \"John\" without lastname will be considered a "
+"possible match. If you have many cases like this you could get a very long "
 "list of possible duplicates and you might want to disable this, so only "
 "persons with lastnames will be included."
 msgstr ""
 "Als standaard zullen twee personen met ontbrekende achternamen worden "
 "opgenomen als mogelijke dubbelen. Twee personen die \"Jaap\" heten (zonder "
-"achternaam) zullen als mogelijke dubbelen worden beschouwd. Als u veel van "
-"dit soort gevallen heeft, kan dit een heel lange lijst opleveren. In dit "
-"geval wilt u deze optie misschien uitzetten, zodat alleen personen die een "
+"achternaam) zullen als mogelijke dubbelen worden beschouwd. Als u veel van dit "
+"soort gevallen heeft, kan dit een heel lange lijst opleveren. In dit geval "
+"wilt u deze optie misschien uitzetten, zodat alleen personen die een "
 "achternaam hebben zullen worden opgenomen."
 
 #: admin/views/tree_merge_settings.php:52
@@ -7401,10 +7314,10 @@ msgstr "inclusief lege voornamen"
 
 #: admin/views/tree_merge_settings.php:60
 msgid ""
-"Same as above, but for first names. When enabled (default), all persons "
-"called \"Smith\" without first name will be considered possible duplicates "
-"of each other. If you have many cases like this it could give you a long "
-"list and you might want to disable it."
+"Same as above, but for first names. When enabled (default), all persons called "
+"\"Smith\" without first name will be considered possible duplicates of each "
+"other. If you have many cases like this it could give you a long list and you "
+"might want to disable it."
 msgstr ""
 "Zelfde als hierboven, maar voor voornamen. Als dit aanstaat (standaard), dan "
 "zullen alle personen die \"Willemse\" heten (zonder voornaam) als mogelijke "
@@ -7418,20 +7331,19 @@ msgstr "inclusief lege datums"
 msgid ""
 "By default, two persons with identical names, but with one or both missing "
 "birth/death dates are considered possible duplicates. In certain trees this "
-"can give a long list of possible duplicates. You can choose to disable this "
-"so only persons who both have a birth or death date and this date is "
-"identical, will be considered a possible match. This can drastically cut "
-"down the number of possible duplicates, but of course you may also miss out "
-"on pairs that actually are duplicates."
+"can give a long list of possible duplicates. You can choose to disable this so "
+"only persons who both have a birth or death date and this date is identical, "
+"will be considered a possible match. This can drastically cut down the number "
+"of possible duplicates, but of course you may also miss out on pairs that "
+"actually are duplicates."
 msgstr ""
 "Als standaard, bij personen met dezelfde namen, worden ze ook als mogelijke "
-"dubbelen beschouwd wanner een van hen of beiden geen geboorte/"
-"overlijdensdatum hebben. In bepaalde gevallen kan dit een lange lijst van "
-"mogelijke dubbelen geven. U kunt dit uitzetten, zodat alleen personen die "
-"naast een identieke naam ook een identieke geboorte- of overlijdensdatum "
-"hebben, als mogelijke dubbelen zullen worden beschouwd. Dit kan de lijst "
-"drastisch verkorten, maar U kunt er natuurlijk ook vele mogelijke dubbelen "
-"door missen."
+"dubbelen beschouwd wanner een van hen of beiden geen geboorte/overlijdensdatum "
+"hebben. In bepaalde gevallen kan dit een lange lijst van mogelijke dubbelen "
+"geven. U kunt dit uitzetten, zodat alleen personen die naast een identieke "
+"naam ook een identieke geboorte- of overlijdensdatum hebben, als mogelijke "
+"dubbelen zullen worden beschouwd. Dit kan de lijst drastisch verkorten, maar U "
+"kunt er natuurlijk ook vele mogelijke dubbelen door missen."
 
 #: admin/views/tree_merge_settings.php:82
 msgid "include parents marriage date:"
@@ -7439,18 +7351,18 @@ msgstr "inclusief trouwdatum van ouders:"
 
 #: admin/views/tree_merge_settings.php:90
 msgid ""
-"Automatic merging is a dangerous business. Therefore many clauses are used "
-"to make sure the persons are indeed identical. Besides identical names, "
-"identical birth or death dates and identical names of parents, also the "
-"parents' wedding date is included. If you consider this too much and rely on "
-"the above clauses, you can disable this."
+"Automatic merging is a dangerous business. Therefore many clauses are used to "
+"make sure the persons are indeed identical. Besides identical names, identical "
+"birth or death dates and identical names of parents, also the parents' wedding "
+"date is included. If you consider this too much and rely on the above clauses, "
+"you can disable this."
 msgstr ""
 "Automatisch combineren is een gevaarlijke bezigheid. Daarom worden er vele "
 "criteria gebruikt om er absoluut zeker van te zijn dat het om identieke "
 "personen gaat. Naast identieke voor- en achternaam, identieke geboorte- of "
-"overlijdensdatums en identieke namen van alle ouders, wordt ook de "
-"trouwdatum van de ouderparen vergeleken. Als u dit een beetje teveel vindt, "
-"kunt u de trouwdatum van de ouders uitzetten."
+"overlijdensdatums en identieke namen van alle ouders, wordt ook de trouwdatum "
+"van de ouderparen vergeleken. Als u dit een beetje teveel vindt, kunt u de "
+"trouwdatum van de ouders uitzetten."
 
 #: admin/views/tree_merge_settings.php:99
 msgid "Reset"
@@ -7469,8 +7381,8 @@ msgid ""
 "Add \"Default\" (e.g. english) texts  for all languages, and/ or select a "
 "language to add texts for that specific language"
 msgstr ""
-"Voeg \"Standaard\" (bijv. Engelse) teksten in voor alle talen, en/of "
-"selecteer een taal om teksten voor die taal in te voeren"
+"Voeg \"Standaard\" (bijv. Engelse) teksten in voor alle talen, en/of selecteer "
+"een taal om teksten voor die taal in te voeren"
 
 #: admin/views/tree_text.php:40
 msgid "Extra text in main menu"
@@ -7516,11 +7428,10 @@ msgid "Selected:"
 msgstr "Geselecteerd:"
 
 #: admin/views/trees.php:26
-msgid ""
-"Are you sure you want to remove this tree <b>AND all its statistics</b>?"
+msgid "Are you sure you want to remove this tree <b>AND all its statistics</b>?"
 msgstr ""
-"Weet je zeker dat je deze stamboom <b>EN de bijbehorende statistieken</b> "
-"wilt verwijderen?"
+"Weet je zeker dat je deze stamboom <b>EN de bijbehorende statistieken</b> wilt "
+"verwijderen?"
 
 #: admin/views/trees.php:61
 msgid "Family tree texts (per language)"
@@ -7535,8 +7446,7 @@ msgid "Update procedure"
 msgstr "Update procedure"
 
 #: admin/views/update.php:15
-msgid ""
-"Multiple updates will be done. It is recommended to do a database backup!"
+msgid "Multiple updates will be done. It is recommended to do a database backup!"
 msgstr ""
 "Er worden meerdere updates uitgevoerd. Het wordt aanbevolen om een database "
 "back-up te maken!"
@@ -7594,17 +7504,16 @@ msgid "Unblock IP address"
 msgstr "IP adres vrijgeven"
 
 #: app/Controller/AncestorChartController.php:27
-#: app/Controller/AncestorSheetController.php:30
-#: app/Model/AncestorModel.php:128 views/ancestor_sheet.php:32
-#: views/ancestor_sheet_pdf.php:308 views/ancestor_sheet_pdf.php:327
-#: views/help.php:34
+#: app/Controller/AncestorSheetController.php:30 app/Model/AncestorModel.php:128
+#: views/ancestor_sheet.php:32 views/ancestor_sheet_pdf.php:308
+#: views/ancestor_sheet_pdf.php:327 views/help.php:34
 msgid "Ancestor sheet"
 msgstr "Kwartierblad"
 
-#: app/Controller/AncestorReportController.php:38
-#: app/Model/AncestorModel.php:109 include/PersonPopup.php:94
-#: views/ancestor_report_pdf.php:41 views/ancestor_report_pdf.php:55
-#: views/ancestor_report_rtf.php:71 views/help.php:22
+#: app/Controller/AncestorReportController.php:38 app/Model/AncestorModel.php:109
+#: include/PersonPopup.php:94 views/ancestor_report_pdf.php:41
+#: views/ancestor_report_pdf.php:55 views/ancestor_report_rtf.php:71
+#: views/help.php:22
 msgid "Ancestor report"
 msgstr "Kwartierstaat"
 
@@ -7640,8 +7549,7 @@ msgstr "Hallo"
 msgid "Welcome"
 msgstr "Welkom"
 
-#: app/Model/ChatGenealogyApiModel.php:80
-#: app/Model/ChatGenealogyApiModel.php:163
+#: app/Model/ChatGenealogyApiModel.php:80 app/Model/ChatGenealogyApiModel.php:163
 msgid "born in"
 msgstr "geboren in"
 
@@ -7649,8 +7557,7 @@ msgstr "geboren in"
 msgid "how many"
 msgstr "hoeveel"
 
-#: app/Model/ChatGenealogyApiModel.php:90
-#: app/Model/ChatGenealogyApiModel.php:416
+#: app/Model/ChatGenealogyApiModel.php:90 app/Model/ChatGenealogyApiModel.php:416
 msgid "children of"
 msgstr "kinderen van"
 
@@ -7669,8 +7576,8 @@ msgstr "toon"
 
 #: app/Model/ChatGenealogyApiModel.php:112
 msgid ""
-"Sorry, I did not understand your question. Here are some examples of "
-"questions you can ask:"
+"Sorry, I did not understand your question. Here are some examples of questions "
+"you can ask:"
 msgstr ""
 "Sorry, ik begrijp je vraag niet. Hier zijn enkele voorbeelden van vragen die "
 "je kunt stellen:"
@@ -7712,8 +7619,8 @@ msgstr "Extra opties voor redacteuren/beheerders:"
 #: app/Model/ChatGenealogyApiModel.php:151
 msgid "If the selected language doesn't work well, try asking in English."
 msgstr ""
-"Als de geselecteerde taal niet goed werkt, probeer dan de vraag in het "
-"Engels te stellen."
+"Als de geselecteerde taal niet goed werkt, probeer dan de vraag in het Engels "
+"te stellen."
 
 #: app/Model/ChatGenealogyApiModel.php:169
 #: app/Model/ChatGenealogyApiModel.php:205
@@ -7811,8 +7718,8 @@ msgstr "%d kinderen gevonden voor persoon/personen die overeenkomen met '%s':"
 msgid "*"
 msgstr "*"
 
-#: app/Model/FamilyModel.php:277 views/family_pdf.php:65
-#: views/family_pdf.php:131 views/family_rtf.php:102 views/help.php:26
+#: app/Model/FamilyModel.php:277 views/family_pdf.php:65 views/family_pdf.php:131
+#: views/family_rtf.php:102 views/help.php:26
 msgid "Descendant report"
 msgstr "Parenteel"
 
@@ -7856,11 +7763,11 @@ msgstr "Nieuwsbrief ontvangen"
 #: views/family.php:429 views/family.php:492 views/photoalbum.php:274
 #: views/timeline.php:230
 msgid ""
-"*** Privacy filter is active, one or more items are filtered. Please login "
-"to see all items ***"
+"*** Privacy filter is active, one or more items are filtered. Please login to "
+"see all items ***"
 msgstr ""
-"*** Privacyfilter is actief, één of meer items zijn gefilterd. Log in om "
-"alle items te zien. ***"
+"*** Privacyfilter is actief, één of meer items zijn gefilterd. Log in om alle "
+"items te zien. ***"
 
 #: app/Model/RegisterModel.php:56
 msgid "ERROR: username already exists"
@@ -8288,8 +8195,7 @@ msgstr "kleindochter"
 
 #: app/Model/TreeIndexModel.php:56
 msgid "Select another family tree, or login for the selected family tree."
-msgstr ""
-"Selecteer een andere stamboom, of log in voor de geselecteerde stamboom."
+msgstr "Selecteer een andere stamboom, of log in voor de geselecteerde stamboom."
 
 #: app/Model/TreeIndexModel.php:69
 msgid "One Name Study of the name"
@@ -8313,10 +8219,10 @@ msgid "Surname"
 msgstr "Achternaam"
 
 #: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356
-#: views/list_names.php:66 views/list_names.php:69
-#: views/stats_firstnames.php:117 views/stats_firstnames.php:119
-#: views/stats_firstnames.php:121 views/stats_firstnames.php:123
-#: views/stats_surnames.php:79 views/stats_surnames.php:82
+#: views/list_names.php:66 views/list_names.php:69 views/stats_firstnames.php:117
+#: views/stats_firstnames.php:119 views/stats_firstnames.php:121
+#: views/stats_firstnames.php:123 views/stats_surnames.php:79
+#: views/stats_surnames.php:82
 msgid "Total"
 msgstr "Aantal"
 
@@ -8355,11 +8261,10 @@ msgid "Your settings are updated!"
 msgstr "Uw instellingen zijn gewijzigd!"
 
 #: app/Model/UserSettingsModel.php:79 app/Model/UserSettingsModel.php:87
-msgid ""
-"Wrong 2FA code. Please enter valid 2FA code to enable 2FA authentication."
+msgid "Wrong 2FA code. Please enter valid 2FA code to enable 2FA authentication."
 msgstr ""
-"Verkeerde 2FA code. Voer een geldige 2FA-code in om de 2FA-authenticatie in "
-"te schakelen."
+"Verkeerde 2FA code. Voer een geldige 2FA-code in om de 2FA-authenticatie in te "
+"schakelen."
 
 #: app/Model/UserSettingsModel.php:83
 msgid "Enabled 2FA authentication."
@@ -8390,9 +8295,8 @@ msgid "Persons that died here until "
 msgstr "Personen die zijn overleden tot "
 
 #: include/AncestorBox.php:66 include/AncestorBox.php:68
-#: views/anniversary.php:141 views/anniversary.php:146
-#: views/anniversary.php:311 views/descendant_chart.php:353
-#: views/descendant_chart.php:457
+#: views/anniversary.php:141 views/anniversary.php:146 views/anniversary.php:311
+#: views/descendant_chart.php:353 views/descendant_chart.php:457
 msgid " PRIVACY FILTER"
 msgstr " PRIVACY FILTER"
 
@@ -9581,9 +9485,8 @@ msgstr "Familieleden"
 msgid "Read text"
 msgstr "Toon de tekst"
 
-#: include/TreeMerge.php:514 include/TreeMerge.php:729
-#: include/TreeMerge.php:767 include/TreeMerge.php:822
-#: include/TreeMerge.php:898
+#: include/TreeMerge.php:514 include/TreeMerge.php:729 include/TreeMerge.php:767
+#: include/TreeMerge.php:822 include/TreeMerge.php:898
 msgid "(no data)"
 msgstr "(geen gegevens)"
 
@@ -9762,40 +9665,38 @@ msgstr "%s cookie informatie"
 #: views/cookies.php:7
 #, php-format
 msgid ""
-"%s uses a few cookies so that settings you made can be stored on your "
-"computer for your future use.<br> The cookies that are created by %s are not "
-"used for any other purpose, are not transferred to others and the "
-"information they contain is used by you alone. <p>%s cookies are used for "
-"these purposes:"
+"%s uses a few cookies so that settings you made can be stored on your computer "
+"for your future use.<br> The cookies that are created by %s are not used for "
+"any other purpose, are not transferred to others and the information they "
+"contain is used by you alone. <p>%s cookies are used for these purposes:"
 msgstr ""
-"%s maakt gebruik van enkele cookies, zodat instellingen die u hebt gemaakt "
-"op uw computer kunnen worden opgeslagen voor toekomstig gebruik.<br>De "
-"cookies die door %s worden gemaakt, worden niet voor andere doeleinden "
-"gebruikt, worden niet overgedragen aan anderen en de informatie die ze "
-"bevatten wordt alleen door u gebruikt.<p>Voor deze doeleinden worden %s "
-"cookies gebruikt:"
+"%s maakt gebruik van enkele cookies, zodat instellingen die u hebt gemaakt op "
+"uw computer kunnen worden opgeslagen voor toekomstig gebruik.<br>De cookies "
+"die door %s worden gemaakt, worden niet voor andere doeleinden gebruikt, "
+"worden niet overgedragen aan anderen en de informatie die ze bevatten wordt "
+"alleen door u gebruikt.<p>Voor deze doeleinden worden %s cookies gebruikt:"
 
 #: views/cookies.php:9
 #, php-format
 msgid ""
-"<ul><li>You chose a theme (skin) that is different from the default. The "
-"theme you chose will be used next time you visit the %s site.</li><li>You "
-"used the star to mark a family as \"favourite\". This family will appear on "
-"your favourite list on future visits as well.</li><li>In the photo album you "
-"set the number of photos to be displayed at a different number than the "
-"default. This number will be used next time you visit.</li></ul></p><p>If "
-"you do not want %s to create these cookies, you can just refrain from "
-"changing the default values for the above features.</p>"
+"<ul><li>You chose a theme (skin) that is different from the default. The theme "
+"you chose will be used next time you visit the %s site.</li><li>You used the "
+"star to mark a family as \"favourite\". This family will appear on your "
+"favourite list on future visits as well.</li><li>In the photo album you set "
+"the number of photos to be displayed at a different number than the default. "
+"This number will be used next time you visit.</li></ul></p><p>If you do not "
+"want %s to create these cookies, you can just refrain from changing the "
+"default values for the above features.</p>"
 msgstr ""
 "<ul><li>U kiest een andere thema (skin) dan het standaardthema. Het door u "
-"gekozen thema wordt volgende keer automatisch gebruikt op de %s website.</"
-"li> <li>U gebruikt de ster op een persoonspagina om hem als favoriet op te "
-"slaan. De door u gekozen familie komt in uw favorietenlijst te staan.</li> "
-"<li>U kiest een ander aantal foto's in het foto album dan het "
-"standaardnummer. De volgende keer zal dit aantal foto's automatisch worden "
-"getoond.</li></ul> <p>Als U het aanmaken van de bovenstaande %s cookies wilt "
-"vermijden, kunt u gewoon de bovenstaande opties niet gebruiken en de "
-"standaardwaarden gebruiken.<p/>"
+"gekozen thema wordt volgende keer automatisch gebruikt op de %s website.</li> "
+"<li>U gebruikt de ster op een persoonspagina om hem als favoriet op te slaan. "
+"De door u gekozen familie komt in uw favorietenlijst te staan.</li> <li>U "
+"kiest een ander aantal foto's in het foto album dan het standaardnummer. De "
+"volgende keer zal dit aantal foto's automatisch worden getoond.</li></ul> "
+"<p>Als U het aanmaken van de bovenstaande %s cookies wilt vermijden, kunt u "
+"gewoon de bovenstaande opties niet gebruiken en de standaardwaarden gebruiken."
+"<p/>"
 
 #: views/descendant_chart.php:121 views/hourglass.php:363
 msgid ""
@@ -9804,13 +9705,13 @@ msgid ""
 "programs, such as the free: "
 msgstr ""
 "Rechtsklik op de afbeelding hieronder en sla dit op als .png bestand op je "
-"computer.<br>Je kunt deze afbeelding afdrukken op meerdere bladzijden met "
-"een speciaal programma zoals: "
+"computer.<br>Je kunt deze afbeelding afdrukken op meerdere bladzijden met een "
+"speciaal programma zoals: "
 
 #: views/descendant_chart.php:122 views/hourglass.php:363
 msgid ""
-"If you have a plotter you can use its software to print the image on one "
-"large sheet."
+"If you have a plotter you can use its software to print the image on one large "
+"sheet."
 msgstr ""
 "Als je een plotter hebt, dan kun je de plotter software gebruiken om de "
 "afbeelding op een groot vel te printen."
@@ -9855,8 +9756,7 @@ msgstr "mtDNA dragers weergeven"
 msgid "mtDNA Mark carriers"
 msgstr "mtDNA dragers markeren"
 
-#: views/descendant_chart.php:213 views/hourglass.php:149
-#: views/hourglass.php:170
+#: views/descendant_chart.php:213 views/hourglass.php:149 views/hourglass.php:170
 msgid "Nr. generations"
 msgstr "Aantal generaties"
 
@@ -9988,8 +9888,7 @@ msgid "Fan width:"
 msgstr "Chart breedte:"
 
 #: views/fanchart.php:647
-msgid ""
-"\"auto\" for automatic resizing for best display, or value between 50-300"
+msgid "\"auto\" for automatic resizing for best display, or value between 50-300"
 msgstr ""
 "\"auto\" voor automatische weergave voor de beste display, of een waarde "
 "tussen 50-300"
@@ -10018,9 +9917,9 @@ msgid ""
 "very easy to publish your genealogical data on the internet as a dynamic and "
 "searchable family tree website."
 msgstr ""
-"%s is een gratis, open-source en meertalig server-side programma dat het "
-"heel gemakkelijk maakt om uw genealogische gegevens op het internet te "
-"publiceren als een dynamische en doorzoekbare stamboom website."
+"%s is een gratis, open-source en meertalig server-side programma dat het heel "
+"gemakkelijk maakt om uw genealogische gegevens op het internet te publiceren "
+"als een dynamische en doorzoekbare stamboom website."
 
 #: views/help.php:15
 msgid "Icons"
@@ -10030,60 +9929,58 @@ msgstr "Symbolen"
 msgid ""
 "This icon is shown to the left of names of persons in lists or reports. When "
 "you hover over this icon with your mouse, a pop-up will be displayed. In the "
-"pop-up list you will find several icons with names of reports and charts "
-"that you can create from this person (the exact number of icons on the list "
-"varies according to the presence of ancestors and/or descendants). Following "
-"is a list of those icons and their meaning."
+"pop-up list you will find several icons with names of reports and charts that "
+"you can create from this person (the exact number of icons on the list varies "
+"according to the presence of ancestors and/or descendants). Following is a "
+"list of those icons and their meaning."
 msgstr ""
 "Dit icoon staat aan de linkerkant van de persoonsnamen in de lijsten en "
-"rapporten. Als je hier met de muis overheen gaat, dan komt er een pop-up "
-"menu. In het pop-up menu zie je diverse iconen met namen van rapporten en "
-"overzichten die van die persoon zijn te maken (het aantal iconen varieert "
-"aan de hand van voorouders en/of nakomelingen). Hierna volgt een lijst met "
-"deze iconen en de betekenis ervan."
+"rapporten. Als je hier met de muis overheen gaat, dan komt er een pop-up menu. "
+"In het pop-up menu zie je diverse iconen met namen van rapporten en "
+"overzichten die van die persoon zijn te maken (het aantal iconen varieert aan "
+"de hand van voorouders en/of nakomelingen). Hierna volgt een lijst met deze "
+"iconen en de betekenis ervan."
 
 #: views/help.php:23
 msgid ""
-"A pedigree is a genealogical report of a person's ancestors. A pedigree uses "
-"a special method of numbering: the base person is number 1, his father "
-"number 2 and his mother number 3. The number of a father is ways twice that "
-"of his son and the mother is one number higher. Thus, number 40 is the "
-"father of number 20 and 41 is the mother of number 20. <br>From amongst the "
-"icons in the pop-up menu you can also choose a graphical display of the "
-"ancestor report."
+"A pedigree is a genealogical report of a person's ancestors. A pedigree uses a "
+"special method of numbering: the base person is number 1, his father number 2 "
+"and his mother number 3. The number of a father is ways twice that of his son "
+"and the mother is one number higher. Thus, number 40 is the father of number "
+"20 and 41 is the mother of number 20. <br>From amongst the icons in the pop-up "
+"menu you can also choose a graphical display of the ancestor report."
 msgstr ""
 "Een kwartierstaat is een overzicht van 1 persoon (proband genoemd) met zijn "
 "voorouders waarbij een speciale nummering wordt gehanteerd, de proband heeft "
-"nummer 1, zijn vader nummer 2 en zijn moeder nummer 3. Steeds is de vader "
-"het dubbele van zijn zoon en de moeder 1 hoger. Nummer 40 is dus de vader "
-"van nummer 20 en nummer 41 is de moeder van nummer 20."
+"nummer 1, zijn vader nummer 2 en zijn moeder nummer 3. Steeds is de vader het "
+"dubbele van zijn zoon en de moeder 1 hoger. Nummer 40 is dus de vader van "
+"nummer 20 en nummer 41 is de moeder van nummer 20."
 
 #: views/help.php:27
 msgid ""
-"A descendant report is a genealogical report of a patriarchal couple or of "
-"one patriarch (generation I) with their children (generation II) and all "
-"further descendants, both along male and female lines. <br>From amongst the "
-"icons in the pop-up menu you can also choose a graphical display of the "
-"descendant report."
+"A descendant report is a genealogical report of a patriarchal couple or of one "
+"patriarch (generation I) with their children (generation II) and all further "
+"descendants, both along male and female lines. <br>From amongst the icons in "
+"the pop-up menu you can also choose a graphical display of the descendant "
+"report."
 msgstr ""
-"Een parenteel is een genealogisch rapport van een stamouderpaar of alleen "
-"een stamvader of een stammoeder (generatie I) met hun kinderen (generatie "
-"II) en al hun verdere afstammelingen, die zowel in mannelijke als in "
-"vrouwelijke lijn uitgewerkt."
+"Een parenteel is een genealogisch rapport van een stamouderpaar of alleen een "
+"stamvader of een stammoeder (generatie I) met hun kinderen (generatie II) en "
+"al hun verdere afstammelingen, die zowel in mannelijke als in vrouwelijke lijn "
+"uitgewerkt."
 
 #: views/help.php:31
 msgid ""
-"An outline report is a clear summary of all descendants of one person (and "
-"his/her partners), where each generation gets its own (ascending) number."
+"An outline report is a clear summary of all descendants of one person (and his/"
+"her partners), where each generation gets its own (ascending) number."
 msgstr ""
-"Een outline report is een overzichtelijke opsomming van alle nakomelingen "
-"van 1 persoon met partner(s), waarbij iedere generatie een generatienummer "
-"krijgt."
+"Een outline report is een overzichtelijke opsomming van alle nakomelingen van "
+"1 persoon met partner(s), waarbij iedere generatie een generatienummer krijgt."
 
 #: views/help.php:35
 msgid ""
-"An ancestor sheet lists 5 generations in table layout, with the base person "
-"at the bottom and the ancestors above him/her in increasingly smaller boxes."
+"An ancestor sheet lists 5 generations in table layout, with the base person at "
+"the bottom and the ancestors above him/her in increasingly smaller boxes."
 msgstr ""
 "Een kwartierblad is een overzicht met 5 generaties in een tabel, met de "
 "hoofdpersoon aan de onderzijde en de voorouders erboven in steeds kleinere "
@@ -10091,31 +9988,30 @@ msgstr ""
 
 #: views/help.php:39
 msgid ""
-"A fanchart is a circular chart that shows the ancestors in circles around "
-"the base person. This allows for a very clear view of the ancestry of any "
-"specific person. The box for each person on the chart is clickable to enable "
-"fast access to that person's family sheet. <br> The size of the fanchart and "
-"some other settings may be adjusted from the menu to the left of the chart."
+"A fanchart is a circular chart that shows the ancestors in circles around the "
+"base person. This allows for a very clear view of the ancestry of any specific "
+"person. The box for each person on the chart is clickable to enable fast "
+"access to that person's family sheet. <br> The size of the fanchart and some "
+"other settings may be adjusted from the menu to the left of the chart."
 msgstr ""
 "Een Fanchart is een cirkeldiagram waar de voorouders in een cirkel om de "
 "gekozen persoon heen worden weergegeven, dit geeft een mooi overzicht van de "
-"afstamming van een bepaald persoon (de vakken zijn aanklikbaar om snel naar "
-"de gezinspagina van de betreffende persoon te gaan).<br>\n"
-"De grootte van de fanchart kan samen met nog wat andere instellingen links "
-"in het menu worden aangepast."
+"afstamming van een bepaald persoon (de vakken zijn aanklikbaar om snel naar de "
+"gezinspagina van de betreffende persoon te gaan).<br>\n"
+"De grootte van de fanchart kan samen met nog wat andere instellingen links in "
+"het menu worden aangepast."
 
 #: views/help.php:43
 msgid ""
 "The timeline chart displays historic events alongside a person's life events "
-"to give a context of the time in which the person lived.<br>This chart has "
-"its own dedicated help which you can view by hovering the cursor over the "
-"word \"Help\" to the left of screen."
+"to give a context of the time in which the person lived.<br>This chart has its "
+"own dedicated help which you can view by hovering the cursor over the word "
+"\"Help\" to the left of screen."
 msgstr ""
 "De tijdlijngrafiek toont historische gebeurtenissen naast de "
 "levensgebeurtenissen van een persoon en geeft context van de tijd waarin de "
-"persoon leefde.<br>Deze grafiek heeft zijn eigen speciale hulp die u "
-"bekijken door de met de cursor boven het woord Help links van het scherm te "
-"gaan."
+"persoon leefde.<br>Deze grafiek heeft zijn eigen speciale hulp die u bekijken "
+"door de met de cursor boven het woord Help links van het scherm te gaan."
 
 #: views/help.php:48
 msgid "Top Ribbon"
@@ -10129,37 +10025,36 @@ msgstr "\"Zoek\" veld en knop"
 #, php-format
 msgid ""
 "This box appears on all pages of %s and allows you the convenience to search "
-"for any persons from the database from any page. Typing in a name and "
-"clicking search will display a list of people from the database bearing a "
-"name matching the search term."
+"for any persons from the database from any page. Typing in a name and clicking "
+"search will display a list of people from the database bearing a name matching "
+"the search term."
 msgstr ""
-"Dit vak verschijnt op alle pagina's van %s en maakt het mogelijk om te "
-"zoeken naar personen uit de database. Als u een naam intypt en op zoeken "
-"klikt, wordt een lijst weergegeven met personen uit de database met een naam "
-"die overeenkomt met de zoekterm."
+"Dit vak verschijnt op alle pagina's van %s en maakt het mogelijk om te zoeken "
+"naar personen uit de database. Als u een naam intypt en op zoeken klikt, wordt "
+"een lijst weergegeven met personen uit de database met een naam die "
+"overeenkomt met de zoekterm."
 
 #: views/help.php:55
 msgid "The orange RSS-icon"
 msgstr "Het oranje RSS-icoon"
 
 #: views/help.php:55
-msgid ""
-"(only displayed if activated by the site owner and enabled in webbrowser)"
+msgid "(only displayed if activated by the site owner and enabled in webbrowser)"
 msgstr ""
 "(alleen getoond als dit is geactiveerd door de website eigenaar en aan staat "
 "in de webbrowser)"
 
 #: views/help.php:56
 msgid ""
-"If you add this feed (as it's called) to your RSS-reader, you will be able "
-"to see at one glance who has a birthday!<br>(In the \"Tools\" pull-down menu "
-"you may see an \"Anniversary List\" option. That option will display a list "
-"of birthdays in the present month)."
+"If you add this feed (as it's called) to your RSS-reader, you will be able to "
+"see at one glance who has a birthday!<br>(In the \"Tools\" pull-down menu you "
+"may see an \"Anniversary List\" option. That option will display a list of "
+"birthdays in the present month)."
 msgstr ""
-"Als u deze feed (zoals het heet) toevoegt aan uw RSS-lezer, dan kunt u in "
-"één oogopslag zien wie een verjaardag heeft!<br>(In het pull-down menu "
-"'Extra' ziet u mogelijk een optie 'Verjaardagslijst'. Deze optie geeft een "
-"lijst met verjaardagen weer in de huidige maand)."
+"Als u deze feed (zoals het heet) toevoegt aan uw RSS-lezer, dan kunt u in één "
+"oogopslag zien wie een verjaardag heeft!<br>(In het pull-down menu 'Extra' "
+"ziet u mogelijk een optie 'Verjaardagslijst'. Deze optie geeft een lijst met "
+"verjaardagen weer in de huidige maand)."
 
 #: views/help.php:62
 msgid "Menu items"
@@ -10171,8 +10066,8 @@ msgstr "Stamboom index"
 
 #: views/help.php:65
 msgid ""
-"This takes you to the main Persons Index. The \"Home\" page can be replaced "
-"by a custom page made by the website owner."
+"This takes you to the main Persons Index. The \"Home\" page can be replaced by "
+"a custom page made by the website owner."
 msgstr ""
 "Dit brengt u naar de belangrijkste Personen Index. De bladzijde 'Home' kan "
 "worden vervangen door een aangepaste pagina gemaakt door de eigenaar van de "
@@ -10181,26 +10076,25 @@ msgstr ""
 #: views/help.php:69
 msgid ""
 "Takes you to the main persons index. Same as the \"Home\" button. The list "
-"shows all persons in the family tree, sorted alphabetically. A maximum "
-"number of 150 persons is displayed. You can press the page numbers to see "
-"more. You can chose between \"Concise view\" or \"Expanded view\". In the "
-"expanded view (ex)partners are also displayed, that are not shown in concise "
-"view."
+"shows all persons in the family tree, sorted alphabetically. A maximum number "
+"of 150 persons is displayed. You can press the page numbers to see more. You "
+"can chose between \"Concise view\" or \"Expanded view\". In the expanded view "
+"(ex)partners are also displayed, that are not shown in concise view."
 msgstr ""
-"Brengt u naar de hoofdpersonenindex. Hetzelfde als de 'Home' knop. Deze "
-"lijst toont alle personen in de stamboom, alfabetisch gesorteerd. Er worden "
-"maximaal 150 personen weergegeven. U kunt op de bladzijdenummers klikken om "
-"meer te zien. U kiezen tussen 'Standaardweergave' of 'Uitgebreide "
-"weergave'.  In de uitgebreide weergave worden ook (ex)partners weergegeven, "
-"die niet standaard niet worden weergegeven."
+"Brengt u naar de hoofdpersonenindex. Hetzelfde als de 'Home' knop. Deze lijst "
+"toont alle personen in de stamboom, alfabetisch gesorteerd. Er worden maximaal "
+"150 personen weergegeven. U kunt op de bladzijdenummers klikken om meer te "
+"zien. U kiezen tussen 'Standaardweergave' of 'Uitgebreide weergave'.  In de "
+"uitgebreide weergave worden ook (ex)partners weergegeven, die niet standaard "
+"niet worden weergegeven."
 
 #: views/help.php:73
 msgid ""
 "Here you will find a list of all family names, followed by the number of "
 "persons who carry that name."
 msgstr ""
-"Hier vindt u een lijst van alle familienamen, gevolgd door het aantal "
-"personen dat die naam draagt."
+"Hier vindt u een lijst van alle familienamen, gevolgd door het aantal personen "
+"dat die naam draagt."
 
 #: views/help.php:76 views/help.php:81 views/help.php:86
 msgid "(only displayed if activated by the site owner)"
@@ -10208,10 +10102,10 @@ msgstr "(alleen getoond als dit is geactiveerd door de website eigenaar)"
 
 #: views/help.php:77
 msgid ""
-"Here you can search by place of birth, baptism, by address, place of death "
-"or burial. You can search with the options: \"contains\", \"equals\" and "
-"\"starts with\". Here too, you can choose between expanded or concise view. "
-"The results will be sorted alphabetically by place name."
+"Here you can search by place of birth, baptism, by address, place of death or "
+"burial. You can search with the options: \"contains\", \"equals\" and \"starts "
+"with\". Here too, you can choose between expanded or concise view. The results "
+"will be sorted alphabetically by place name."
 msgstr ""
 "Hier kunt u zoeken op geboorteplaats, doop, adres, plaats van overlijden of "
 "begrafenis. \n"
@@ -10225,17 +10119,16 @@ msgstr "Fotoboek"
 
 #: views/help.php:82
 msgid ""
-"Here you will see a display of all photos in the database.<br>Click on a "
-"photo for an enlarged version or click on the name to move to the family "
-"page of that person."
+"Here you will see a display of all photos in the database.<br>Click on a photo "
+"for an enlarged version or click on the name to move to the family page of "
+"that person."
 msgstr ""
-"Hier worden alle foto´s getoond die zich in de database bevinden<br>Klik op "
-"de foto voor een vergroting of klik op de naam om naar de gezinspagina van "
-"die persoon te gaan."
+"Hier worden alle foto´s getoond die zich in de database bevinden<br>Klik op de "
+"foto voor een vergroting of klik op de naam om naar de gezinspagina van die "
+"persoon te gaan."
 
 #: views/help.php:86 views/help.php:90 views/help.php:95 views/help.php:100
-#: views/help.php:105 views/help.php:109 views/help.php:114
-#: views/layout.php:650
+#: views/help.php:105 views/help.php:109 views/help.php:114 views/layout.php:650
 msgid "Tools"
 msgstr "Extra"
 
@@ -10251,13 +10144,12 @@ msgstr "Verjaardagen"
 
 #: views/help.php:91
 msgid ""
-"This opens a list with all persons in the selected tree who have a birthday "
-"in the current month. You can also choose a different month than the current "
-"one."
+"This opens a list with all persons in the selected tree who have a birthday in "
+"the current month. You can also choose a different month than the current one."
 msgstr ""
 "Als je hierop klikt dan krijg je iedereen te zien die in de huidige maand "
-"jarig is (geweest) in de verjaardagskalender. Daar aangekomen is het "
-"mogelijk om op andere maanden klikken."
+"jarig is (geweest) in de verjaardagskalender. Daar aangekomen is het mogelijk "
+"om op andere maanden klikken."
 
 #: views/help.php:96
 msgid ""
@@ -10272,27 +10164,27 @@ msgid ""
 "relations between two people. In the search field \"Name\" you can enter a "
 "name. For example first name, last name, call name, part of name or leave a "
 "field empty. Then you can click \"search\" and consequently pick a name from "
-"the result list. Once two names have been selected, you can click "
-"\"Calculate relationship\" and if a relationship is found it will be listed "
-"together with a graphical representation. You can press the change symbol to "
-"switch between the persons."
+"the result list. Once two names have been selected, you can click \"Calculate "
+"relationship\" and if a relationship is found it will be listed together with "
+"a graphical representation. You can press the change symbol to switch between "
+"the persons."
 msgstr ""
-"Met de verwantschapsberekening kunt u bloed- en/of echtelijke relaties "
-"tussen twee personen vaststellen. In het zoekveld \"Naam\" kunt u een naam "
-"invoeren. Bijvoorbeeld voornaam, achternaam, roepnaam, deel van de naam of "
-"laat een veld leeg. Vervolgens kunt u op \"zoeken\" klikken en vervolgens "
-"een naam kiezen uit de resultatenlijst. Als er twee namen zijn geselecteerd, "
-"kunt u op \"Bereken verwantschap\" klikken en als er een relatie is "
-"gevonden, wordt deze samen met een grafische voorstelling weergegeven. U "
-"kunt op het wisselsymbool klikken om tussen de personen te wisselen."
+"Met de verwantschapsberekening kunt u bloed- en/of echtelijke relaties tussen "
+"twee personen vaststellen. In het zoekveld \"Naam\" kunt u een naam invoeren. "
+"Bijvoorbeeld voornaam, achternaam, roepnaam, deel van de naam of laat een veld "
+"leeg. Vervolgens kunt u op \"zoeken\" klikken en vervolgens een naam kiezen "
+"uit de resultatenlijst. Als er twee namen zijn geselecteerd, kunt u op "
+"\"Bereken verwantschap\" klikken en als er een relatie is gevonden, wordt deze "
+"samen met een grafische voorstelling weergegeven. U kunt op het wisselsymbool "
+"klikken om tussen de personen te wisselen."
 
 #: views/help.php:106
 msgid ""
-"This will display a world map relating to the people present in the "
-"database, with ability to map by births or deaths."
+"This will display a world map relating to the people present in the database, "
+"with ability to map by births or deaths."
 msgstr ""
-"Dit toont een wereldkaart met betrekking tot de mensen die aanwezig zijn in "
-"de database, met de mogelijkheid om geboorten of sterfgevallen in kaart te "
+"Dit toont een wereldkaart met betrekking tot de mensen die aanwezig zijn in de "
+"database, met de mogelijkheid om geboorten of sterfgevallen in kaart te "
 "brengen."
 
 #: views/help.php:109 views/layout.php:674
@@ -10304,17 +10196,17 @@ msgid ""
 "This will open an email form, similar to the one explained above (see “owner "
 "family tree”)."
 msgstr ""
-"Hiermee wordt een e-mailformulier geopend, vergelijkbaar met het "
-"bovenstaande formulier (zie 'stamboom voor eigenaar')."
+"Hiermee wordt een e-mailformulier geopend, vergelijkbaar met het bovenstaande "
+"formulier (zie 'stamboom voor eigenaar')."
 
 #: views/help.php:115
 msgid ""
-"This will display a list of new and recently changed people in the database. "
-"A fully scrollable list is displayed in reverse chronological date order, "
-"with the most recent items displayed first. There is a search field that "
-"allows you to narrow the list of results down. It accepts partial names, "
-"e.g. searching for “Sa” will return all people with SA in their name, such "
-"as Sam, Sarah, Susanne, or even people with the surname Samson for example."
+"This will display a list of new and recently changed people in the database. A "
+"fully scrollable list is displayed in reverse chronological date order, with "
+"the most recent items displayed first. There is a search field that allows you "
+"to narrow the list of results down. It accepts partial names, e.g. searching "
+"for “Sa” will return all people with SA in their name, such as Sam, Sarah, "
+"Susanne, or even people with the surname Samson for example."
 msgstr ""
 "Hier wordt een lijst weergegeven met nieuwe en recent gewijzigde personen in "
 "de database. Een volledig schuifbare lijst met de meest recente items als "
@@ -10326,14 +10218,14 @@ msgstr ""
 
 #: views/help.php:120
 msgid ""
-"If the site owner gave you a username and password, you can log in here to "
-"see data that is not shown to the general public (such as details of living "
-"people or \"hidden\" family trees)"
+"If the site owner gave you a username and password, you can log in here to see "
+"data that is not shown to the general public (such as details of living people "
+"or \"hidden\" family trees)"
 msgstr ""
-"Als je een gebruikersnaam en wachtwoord hebt van de website eigenaar, dan "
-"kun je inloggen en kun je gegevens zien die niet openbaar zijn voor gasten "
-"van de website. O.a. privacygegevens van levende personen, dit kan "
-"afhankelijk zijn van de instellingen van de website."
+"Als je een gebruikersnaam en wachtwoord hebt van de website eigenaar, dan kun "
+"je inloggen en kun je gegevens zien die niet openbaar zijn voor gasten van de "
+"website. O.a. privacygegevens van levende personen, dit kan afhankelijk zijn "
+"van de instellingen van de website."
 
 #: views/help.php:124
 msgid "Language Flags"
@@ -10357,8 +10249,8 @@ msgid ""
 "This page contains several user settings: selecting a theme and changing "
 "password (if allowed)."
 msgstr ""
-"Deze bladzijde bevat gebruikersinstellingen: selecteer een thema en "
-"wachtwoord wijzigen (indien toegestaan)."
+"Deze bladzijde bevat gebruikersinstellingen: selecteer een thema en wachtwoord "
+"wijzigen (indien toegestaan)."
 
 #: views/help.php:138
 msgid "”Select a theme” dropdown"
@@ -10367,19 +10259,18 @@ msgstr "\"Selecteer een thema\" drop down"
 #: views/help.php:140
 #, php-format
 msgid ""
-"By default, %s is provided with several color schemes, and so long as the "
-"site administrator has not disabled them, they will appear in this dropdown "
-"list. You can select a theme to your preference, that will change elements "
-"such as page color, background images, etc. These themes will only affect "
-"your experience on %s and will make no changes to your internet browser or "
-"computer."
+"By default, %s is provided with several color schemes, and so long as the site "
+"administrator has not disabled them, they will appear in this dropdown list. "
+"You can select a theme to your preference, that will change elements such as "
+"page color, background images, etc. These themes will only affect your "
+"experience on %s and will make no changes to your internet browser or computer."
 msgstr ""
 "%s is standaard voorzien van verschillende kleurenschema's en zolang de "
 "sitebeheerder ze niet heeft uitgeschakeld, worden ze weergegeven in deze "
-"vervolgkeuzelijst. U kunt een thema naar uw voorkeur selecteren, met "
-"elementen zoals paginakleur, achtergrondafbeeldingen, enz. Deze thema's "
-"hebben alleen invloed op %s en brengen geen wijzigingen aan in uw "
-"internetbrowser of computer."
+"vervolgkeuzelijst. U kunt een thema naar uw voorkeur selecteren, met elementen "
+"zoals paginakleur, achtergrondafbeeldingen, enz. Deze thema's hebben alleen "
+"invloed op %s en brengen geen wijzigingen aan in uw internetbrowser of "
+"computer."
 
 #: views/help.php:148
 msgid "Owner family tree"
@@ -10387,18 +10278,18 @@ msgstr "Eigenaar stamboom"
 
 #: views/help.php:149
 msgid ""
-"Clicking the name of the site owner will open an email form that allows you "
-"to send the site owner a short notice. Please enter your name and email "
-"address, so you can be answered. If you wish to send the site owner an "
-"attachment (such as a photo or a document) you can use this form to ask the "
-"site owner for his email. Then you can use any regular email program to send "
-"those attachments. (The email address of the site owner is not published on "
-"the site to prevent spamming)."
+"Clicking the name of the site owner will open an email form that allows you to "
+"send the site owner a short notice. Please enter your name and email address, "
+"so you can be answered. If you wish to send the site owner an attachment (such "
+"as a photo or a document) you can use this form to ask the site owner for his "
+"email. Then you can use any regular email program to send those attachments. "
+"(The email address of the site owner is not published on the site to prevent "
+"spamming)."
 msgstr ""
 "Als je hierop klikt dan kom je in een e-mail formulier waar je direct een "
 "boodschap aan mij kunt sturen, als je me wilt mailen omdat je een foto of "
-"zoiets wilt doorsturen, vraag dan in dit formulier om mijn e-mailadres (als "
-"ik dat hier op de website openbaar maak dan krijg ik na een poosje heel veel "
+"zoiets wilt doorsturen, vraag dan in dit formulier om mijn e-mailadres (als ik "
+"dat hier op de website openbaar maak dan krijg ik na een poosje heel veel "
 "spam...)"
 
 #: views/help.php:152
@@ -10408,12 +10299,12 @@ msgstr "Zoek velden"
 #: views/help.php:153
 msgid ""
 "In the search fields you can search by first and/or last name. You can also "
-"choose from three options: \"contains\", \"equals\" and \"starts with\". "
-"Note: next to the search button there is an option for \"Advanced Search!\""
+"choose from three options: \"contains\", \"equals\" and \"starts with\". Note: "
+"next to the search button there is an option for \"Advanced Search!\""
 msgstr ""
 "In de zoekvelden kun je op voornaam of achternaam zoeken, je kunt daar 3 "
-"opties kiezen: bevat, gelijk aan en begint met. Let op: naast de zoekknop "
-"zie je ook een optie \"Uitgebreid zoeken!\""
+"opties kiezen: bevat, gelijk aan en begint met. Let op: naast de zoekknop zie "
+"je ook een optie \"Uitgebreid zoeken!\""
 
 #: views/latest_changes.php:11
 msgid "Recently changed persons and new persons"
@@ -10600,10 +10491,10 @@ msgid ""
 "<b>Amsterdam</b><br>You can also search without a name: all persons who "
 "<b>died in 1901</b> in <b>Amstelveen.</b>"
 msgstr ""
-"Met het uitgebreide zoeken kunnen makkelijk lijsten worden gemaakt zoals: "
-"alle personen met familienaam <b>Schaap</b> die zijn geboren <b>tussen 1820 "
-"en 1840</b> in <b>Amsterdam</b><br>Men kan ook zonder naam zoeken: alle "
-"personen die zijn <b>overleden in 1901</b> in <b>Amstelveen.</b>"
+"Met het uitgebreide zoeken kunnen makkelijk lijsten worden gemaakt zoals: alle "
+"personen met familienaam <b>Schaap</b> die zijn geboren <b>tussen 1820 en "
+"1840</b> in <b>Amsterdam</b><br>Men kan ook zonder naam zoeken: alle personen "
+"die zijn <b>overleden in 1901</b> in <b>Amstelveen.</b>"
 
 #: views/list.php:464
 msgid "Standard search"
@@ -10692,10 +10583,8 @@ msgid "Mail form"
 msgstr "Mail formulier"
 
 #: views/mailform.php:43
-msgid ""
-"The e-mail address you entered doesn't seem to be a valid e-mail address!"
-msgstr ""
-"Het e-mailadres dat u hebt ingevoerd lijkt niet een geldig e-mailadres!"
+msgid "The e-mail address you entered doesn't seem to be a valid e-mail address!"
+msgstr "Het e-mailadres dat u hebt ingevoerd lijkt niet een geldig e-mailadres!"
 
 #: views/mailform.php:71 views/mailform.php:73 views/register.php:86
 msgid "Message"
@@ -10947,10 +10836,10 @@ msgid ""
 "This calculator will find the following relationships:<br>\n"
 "<ul><li>Any blood relationship between X and Y (\"X is great-grandfather of "
 "Y\", \"X is 3rd cousin once removed of Y\" etc.)</li>\n"
-"<li>Blood relationship between the spouse of X and person Y (\"X is spouse "
-"of 2nd cousin of Y\", \"X is son-in-law of Y\")</li>\n"
-"<li>Blood relationship between person X and the spouse of Y (\"X is 2nd "
-"cousin of spouse of Y\", \"X is father-in-law of Y\")</li>\n"
+"<li>Blood relationship between the spouse of X and person Y (\"X is spouse of "
+"2nd cousin of Y\", \"X is son-in-law of Y\")</li>\n"
+"<li>Blood relationship between person X and the spouse of Y (\"X is 2nd cousin "
+"of spouse of Y\", \"X is father-in-law of Y\")</li>\n"
 "<li>Blood relationship between spouse of X and spouse of Y (\"X spouse of "
 "sister-in-law of Y\" etc.)</li>\n"
 "<li>Direct marital relation (\"X is spouse of Y\")</li></ul>\n"
@@ -10975,11 +10864,11 @@ msgstr ""
 "is echtgenoot van schoonzus van Y\" enz.)</li>\n"
 "<li>Directe echtelijke relatie (\"X is echtgenoot van Y\")</li></ul>\n"
 "Gebruiksaanwijzing:<br>\n"
-"<ul><li>Voer voor- en/of achternaam (of deel van namen) in de zoekvelden in "
-"en druk op \"Zoeken\". Herhaal dit voor persoon 1 en 2.</li>\n"
+"<ul><li>Voer voor- en/of achternaam (of deel van namen) in de zoekvelden in en "
+"druk op \"Zoeken\". Herhaal dit voor persoon 1 en 2.</li>\n"
 "<li>Als er meer dan 1 persoon wordt gevonden, selecteer dan de gewenste "
-"persoon in de vervolgkeuzelijst met zoekresultaten. Herhaal dit voor persoon "
-"1 en 2.</li>\n"
+"persoon in de vervolgkeuzelijst met zoekresultaten. Herhaal dit voor persoon 1 "
+"en 2.</li>\n"
 "<li>Druk nu op de knop \"Bereken relaties\" aan de rechterkant.</li>\n"
 "<li><b>TIP: als je op \"zoeken\" klikt met lege voor- <u>en</u> "
 "achternaamvakjes krijg je een lijst met alle personen in de database. (Kan "
@@ -11048,16 +10937,15 @@ msgid ""
 "between the two persons.<br>\n"
 "For example, in a 10,000 person tree even the most distant persons will "
 "usually be found within 1-2 seconds.<br>\n"
-"In a 75,000 person tree the most distant persons may take up to 8 sec to "
-"find."
+"In a 75,000 person tree the most distant persons may take up to 8 sec to find."
 msgstr ""
 "Je kunt proberen een verwantschap te vinden met de <span style='font-"
 "weight:bold'>Uitgebreide verwantschapsberekening</span> hieronder.<br>\n"
 "Die zal zoeken over meerdere huwelijks relaties en generaties.<br>\n"
 "De berekeningstijd hangt af van de grootte van de stamboom en de afstand "
 "tussen de twee personen.<br>\n"
-"In een stamboom van 10.000 personen duurt de berekening ongeveer 1-2 "
-"seconden.<br>\n"
+"In een stamboom van 10.000 personen duurt de berekening ongeveer 1-2 seconden."
+"<br>\n"
 "In een stamboom van 75.000 personen duurt de berekening ongeveer 8 seconden."
 
 #: views/relations.php:744
@@ -11110,8 +10998,8 @@ msgstr "Dit is een antwoord op uw wachtwoord herstel op "
 
 #: views/reset_password.php:160
 msgid ""
-"To reset your password, please visit this link or copy and paste this link "
-"in your browser window "
+"To reset your password, please visit this link or copy and paste this link in "
+"your browser window "
 msgstr ""
 "Om uw wachtwoord te resetten, bezoek deze link, of kopieer en plak deze link "
 "in uw webbrowser "
@@ -11124,16 +11012,15 @@ msgstr "Uw verzoek voor wachtwoord herstel"
 msgid ""
 "We encountered a system problem in sending reset link to your email address."
 msgstr ""
-"We hebben een systeem probleem met het verzenden van de wachtwoord reset "
-"mail."
+"We hebben een systeem probleem met het verzenden van de wachtwoord reset mail."
 
 #: views/reset_password.php:189
 msgid ""
 "Your reset link was sent to your email address. Please check your mail in a "
 "few minutes."
 msgstr ""
-"Uw reset link is naar uw e-mailadres verzonden. Controleer uw e-mail in "
-"enkele minuten."
+"Uw reset link is naar uw e-mailadres verzonden. Controleer uw e-mail in enkele "
+"minuten."
 
 #: views/reset_password.php:197 views/reset_password.php:209
 msgid "New Password"
@@ -11346,11 +11233,11 @@ msgid ""
 "displayed. There are three choices:<br>\n"
 "1 - will display each year in a separate row.<br>\n"
 "5 - will create periods of five years for a more concise display.<br>\n"
-"10 - displays the chart in periods of one decade for even more concise "
-"display.</li>\n"
+"10 - displays the chart in periods of one decade for even more concise display."
+"</li>\n"
 "<li>If the webmaster enabled more than one timeline, the bottom part of the "
-"menu will let you choose from amongst several possible timelines. For "
-"example \"American History\", \"Dutch History\" etc.</li>\n"
+"menu will let you choose from amongst several possible timelines. For example "
+"\"American History\", \"Dutch History\" etc.</li>\n"
 "<li><strong>After choosing the desired step and/or timeline, click the "
 "\"Change Display\" button on the bottom of the menu.</strong></li></ul>"
 msgstr ""
@@ -11358,30 +11245,29 @@ msgstr ""
 "<ul><li>De midden kolom toont de jaren (of periodes) van de tijdlijn. Het "
 "beginpunt is altijd iets voor de geboortedatum en het eindpunt iets na de "
 "overlijdensdatum.</li>\n"
-"<li>De linker kolom toont de gebeurtenissen in het leven van de persoon."
-"<br>\n"
+"<li>De linker kolom toont de gebeurtenissen in het leven van de persoon.<br>\n"
 "De gebeurtenissen die worden getoond zijn: geboorte, overlijden en "
 "huwelijk(en) van de hoofdpersoon, overlijden van de echtgenoot/e, geboorte, "
 "huwelijken en overlijden van kinderen en geboorte en overlijden van "
 "kleinkinderen.<br>\n"
-"Geboorte, overlijden, huwelijken en overlijden van echtgenoot/e worden in "
-"dik rood weergegeven. Geboorte, huwelijk en overlijden van kinderen in "
-"groen. Geboorte en overlijden van kleinkinderen in blauw.</li>\n"
-"<li>De rechter kolom toont historische gebeurtenissen die plaatsvonden in "
-"deze jaren.</li></ul>\n"
+"Geboorte, overlijden, huwelijken en overlijden van echtgenoot/e worden in dik "
+"rood weergegeven. Geboorte, huwelijk en overlijden van kinderen in groen. "
+"Geboorte en overlijden van kleinkinderen in blauw.</li>\n"
+"<li>De rechter kolom toont historische gebeurtenissen die plaatsvonden in deze "
+"jaren.</li></ul>\n"
 "Het tijdlijn menu:<br>\n"
 "<ul><li>In het bovenste gedeelte van het menu kunt U kiezen hoe de jaren "
 "worden weergegeven. Er zijn drie keuzes:<br>\n"
 "1 - Ieder jaar wordt op een aparte regel weergegeven.<br>\n"
-"5 - Er worden periodes van 5 jaar weergegeven voor een meer compacte "
-"weergave.<br>\n"
+"5 - Er worden periodes van 5 jaar weergegeven voor een meer compacte weergave."
+"<br>\n"
 "10 - Er worden periodes van een decennium weergegeven voor een nog meer "
 "compacte weergave.</li>\n"
 "<li>Als de webmaster meer dan een tijdlijn heeft ingesteld, zult U op het "
 "onderste gedeelte van het menu kunnen kiezen tussen de verschillende "
 "tijdlijnen. Bijvoorbeeld \"American History\", \"Dutch History\" enz.</li>\n"
-"<li><strong>Nadat U de gewenste stappen en/of tijdlijn heeft gekozen, druk "
-"op de \"Verversen\" knop onderaan het menu.</strong></li></ul>"
+"<li><strong>Nadat U de gewenste stappen en/of tijdlijn heeft gekozen, druk op "
+"de \"Verversen\" knop onderaan het menu.</strong></li></ul>"
 
 #: views/timeline.php:355
 msgid "Life events"
@@ -11468,12 +11354,12 @@ msgstr "Standaard-kleuren"
 #~ msgstr "Wijzig plaats"
 
 #~ msgid ""
-#~ "Looks up the coordinates of the place name at OpenStreetMap Nominatim, "
-#~ "only when you click the button. Empty fields are saved as no coordinates."
+#~ "Looks up the coordinates of the place name at OpenStreetMap Nominatim, only "
+#~ "when you click the button. Empty fields are saved as no coordinates."
 #~ msgstr ""
-#~ "Zoekt de coördinaten van de plaatsnaam op bij OpenStreetMap Nominatim, "
-#~ "maar alleen als je op de knop klikt. Lege velden worden opgeslagen als "
-#~ "‘geen coördinaten’."
+#~ "Zoekt de coördinaten van de plaatsnaam op bij OpenStreetMap Nominatim, maar "
+#~ "alleen als je op de knop klikt. Lege velden worden opgeslagen als ‘geen "
+#~ "coördinaten’."
 
 #~ msgid "godfather"
 #~ msgstr "peetvader"
@@ -11511,5 +11397,5 @@ msgstr "Standaard-kleuren"
 #~ msgid ""
 #~ "Send email to administrator when maximum number of visitors is reached."
 #~ msgstr ""
-#~ "Stuur een e-mail naar de beheerder wanneer het maximale aantal bezoekers "
-#~ "is bereikt."
+#~ "Stuur een e-mail naar de beheerder wanneer het maximale aantal bezoekers is "
+#~ "bereikt."
