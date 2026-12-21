@@ -433,6 +433,8 @@ msgid ""
 "Image uploaded, but it could not be resized and no thumbnail was created, "
 "because the Imagick and GD extensions are missing on the server."
 msgstr ""
+"Afbeelding geüpload, maar deze kon niet worden verkleind en er is geen "
+"miniatuur gemaakt, omdat de Imagick- en GD-extensies ontbreken op de server."
 
 #: admin/Models/EditorModel.php:2763
 msgid "No valid picture, media or document file"
@@ -1931,10 +1933,8 @@ msgid "Searching…"
 msgstr "Zoeken..."
 
 #: admin/views/edit_rename_place.php:265
-#, fuzzy
-#| msgid "Found. Check the coordinates and save."
 msgid "Found. Check the coordinates on the map, then Save."
-msgstr "Gevonden. Controleer de coördinaten en sla ze op."
+msgstr "Gevonden. Controleer de coördinaten op de kaart en sla daarna op."
 
 #: admin/views/edit_rename_place.php:268
 msgid "Not found. Try a more specific name or enter coordinates manually."
@@ -1943,8 +1943,6 @@ msgstr ""
 "handmatig in."
 
 #: admin/views/edit_rename_place.php:273
-#, fuzzy
-#| msgid "The request failed. Enter the coordinates manually."
 msgid "Request failed. Enter coordinates manually."
 msgstr "Het verzoek is mislukt. Voer de coördinaten handmatig in."
 
@@ -1954,7 +1952,7 @@ msgstr "Plaatsen zonder coördinaten"
 
 #: admin/views/edit_rename_place.php:291 admin/views/edit_rename_place.php:469
 msgid "Geocode all missing"
-msgstr ""
+msgstr "Geocode alle ontbrekende"
 
 #: admin/views/edit_rename_place.php:297
 #, php-format
@@ -1988,10 +1986,8 @@ msgid "Events"
 msgstr "Gebeurtenissen"
 
 #: admin/views/edit_rename_place.php:318 admin/views/edit_rename_place.php:380
-#, fuzzy
-#| msgid "Other uses = shared addresses and source records."
 msgid "Other uses (shared addresses and source records)"
-msgstr "Andere toepassingen = gedeelde adressen en bronrecords."
+msgstr "Andere toepassingen (gedeelde adressen en bronrecords)"
 
 #: admin/views/edit_rename_place.php:319
 msgid "Other uses"
@@ -2008,7 +2004,7 @@ msgstr "Alle plaatsen hebben coördinaten."
 
 #: admin/views/edit_rename_place.php:389
 msgid "Map provider and API keys are configured in Editor › World map."
-msgstr ""
+msgstr "Kaartaanbieder en API-sleutels worden ingesteld in Editor › Wereldkaart."
 
 #: admin/views/edit_rename_place.php:404 admin/views/gedcom_import.php:610
 #: admin/views/maps_locations.php:473
@@ -2021,10 +2017,12 @@ msgid ""
 "This will look up coordinates for %1$d locations one by one (1 per second). "
 "Estimated time: %2$s. Continue?"
 msgstr ""
+"Hiermee worden de coördinaten van %1$d locaties één voor één opgezocht "
+"(1 per seconde). Geschatte tijd: %2$s. Doorgaan?"
 
 #: admin/views/edit_rename_place.php:471
 msgid "Continue"
-msgstr "Hervatten"
+msgstr "Doorgaan"
 
 #: admin/views/edit_rename_place.php:500
 msgid "Delete place"
@@ -8889,7 +8887,7 @@ msgstr "Nieuwe afbeelding uploaden"
 
 #: include/EditorEvent.php:1256
 msgid "Do not resize (not recommended)"
-msgstr ""
+msgstr "Niet verkleinen (niet aangeraden)"
 
 #: include/EditorEvent.php:1262
 msgid "Main media folder"
