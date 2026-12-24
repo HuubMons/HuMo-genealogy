@@ -37,3 +37,5 @@ title: Documentation
 
 ## Trouble shooting
 - [Trouble shooting](trouble_shooting.md) Solve problems.
+## Version history
+- [Version history](version_history.md) All versions since 2005.
