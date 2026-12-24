@@ -39,19 +39,28 @@ class FamilyModel extends BaseModel
     public function getFamilyId(): string
     {
         $family_id = 'F1'; // *** standard: show first family ***
-        if (isset($_GET["id"])) {
+        $family_id_given = false;
+        if (isset($_GET["id"]) && trim((string) $_GET["id"]) !== '') {
             $family_id = $this->sanitizeGedcomNumber($_GET["id"], 'F1');
+            $family_id_given = true;
         }
-        if (isset($_POST["id"])) {
+        if (isset($_POST["id"]) && trim((string) $_POST["id"]) !== '') {
             $family_id = $this->sanitizeGedcomNumber($_POST["id"], 'F1');
+            $family_id_given = true;
         }
 
         // *** A favourite ID is used ***
         if (isset($_POST["humo_favorite_id"])) {
             $favorite_array_id = explode("|", $_POST["humo_favorite_id"]);
-            if (isset($favorite_array_id[0])) {
+            if (isset($favorite_array_id[0]) && trim((string) $favorite_array_id[0]) !== '') {
                 $family_id = $this->sanitizeGedcomNumber($favorite_array_id[0], 'F1');
+                $family_id_given = true;
             }
+        }
+
+        // *** No family given, but a main person: show single (loose) person ***
+        if (!$family_id_given && $this->getMainPerson() !== '') {
+            return '';
         }
 
         return $family_id;

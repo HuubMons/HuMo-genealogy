@@ -267,9 +267,8 @@ if ($hourglass === false) {
         }
         ?>
 
-        <!-- TODO check div. It's too wide (is set in doublescroll script). Doublescroll isn't in use anymore. -->
         <style type="text/css">
-            #doublescroll {
+            #descendant-chart {
                 position: relative;
                 width: auto;
                 height: <?= $htmlEscaper->escHtml((string) (float) $the_height); ?>px;
@@ -278,13 +277,8 @@ if ($hourglass === false) {
         </style>
     <?php
     $direction = in_array($directionMarkers->rtlmarker, ['ltr', 'rtl'], true) ? $directionMarkers->rtlmarker : 'ltr';
-    echo '<div id="doublescroll" class="wrapper" style="direction:' . $direction . ';">';
+    echo '<div id="descendant-chart" class="wrapper" style="direction:' . $direction . ';">';
 
-    // Test bootstrap container
-    //echo '<div class="container-xxl overflow-auto">';
-    //echo '<div style="height:200px;"></div>';
-    //echo '<div class="container-md overflow-auto" style="z-index:10; top:300px;">';
-    //echo '<div class="container-xxl overflow-auto">';
 }
 
 // *** Also used for hourglass script.
@@ -315,7 +309,7 @@ for ($w = 0; $w < count($genarray); $w++) {
     //echo '<div style="position:absolute; background-color:'.$bkcolor.';height:'.$data["vsize"].'px; width:'.$data["hsize"].'px; border:1px brown solid; left:'.$xvalue.'px; top:'.$yvalue.'px">';
 
     $bkgr = "";
-    if (isset($data["dna"]) && ($data["dna"] == "ydnamark" || $data["dna"] == "mtdnamark" || $data["dna"] == "ydna" || $data["dna"] == "mtdna") && $genarray[$w]["dna"] == 1) {
+    if (isset($data["dna"]) && ($data["dna"] == "ydnamark" || $data["dna"] == "mtdnamark" || $data["dna"] == "ydna" || $data["dna"] == "mtdna") && isset($genarray[$w]["dna"]) && $genarray[$w]["dna"] == 1) {
         $bkgr = "border:3px solid #999999;background-color:" . $backgr_col . ";";
         if (isset($genarray[$w]["gednr"]) && $genarray[$w]["gednr"] == $data["base_person_gednr"]) {
             // base person
@@ -372,7 +366,7 @@ for ($w = 0; $w < count($genarray); $w++) {
                             //if ($man->pers_death_date OR $man->pers_death_place){
                             if ($man->pers_death_date) {
                                 //$replacement_text.= '<br>'.__('&#134;').$directionMarkers->dirmark1.' '.$datePlace->date_place($man->pers_death_date,$man->pers_death_place);
-                                $replacement_text .= '<br>' . $htmlEscaper->escHtml(__('&#134;')) . $directionMarkers->dirmark1 . ' ' . $htmlEscaper->escHtmlDecoded($datePlace->date_place($man->pers_death_date, ''));
+                                $replacement_text .= '<br>' . $htmlEscaper->escHtmlDecoded(__('&#134;')) . $directionMarkers->dirmark1 . ' ' . $htmlEscaper->escHtmlDecoded($datePlace->date_place($man->pers_death_date, ''));
                             }
                             //elseif ($man->pers_buried_date OR $man->pers_buried_place){
                             elseif ($man->pers_buried_date) {
@@ -392,7 +386,7 @@ for ($w = 0; $w < count($genarray); $w++) {
                                     $replacement_text .= '<br>' . $htmlEscaper->escHtml(__('X'));
                                 } else {
                                     // *** Relation ***
-                                    $replacement_text .= '<br>' . $htmlEscaper->escHtml(__('&amp;'));
+                                    $replacement_text .= '<br>' . $htmlEscaper->escHtmlDecoded(__('&amp;'));
                                 }
 
                                 if ($ownfam->fam_marr_date) {

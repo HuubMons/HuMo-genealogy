@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HuMo-genealogy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 14:29+0100\n"
-"PO-Revision-Date: 2026-11-02 14:29+0100\n"
+"POT-Creation-Date: 2026-12-21 08:54+0100\n"
+"PO-Revision-Date: 2026-12-21 08:54+0100\n"
 "Last-Translator: Dusan Bajus\n"
 "Language-Team: Slovak (http://www.transifex.com/humo-gen/humo-gen/language/"
 "sk/)\n"
@@ -138,23 +138,30 @@ msgid ""
 "There is a problem in the db_login file, maybe an old db_login file is used."
 msgstr "Problém v súbore db_login, možno sa používa starý db_login súbor."
 
-#: admin/Models/AdminSettingsModel.php:160
-#: admin/Models/AdminSettingsModel.php:179
+#: admin/Models/AdminSettingsModel.php:164
+#: admin/Models/AdminSettingsModel.php:173
+#, fuzzy
+#| msgid "Invalid family dates:"
+msgid "Invalid favicon file"
+msgstr "Neplatné rodinné dátumy:"
+
+#: admin/Models/AdminSettingsModel.php:166
+#: admin/Models/AdminSettingsModel.php:193
 msgid "Photo too large"
 msgstr "Priveľký obrázok"
 
-#: admin/Models/AdminSettingsModel.php:165
+#: admin/Models/AdminSettingsModel.php:180
 #, fuzzy
 #| msgid "Changed location:"
 msgid "Changed favicon icon."
 msgstr "Zmenená lokalita:"
 
-#: admin/Models/AdminSettingsModel.php:167
-#: admin/Models/AdminSettingsModel.php:186 admin/Models/EditorModel.php:2692
+#: admin/Models/AdminSettingsModel.php:182
+#: admin/Models/AdminSettingsModel.php:200
 msgid "Photo upload failed, check folder rights"
 msgstr "Načítanie obrázku zlyhalo, skontrolujte práva priečinku"
 
-#: admin/Models/AdminSettingsModel.php:184
+#: admin/Models/AdminSettingsModel.php:198
 #, fuzzy
 #| msgid "Changed location:"
 msgid "Changed logo."
@@ -170,17 +177,18 @@ msgstr "zakázaný"
 msgid "No valid source number."
 msgstr "Neplatné číslo zdroja."
 
-#: admin/Models/AdminSourcesModel.php:45 admin/views/editor.php:119
-#: admin/views/editor_media_select.php:83 admin/views/editor_person.php:462
-#: admin/views/editor_person.php:612 admin/views/editor_person_select.php:82
+#: admin/Models/AdminSourcesModel.php:45 admin/views/edit_rename_place.php:133
+#: admin/views/editor.php:119 admin/views/editor_media_select.php:83
+#: admin/views/editor_person.php:462 admin/views/editor_person.php:612
+#: admin/views/editor_person_select.php:82
 #: admin/views/editor_relation_select.php:151 admin/views/gedcom_export.php:152
 #: admin/views/gedcom_export.php:279 admin/views/tree_merge_manual.php:104
 #: app/Model/MailformModel.php:83 app/Model/RegisterModel.php:101
-#: app/Model/TreeIndexModel.php:598 app/Model/TreeIndexModel.php:1025
+#: app/Model/TreeIndexModel.php:599 app/Model/TreeIndexModel.php:1026
 #: app/Model/UserSettingsModel.php:103 include/EditorEvent.php:58
 #: include/EditorEvent.php:620 include/EditorEventSelection.php:23
 #: views/anniversary.php:106 views/family.php:1142 views/family.php:1213
-#: views/layout.php:401 views/list.php:152 views/list.php:604
+#: views/layout.php:413 views/list.php:152 views/list.php:604
 #: views/list_names.php:65 views/list_names.php:68 views/mailform.php:50
 #: views/mailform.php:52 views/maps.php:245 views/maps.php:349
 #: views/register.php:58 views/relations.php:85 views/relations.php:87
@@ -195,19 +203,19 @@ msgstr "Pohlavie"
 
 #: admin/Models/AdminSourcesModel.php:57 admin/Models/AdminSourcesModel.php:63
 #: admin/views/editor_person.php:713 admin/views/editor_relation.php:1397
-#: app/Model/TreeIndexModel.php:981 app/Model/TreeIndexModel.php:983
+#: app/Model/TreeIndexModel.php:982 app/Model/TreeIndexModel.php:984
 #: googlemaps/namesearch.php:195 include/PersonData.php:266
 #: include/PersonData.php:267 include/PersonData.php:269
 #: include/PersonData.php:270 views/ancestor_sheet.php:84
 #: views/ancestor_sheet_pdf.php:384 views/anniversary.php:105
-#: views/descendant_chart.php:466 views/family.php:1043 views/list.php:247
+#: views/descendant_chart.php:460 views/family.php:1043 views/list.php:247
 #: views/list.php:255 views/list.php:605
 msgid "born"
 msgstr "narodený/á"
 
 #: admin/Models/AdminSourcesModel.php:69 admin/views/editor_person.php:1083
 #: admin/views/editor_relation.php:1430 app/Model/TimelineModel.php:81
-#: app/Model/TreeIndexModel.php:990 app/Model/TreeIndexModel.php:992
+#: app/Model/TreeIndexModel.php:991 app/Model/TreeIndexModel.php:993
 #: googlemaps/namesearch.php:198 include/PersonData.php:431
 #: include/PersonData.php:432 include/PersonData.php:434
 #: include/PersonData.php:435 views/family.php:1045 views/list.php:247
@@ -217,12 +225,12 @@ msgstr "pokrstený"
 
 #: admin/Models/AdminSourcesModel.php:75 admin/Models/AdminSourcesModel.php:81
 #: admin/views/editor_person.php:1170 admin/views/editor_relation.php:1449
-#: app/Model/TreeIndexModel.php:999 app/Model/TreeIndexModel.php:1001
+#: app/Model/TreeIndexModel.php:1000 app/Model/TreeIndexModel.php:1002
 #: googlemaps/namesearch.php:204 include/PersonData.php:584
 #: include/PersonData.php:585 include/PersonData.php:587
 #: include/PersonData.php:588 views/ancestor_sheet.php:84
 #: views/ancestor_sheet_pdf.php:384 views/anniversary.php:107
-#: views/descendant_chart.php:470 views/list.php:267 views/list.php:275
+#: views/descendant_chart.php:464 views/list.php:267 views/list.php:275
 #: views/list.php:606
 msgid "died"
 msgstr "zomrel/a"
@@ -234,8 +242,8 @@ msgstr "zomrel/a"
 msgid "buried"
 msgstr "pochovaný"
 
-#: admin/Models/AdminSourcesModel.php:93 include/ShowSources.php:128
-#: include/ShowSources.php:320
+#: admin/Models/AdminSourcesModel.php:93 include/ShowSources.php:124
+#: include/ShowSources.php:261
 msgid "source"
 msgstr "zdroj"
 
@@ -284,7 +292,7 @@ msgid "Divorce"
 msgstr "Rozvod"
 
 #: admin/Models/AdminSourcesModel.php:147 admin/views/editor.php:1243
-#: admin/views/editor_sources.php:380 admin/views/gedcom_import.php:1283
+#: admin/views/editor_sources.php:380 admin/views/gedcom_import.php:1289
 #: admin/views/notes.php:220 admin/views/partial/editor_addresses.php:140
 #: include/EditorEvent.php:124
 msgid "text"
@@ -300,7 +308,7 @@ msgstr "kremácia"
 #: admin/Models/AdminSourcesModel.php:172
 #: admin/Models/AdminSourcesModel.php:179 admin/views/editor_person.php:1748
 #: admin/views/editor_person.php:1761 admin/views/editor_relation.php:1127
-#: admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1025
+#: admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1026
 #: include/EditorEvent.php:40 include/EditorEvent.php:939
 #: include/TreeMerge.php:652
 msgid "Event"
@@ -338,8 +346,8 @@ msgid ""
 "child?"
 msgstr "Dieťa už má pripojených rodičov! Naozaj chcete pripojiť toto dieťa?"
 
-#: admin/Models/EditorModel.php:1696 admin/Models/EditorModel.php:3011
-#: admin/Models/EditorModel.php:3485 admin/Models/EditorModel.php:3859
+#: admin/Models/EditorModel.php:1696 admin/Models/EditorModel.php:3035
+#: admin/Models/EditorModel.php:3509 admin/Models/EditorModel.php:3883
 #: admin/views/edit_address.php:31 admin/views/edit_cms_pages.php:37
 #: admin/views/edit_cms_pages.php:59 admin/views/edit_repository.php:33
 #: admin/views/edit_source.php:82 admin/views/editor.php:288
@@ -359,8 +367,9 @@ msgstr "Dieťa už má pripojených rodičov! Naozaj chcete pripojiť toto dieť
 #: admin/views/settings.php:908 admin/views/settings_homepage.php:369
 #: admin/views/thumbs.php:185 admin/views/thumbs.php:198
 #: admin/views/thumbs.php:211 admin/views/thumbs.php:222
-#: admin/views/thumbs.php:239 admin/views/thumbs.php:537
-#: admin/views/thumbs.php:920 admin/views/tree_merge_settings.php:42
+#: admin/views/thumbs.php:232 admin/views/thumbs.php:252
+#: admin/views/thumbs.php:550 admin/views/thumbs.php:933
+#: admin/views/tree_merge_settings.php:42
 #: admin/views/tree_merge_settings.php:55
 #: admin/views/tree_merge_settings.php:68
 #: admin/views/tree_merge_settings.php:85 admin/views/trees.php:29
@@ -368,8 +377,8 @@ msgstr "Dieťa už má pripojených rodičov! Naozaj chcete pripojiť toto dieť
 msgid "Yes"
 msgstr "Áno"
 
-#: admin/Models/EditorModel.php:1697 admin/Models/EditorModel.php:3012
-#: admin/Models/EditorModel.php:3486 admin/Models/EditorModel.php:3860
+#: admin/Models/EditorModel.php:1697 admin/Models/EditorModel.php:3036
+#: admin/Models/EditorModel.php:3510 admin/Models/EditorModel.php:3884
 #: admin/views/edit_address.php:32 admin/views/edit_cms_pages.php:38
 #: admin/views/edit_cms_pages.php:60 admin/views/edit_repository.php:34
 #: admin/views/edit_source.php:83 admin/views/editor.php:289
@@ -389,8 +398,9 @@ msgstr "Áno"
 #: admin/views/settings.php:909 admin/views/settings_homepage.php:370
 #: admin/views/thumbs.php:185 admin/views/thumbs.php:198
 #: admin/views/thumbs.php:211 admin/views/thumbs.php:222
-#: admin/views/thumbs.php:238 admin/views/thumbs.php:536
-#: admin/views/thumbs.php:921 admin/views/tree_merge_settings.php:43
+#: admin/views/thumbs.php:232 admin/views/thumbs.php:251
+#: admin/views/thumbs.php:549 admin/views/thumbs.php:934
+#: admin/views/tree_merge_settings.php:43
 #: admin/views/tree_merge_settings.php:56
 #: admin/views/tree_merge_settings.php:69
 #: admin/views/tree_merge_settings.php:86 admin/views/trees.php:30
@@ -398,31 +408,71 @@ msgstr "Áno"
 msgid "No"
 msgstr "Nie"
 
-#: admin/Models/EditorModel.php:2739
+#: admin/Models/EditorModel.php:2695
+msgid "the file is larger than the maximum upload size of the server"
+msgstr ""
+
+#: admin/Models/EditorModel.php:2697
+msgid "the file was only partially uploaded"
+msgstr ""
+
+#: admin/Models/EditorModel.php:2699
+msgid "the server could not write the uploaded file"
+msgstr ""
+
+#: admin/Models/EditorModel.php:2701
+#, fuzzy
+#| msgid "This folder does not exists!"
+msgid "the media folder does not exist"
+msgstr "Tento adresár neexistuje!"
+
+#: admin/Models/EditorModel.php:2703
+msgid "the media folder is not writable"
+msgstr ""
+
+#: admin/Models/EditorModel.php:2705
+#, fuzzy
+#| msgid "Unknown relation"
+msgid "unknown error"
+msgstr "Neznámy vzťah"
+
+#: admin/Models/EditorModel.php:2708
+#, fuzzy
+#| msgid "Upload has failed."
+msgid "Photo upload failed"
+msgstr "Nepodarilo sa načítať."
+
+#: admin/Models/EditorModel.php:2713
+msgid ""
+"Image uploaded, but it could not be resized and no thumbnail was created, "
+"because the Imagick and GD extensions are missing on the server."
+msgstr ""
+
+#: admin/Models/EditorModel.php:2763
 msgid "No valid picture, media or document file"
 msgstr "Neplatný obrázok, média alebo dokument"
 
-#: admin/Models/EditorModel.php:2991 admin/Models/EditorModel.php:3484
+#: admin/Models/EditorModel.php:3015 admin/Models/EditorModel.php:3508
 msgid "Are you sure you want to remove this event?"
 msgstr "Naozaj chceš vymazať túto udalosť?"
 
-#: admin/Models/EditorModel.php:3006
+#: admin/Models/EditorModel.php:3030
 msgid "Also remove colour marks of"
 msgstr "Vymazať tiež farebnú značku"
 
-#: admin/Models/EditorModel.php:3007 admin/views/gedcom_export.php:228
+#: admin/Models/EditorModel.php:3031 admin/views/gedcom_export.php:228
 #: include/EditorEvent.php:865 include/PersonPopup.php:86
 #: views/hourglass.php:170 views/partial/descendant_header.php:5
 msgid "Descendants"
 msgstr "Potomkovia"
 
-#: admin/Models/EditorModel.php:3008 admin/views/gedcom_export.php:232
+#: admin/Models/EditorModel.php:3032 admin/views/gedcom_export.php:232
 #: include/EditorEvent.php:866 include/PersonPopup.php:94
 #: views/hourglass.php:149 views/partial/ancestor_header.php:5
 msgid "Ancestors"
 msgstr "Predkovia"
 
-#: admin/Models/EditorModel.php:3856 admin/views/notes.php:84
+#: admin/Models/EditorModel.php:3880 admin/views/notes.php:84
 #, fuzzy
 #| msgid "Are you sure you want to remove this user note?"
 msgid "Are you sure you want to remove this note?"
@@ -436,23 +486,33 @@ msgstr "Súbor bol úspešne načítaný."
 msgid "Upload has failed."
 msgstr "Nepodarilo sa načítať."
 
+#: admin/Models/GedcomModel.php:72
+#, fuzzy
+#| msgid "File successfully unzipped!"
+msgid "Successfully unzipped file!"
+msgstr "Súbor bol úspešne rozbalený!"
+
+#: admin/Models/GedcomModel.php:75
+msgid "Error in unzipping file!"
+msgstr ""
+
 #: admin/Models/LanguageEditorModel.php:88 admin/views/prefix_editor.php:11
 msgid "Saved"
 msgstr "Uložené"
 
-#: admin/Models/LanguageEditorModel.php:88 admin/views/thumbs.php:805
+#: admin/Models/LanguageEditorModel.php:88 admin/views/thumbs.php:818
 #: admin/views/tree_text.php:20
 msgid "Language"
 msgstr "Jazyk"
 
-#: admin/Models/TreeCheckChangesModel.php:79 admin/views/editor.php:118
+#: admin/Models/TreeCheckChangesModel.php:88 admin/views/editor.php:118
 #: admin/views/editor.php:377 admin/views/tree_check_consistency.php:287
 #: admin/views/tree_merge_manual.php:113 admin/views/tree_merge_manual.php:197
 #: views/family.php:1208 views/relations.php:83 views/relations.php:210
 msgid "Person"
 msgstr "Osoba"
 
-#: admin/Models/TreeCheckChangesModel.php:136 admin/views/editor.php:380
+#: admin/Models/TreeCheckChangesModel.php:145 admin/views/editor.php:380
 #: admin/views/editor_relation.php:176 admin/views/editor_relation.php:179
 #: admin/views/statistics_families.php:70
 #: admin/views/statistics_general.php:287
@@ -460,9 +520,31 @@ msgstr "Osoba"
 #: app/Controller/FamilyController.php:44
 #: app/Controller/HourglassController.php:79
 #: app/Controller/OutlineReportController.php:59
-#: app/Model/TreeIndexModel.php:720 views/list_places_families.php:211
+#: app/Model/TreeIndexModel.php:721 views/list_places_families.php:211
 msgid "Family"
 msgstr "Rodina"
+
+#: admin/Models/TreeCheckChangesModel.php:190 admin/views/edit_address.php:141
+#: admin/views/edit_rename_place.php:315 admin/views/edit_repository.php:169
+#: admin/views/edit_source.php:199 admin/views/editor_person.php:740
+#: admin/views/editor_person.php:838 admin/views/editor_person.php:936
+#: admin/views/editor_person.php:1033 admin/views/editor_person.php:1109
+#: admin/views/editor_person.php:1241 admin/views/editor_person.php:1386
+#: admin/views/editor_person.php:1462 admin/views/editor_person.php:1652
+#: admin/views/editor_person.php:1711 admin/views/editor_relation.php:518
+#: admin/views/editor_relation.php:594 admin/views/editor_relation.php:687
+#: admin/views/editor_relation.php:821 admin/views/editor_relation.php:896
+#: admin/views/editor_relation.php:993 admin/views/editor_relation.php:1406
+#: admin/views/editor_relation.php:1439 admin/views/editor_relation.php:1458
+#: admin/views/editor_relation.php:1477 admin/views/editor_sources.php:174
+#: admin/views/editor_sources.php:330
+#: admin/views/partial/editor_addresses.php:169 include/EditorEvent.php:1128
+#: include/ShowSourcePDF.php:82 views/address.php:27 views/list.php:262
+#: views/list.php:282 views/list.php:352 views/list.php:359 views/list.php:689
+#: views/list.php:727 views/source.php:56 views/source.php:126
+#: views/sources.php:89
+msgid "Place"
+msgstr "Miesto"
 
 #: admin/Models/TreeTextModel.php:22 admin/views/editor.php:1145
 #: admin/views/editor.php:1191 app/Model/PhotoalbumModel.php:75
@@ -531,32 +613,32 @@ msgstr "Informácia o cookies"
 msgid "Access to admin pages is not allowed."
 msgstr ""
 
-#: admin/index.php:386 admin/views/index_admin.php:10 admin/views/menu.php:38
+#: admin/index.php:399 admin/views/index_admin.php:10 admin/views/menu.php:38
 msgid "Administration"
 msgstr "Administration"
 
-#: admin/index.php:542
+#: admin/index.php:555
 msgid "Sidebar"
 msgstr ""
 
-#: admin/index.php:554 admin/views/install.php:8 admin/views/install.php:166
+#: admin/index.php:567 admin/views/install.php:8 admin/views/install.php:166
 #: admin/views/install.php:170 admin/views/menu.php:54
 msgid "Install"
 msgstr "Inštalácia"
 
-#: admin/index.php:556 admin/views/extensions.php:8 admin/views/menu.php:55
+#: admin/index.php:569 admin/views/extensions.php:8 admin/views/menu.php:55
 msgid "Extensions"
 msgstr "Rozšírenia"
 
-#: admin/index.php:558 admin/views/extensions.php:13
+#: admin/index.php:571 admin/views/extensions.php:13
 msgid "Show/ hide languages"
 msgstr "Ukáž/skry jazyky"
 
-#: admin/index.php:559 admin/views/extensions.php:44
+#: admin/index.php:572 admin/views/extensions.php:44
 msgid "Show/ hide theme's"
 msgstr "Ukáž/skry témy"
 
-#: admin/index.php:562 admin/update/install_update.php:78
+#: admin/index.php:575 admin/update/install_update.php:78
 #: admin/views/gedcom_export.php:310 admin/views/maps.php:36
 #: admin/views/maps_settings.php:16 admin/views/menu.php:56
 #: admin/views/settings_admin.php:8 admin/views/settings_admin.php:40
@@ -565,182 +647,183 @@ msgstr "Ukáž/skry témy"
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: admin/index.php:564 admin/index.php:566 admin/views/menu.php:57
+#: admin/index.php:577 admin/index.php:579 admin/views/menu.php:57
 #: admin/views/settings_admin.php:45
 msgid "Homepage"
 msgstr "Úvodná stránka"
 
-#: admin/index.php:567
+#: admin/index.php:580
 msgid "Homepage favourites"
 msgstr "Domovská stránka obľúbených"
 
-#: admin/index.php:568 admin/views/settings_homepage.php:355
+#: admin/index.php:581 admin/views/settings_homepage.php:355
 msgid "Slideshow on the homepage"
 msgstr "Prezentácia na domovskej stránke"
 
-#: admin/index.php:572 admin/views/menu.php:58
+#: admin/index.php:585 admin/views/menu.php:58
 #: admin/views/settings_admin.php:50
 msgid "Special settings"
 msgstr "Zvláštne nastavenia"
 
-#: admin/index.php:574 admin/views/settings_special.php:9
+#: admin/index.php:587 admin/views/settings_special.php:9
 msgid "Jewish settings"
 msgstr "Židovské nastavenia"
 
-#: admin/index.php:575 admin/views/settings_special.php:59
+#: admin/index.php:588 admin/views/settings_special.php:59
 #: admin/views/settings_special.php:62
 msgid "Sitemap"
 msgstr "Mapa stránky"
 
-#: admin/index.php:578 admin/views/edit_cms_pages.php:8 admin/views/menu.php:59
+#: admin/index.php:591 admin/views/edit_cms_pages.php:8 admin/views/menu.php:59
 #: admin/views/settings_homepage.php:101 admin/views/settings_homepage.php:236
 msgid "CMS Own pages"
 msgstr "CMS Vlastné stránky"
 
-#: admin/index.php:579 admin/views/language_editor.php:160
+#: admin/index.php:592 admin/views/language_editor.php:160
 #: admin/views/menu.php:60
 msgid "Language editor"
 msgstr "Editor jazyka"
 
-#: admin/index.php:580 admin/views/menu.php:61 admin/views/prefix_editor.php:19
+#: admin/index.php:593 admin/views/menu.php:61 admin/views/prefix_editor.php:19
 msgid "Prefix editor"
 msgstr "Editor prefixu"
 
-#: admin/index.php:581 admin/views/maps.php:30 admin/views/menu.php:62
-#: views/help.php:105 views/layout.php:654
-#, fuzzy
-#| msgid "Google maps"
-msgid "World map"
-msgstr "Google mapy"
-
-#: admin/index.php:586 admin/views/index_admin.php:528 admin/views/menu.php:68
-#: admin/views/menu.php:71
+#: admin/index.php:598 admin/views/index_admin.php:528 admin/views/menu.php:67
+#: admin/views/menu.php:70
 msgid "Family trees"
 msgstr "Rodokmene"
 
-#: admin/index.php:588 admin/views/groups.php:222 admin/views/menu.php:72
+#: admin/index.php:600 admin/views/groups.php:222 admin/views/menu.php:71
 #: admin/views/tree_data.php:46
 msgid "Pictures/ create thumbnails"
 msgstr "Obrázky/ vytvor náhľady"
 
-#: admin/index.php:590 admin/views/gedcom_import.php:213
+#: admin/index.php:602 admin/views/gedcom_import.php:213
 #: admin/views/index_admin.php:383 admin/views/thumbs.php:24
 msgid "Picture settings"
 msgstr "Nastavenie obrázkov"
 
-#: admin/index.php:591 admin/views/thumbs.php:27 admin/views/thumbs.php:129
+#: admin/index.php:603 admin/views/thumbs.php:27 admin/views/thumbs.php:129
 #: admin/views/thumbs.php:134
 msgid "Create thumbnails"
 msgstr "Vytvoriť náhľady"
 
-#: admin/index.php:592 admin/views/thumbs.php:33
+#: admin/index.php:604 admin/views/thumbs.php:33
 msgid "Photo album categories"
 msgstr "Kategórie fotoalbumu"
 
-#: admin/index.php:595 admin/views/menu.php:73 admin/views/notes.php:13
+#: admin/index.php:607 admin/views/menu.php:72 admin/views/notes.php:13
 msgid "Notes"
 msgstr ""
 
-#: admin/index.php:597 admin/views/menu.php:74 admin/views/tree_check.php:16
+#: admin/index.php:609 admin/views/menu.php:73 admin/views/tree_check.php:16
 #: admin/views/tree_check.php:31
 msgid "Family tree data check"
 msgstr "Kontrola údajov rodokmeňa"
 
-#: admin/index.php:599 admin/views/tree_check.php:34
+#: admin/index.php:611 admin/views/tree_check.php:34
 #: admin/views/tree_check.php:49 admin/views/tree_check_consistency.php:39
 msgid "Check consistency of dates"
 msgstr "Skontroluj konzistenciu údajov"
 
-#: admin/index.php:600 admin/views/tree_check.php:37
+#: admin/index.php:612 admin/views/tree_check.php:37
 msgid "Find invalid dates"
 msgstr "Nájdi neplatné údaje"
 
-#: admin/index.php:601 admin/views/tree_check.php:40
+#: admin/index.php:613 admin/views/tree_check.php:40
 #: admin/views/tree_check.php:62
 msgid "Check database integrity"
 msgstr "Skontroluj integritu databázy"
 
-#: admin/index.php:604 admin/views/menu.php:75 admin/views/tree_check.php:43
+#: admin/index.php:616 admin/views/menu.php:74 admin/views/tree_check.php:43
 msgid "View latest changes"
 msgstr "Ukáž posledné zmeny"
 
-#: admin/index.php:606 admin/views/cal_date.php:60
+#: admin/index.php:618 admin/views/cal_date.php:60
 #: admin/views/editor_person.php:663 admin/views/groups.php:428
-#: admin/views/menu.php:76
+#: admin/views/menu.php:75
 msgid "Calculated birth date"
 msgstr "Vypočítaný dátum narodenia"
 
-#: admin/index.php:608 admin/views/editor.php:1082
+#: admin/index.php:620 admin/views/editor.php:1082
 #: admin/views/editor_person.php:652 admin/views/groups.php:420
 #: app/Model/ChatGenealogyApiModel.php:469
 msgid "Privacy filter"
 msgstr "Súkromný filter"
 
-#: admin/index.php:611 admin/views/menu.php:77
+#: admin/index.php:623 admin/views/menu.php:76
 msgid "Gedcom export"
 msgstr "Gedcom export"
 
-#: admin/index.php:612 admin/views/backup.php:32
+#: admin/index.php:624 admin/views/backup.php:32
 #: admin/views/index_admin.php:365 admin/views/index_admin.php:369
-#: admin/views/menu.php:78
+#: admin/views/menu.php:77
 msgid "Database backup"
 msgstr "Záloha databázy"
 
-#: admin/index.php:613 admin/views/admin_statistics.php:8
-#: admin/views/menu.php:79 admin/views/users.php:54 views/help.php:95
-#: views/layout.php:645
+#: admin/index.php:625 admin/views/admin_statistics.php:8
+#: admin/views/menu.php:78 admin/views/users.php:54 views/help.php:95
+#: views/layout.php:658
 msgid "Statistics"
 msgstr "Štatistiky"
 
-#: admin/index.php:619 admin/views/menu.php:89
+#: admin/index.php:631 admin/views/menu.php:88
 #, fuzzy
 #| msgid "Places (by families)"
 msgid "Persons and families"
 msgstr "Miesta (podľa rodín)"
 
-#: admin/index.php:620 admin/views/edit_source.php:67
-#: admin/views/groups.php:337 admin/views/menu.php:90
+#: admin/index.php:632 admin/views/edit_source.php:67
+#: admin/views/groups.php:337 admin/views/menu.php:89
 #: app/Controller/SourcesController.php:31 include/ShowSourcesFootnotes.php:26
 #: include/TreeMerge.php:802 views/ancestor_report_pdf.php:283
-#: views/family_pdf.php:545 views/help.php:86 views/layout.php:603
+#: views/family_pdf.php:545 views/help.php:86 views/layout.php:616
 #: views/partial/family_top_line.php:68 views/sources.php:19
 msgid "Sources"
 msgstr "Zdroje"
 
-#: admin/index.php:621 admin/views/edit_repository.php:25
-#: admin/views/menu.php:91
+#: admin/index.php:633 admin/views/edit_repository.php:25
+#: admin/views/menu.php:90
 msgid "Repositories"
 msgstr "Úložiská"
 
-#: admin/index.php:622 admin/views/edit_address.php:22
-#: admin/views/gedcom_export.php:408 admin/views/menu.php:92
+#: admin/index.php:634 admin/views/edit_address.php:22
+#: admin/views/gedcom_export.php:408 admin/views/menu.php:91
 msgid "Shared addresses"
 msgstr "Zdieľané adresy"
 
-#: admin/index.php:623 admin/views/edit_rename_place.php:13
-#: admin/views/menu.php:93
-msgid "Rename places"
-msgstr "Premenuj miesta"
+#: admin/index.php:635 admin/views/edit_rename_place.php:25
+#: admin/views/menu.php:92 admin/views/tree_check_changes.php:57
+#: views/help.php:76 views/list.php:602 views/list_places_families.php:210
+msgid "Places"
+msgstr "Miesta"
 
-#: admin/index.php:629 admin/views/menu.php:100 admin/views/menu.php:103
+#: admin/index.php:636 admin/views/maps.php:30 admin/views/menu.php:95
+#: views/help.php:105 views/layout.php:667
+#, fuzzy
+#| msgid "Google maps"
+msgid "World map"
+msgstr "Google mapy"
+
+#: admin/index.php:642 admin/views/menu.php:103 admin/views/menu.php:106
 #: admin/views/users.php:11
 msgid "Users"
 msgstr "Užívatelia"
 
-#: admin/index.php:630 admin/views/groups.php:41 admin/views/menu.php:104
+#: admin/index.php:643 admin/views/groups.php:41 admin/views/menu.php:107
 #: admin/views/thumbs.php:178
 msgid "User groups"
 msgstr "Užívateľské skupiny"
 
-#: admin/index.php:632 admin/views/log.php:28 admin/views/menu.php:105
+#: admin/index.php:645 admin/views/log.php:28 admin/views/menu.php:108
 msgid "Log"
 msgstr "Log"
 
-#: admin/index.php:635 admin/views/index_admin.php:457 admin/views/log.php:32
+#: admin/index.php:648 admin/views/index_admin.php:457 admin/views/log.php:32
 msgid "Logfile users"
 msgstr "Log súbor užívateľov"
 
-#: admin/index.php:636 admin/views/log.php:35
+#: admin/index.php:649 admin/views/log.php:35
 msgid "IP Blacklist"
 msgstr "Čierna listina IP"
 
@@ -906,8 +989,8 @@ msgid ""
 "main menu."
 msgstr "Aktualizácia je dokončená a inštalačné súbory boli vymazané!"
 
-#: admin/update/install_update.php:546 admin/views/install.php:979
-#: admin/views/menu.php:38 admin/views/update.php:229
+#: admin/update/install_update.php:546 admin/views/install.php:984
+#: admin/views/menu.php:38 admin/views/update.php:230
 msgid "Main menu"
 msgstr "Hlavné menu"
 
@@ -1005,7 +1088,7 @@ msgstr "3. Nahrajte humo-gen_update.zip:"
 
 #: admin/update/install_update.php:606 admin/views/backup.php:131
 #: admin/views/gedcom_import.php:64 admin/views/settings.php:102
-#: admin/views/settings.php:756 include/EditorEvent.php:1269
+#: admin/views/settings.php:756 include/EditorEvent.php:1290
 msgid "Upload"
 msgstr "Nahrávanie"
 
@@ -1343,17 +1426,17 @@ msgstr "Vytváram záložný súbor. Prosím, čakajte."
 msgid "Skipped backup of table:"
 msgstr ""
 
-#: admin/views/backup.php:339
+#: admin/views/backup.php:338
 msgid ""
 "A backup file was saved to the server. We strongly suggest you download a "
 "copy to your computer in case you might need it later."
 msgstr "Záložný súbor bol nahratý na server."
 
-#: admin/views/backup.php:431
+#: admin/views/backup.php:430
 msgid "Processed lines..."
 msgstr "Spracované riadky..."
 
-#: admin/views/backup.php:484
+#: admin/views/backup.php:483
 msgid "Database has been restored successfully!"
 msgstr "Databáza bola obnovená!"
 
@@ -1387,7 +1470,7 @@ msgstr "Vyber osobu"
 #: admin/views/cal_date.php:93 admin/views/editor_person.php:358
 #: admin/views/editor_sources.php:410 admin/views/notes.php:76
 #: admin/views/notes.php:185 admin/views/statistics_date.php:43
-#: admin/views/statistics_visitors.php:40 admin/views/tree_check_changes.php:60
+#: admin/views/statistics_visitors.php:40 admin/views/tree_check_changes.php:63
 msgid "Select"
 msgstr "Vyber"
 
@@ -1437,9 +1520,9 @@ msgstr "gedcomnumber (ID)"
 #: admin/views/tree_merge_manual.php:106 admin/views/tree_merge_manual.php:121
 #: admin/views/tree_merge_manual.php:206 admin/views/users.php:129
 #: app/Model/TreeIndexModel.php:74 app/Model/TreeIndexModel.php:179
-#: app/Model/TreeIndexModel.php:623 include/EditorEvent.php:603
+#: app/Model/TreeIndexModel.php:624 include/EditorEvent.php:603
 #: include/EditorEvent.php:725 include/EditorEvent.php:770
-#: views/addresses.php:29 views/latest_changes.php:20 views/layout.php:402
+#: views/addresses.php:29 views/latest_changes.php:20 views/layout.php:414
 #: views/list.php:106 views/list.php:167 views/list.php:434
 #: views/list_places_families.php:95 views/photoalbum.php:104
 #: views/relations.php:88 views/relations.php:96 views/relations.php:212
@@ -1469,7 +1552,7 @@ msgstr "Výsledky sú neúplné, skús hľadať viac rodičov cez \"hľadaj\"."
 #: admin/views/edit_repository.php:231 admin/views/edit_source.php:136
 #: admin/views/edit_source.php:351 admin/views/editor_person.php:1301
 #: admin/views/editor_person.php:1876 admin/views/editor_relation.php:1196
-#: admin/views/index_admin.php:564 admin/views/thumbs.php:815
+#: admin/views/index_admin.php:564 admin/views/thumbs.php:828
 #: include/CalculateDates.php:406 include/CalculateDates.php:432
 #: include/CalculateDates.php:541 include/CalculateDates.php:567
 msgid "or"
@@ -1482,27 +1565,6 @@ msgstr "Pridaj adresu"
 #: admin/views/edit_address.php:99
 msgid "No valid address number."
 msgstr "Neplatné číslo adresy."
-
-#: admin/views/edit_address.php:141 admin/views/edit_repository.php:169
-#: admin/views/edit_source.php:199 admin/views/editor_person.php:740
-#: admin/views/editor_person.php:838 admin/views/editor_person.php:936
-#: admin/views/editor_person.php:1033 admin/views/editor_person.php:1109
-#: admin/views/editor_person.php:1241 admin/views/editor_person.php:1386
-#: admin/views/editor_person.php:1462 admin/views/editor_person.php:1652
-#: admin/views/editor_person.php:1711 admin/views/editor_relation.php:518
-#: admin/views/editor_relation.php:594 admin/views/editor_relation.php:687
-#: admin/views/editor_relation.php:821 admin/views/editor_relation.php:896
-#: admin/views/editor_relation.php:993 admin/views/editor_relation.php:1406
-#: admin/views/editor_relation.php:1439 admin/views/editor_relation.php:1458
-#: admin/views/editor_relation.php:1477 admin/views/editor_sources.php:174
-#: admin/views/editor_sources.php:330
-#: admin/views/partial/editor_addresses.php:169 include/EditorEvent.php:1128
-#: include/ShowSourcePDF.php:82 views/address.php:27 views/list.php:262
-#: views/list.php:282 views/list.php:352 views/list.php:359 views/list.php:689
-#: views/list.php:727 views/source.php:56 views/source.php:126
-#: views/sources.php:89
-msgid "Place"
-msgstr "Miesto"
 
 #: admin/views/edit_address.php:144 admin/views/edit_repository.php:172
 #: admin/views/edit_source.php:201 admin/views/editor_person.php:743
@@ -1560,8 +1622,9 @@ msgstr "Telefón"
 msgid "Source"
 msgstr "Zdroj"
 
-#: admin/views/edit_address.php:208 admin/views/editor.php:997
-#: views/maps.php:214 views/maps.php:487 views/maps.php:498
+#: admin/views/edit_address.php:208 admin/views/edit_rename_place.php:400
+#: admin/views/editor.php:997 views/maps.php:214 views/maps.php:487
+#: views/maps.php:498
 msgid "Close"
 msgstr "Zatvoriť"
 
@@ -1603,7 +1666,7 @@ msgstr "Pridať"
 
 #: admin/views/edit_address.php:276 admin/views/edit_address.php:279
 #: admin/views/edit_cms_pages.php:157 admin/views/edit_cms_pages.php:216
-#: admin/views/edit_rename_place.php:76 admin/views/edit_repository.php:227
+#: admin/views/edit_rename_place.php:195 admin/views/edit_repository.php:227
 #: admin/views/edit_repository.php:230 admin/views/edit_source.php:348
 #: admin/views/edit_source.php:350 admin/views/editor_person.php:396
 #: admin/views/editor_person.php:1875 admin/views/editor_relation.php:405
@@ -1614,8 +1677,9 @@ msgstr "Pridať"
 msgid "Save"
 msgstr "Uložiť"
 
-#: admin/views/edit_address.php:281 admin/views/edit_repository.php:232
-#: admin/views/edit_source.php:351
+#: admin/views/edit_address.php:281 admin/views/edit_rename_place.php:201
+#: admin/views/edit_rename_place.php:360 admin/views/edit_rename_place.php:502
+#: admin/views/edit_repository.php:232 admin/views/edit_source.php:351
 msgid "Delete"
 msgstr "Vymazať"
 
@@ -1808,18 +1872,224 @@ msgstr "Štandardný hlavný index"
 msgid "Set per language"
 msgstr "Nastaviť pre jazyk"
 
-#: admin/views/edit_rename_place.php:19 views/help.php:76 views/list.php:602
-#: views/list_places_families.php:210
-msgid "Places"
+#: admin/views/edit_rename_place.php:30 admin/views/edit_rename_place.php:104
+#, fuzzy, php-format
+#| msgid "Places"
+msgid "%d places"
 msgstr "Miesta"
 
-#: admin/views/edit_rename_place.php:25
-msgid "Select location"
+#: admin/views/edit_rename_place.php:33
+#, fuzzy, php-format
+#| msgid "without table"
+msgid "%d with coordinates"
+msgstr "bez tabuľky"
+
+#: admin/views/edit_rename_place.php:36
+#, fuzzy, php-format
+#| msgid "without table"
+msgid "%d without coordinates"
+msgstr "bez tabuľky"
+
+#: admin/views/edit_rename_place.php:38 admin/views/edit_rename_place.php:100
+msgid "Only not used"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:39
+#, php-format
+msgid "%d not used"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:51
+#, fuzzy, php-format
+#| msgid "locations were successfully mapped."
+msgid "%1$d of %2$d locations geocoded successfully."
+msgstr "miesta boli úspešné zmapované."
+
+#: admin/views/edit_rename_place.php:58
+#, fuzzy, php-format
+#| msgid "No results found"
+msgid "Not found: %s"
+msgstr "Nenájdené"
+
+#: admin/views/edit_rename_place.php:65
+#, fuzzy
+#| msgid "Location: "
+msgid "The place is deleted."
+msgstr "Lokalita:"
+
+#: admin/views/edit_rename_place.php:67
+msgid "The place is still used and is not deleted."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:73
+msgid "Select place"
 msgstr "Vyber miesto"
 
-#: admin/views/edit_rename_place.php:64
-msgid "Change location"
-msgstr "Zmeň miesto"
+#: admin/views/edit_rename_place.php:94
+#, fuzzy
+#| msgid "Filter by ancestors"
+msgid "Filter places…"
+msgstr "Filter podľa predkov"
+
+#: admin/views/edit_rename_place.php:113
+#, fuzzy, php-format
+#| msgid "event"
+msgid "%d events"
+msgstr "udalosť"
+
+#: admin/views/edit_rename_place.php:114
+#, fuzzy, php-format
+#| msgid "Addresses"
+msgid "%d addresses"
+msgstr "Adresy"
+
+#: admin/views/edit_rename_place.php:115
+#, fuzzy, php-format
+#| msgid "sources"
+msgid "%d sources"
+msgstr "zdroje"
+
+#: admin/views/edit_rename_place.php:116
+#, fuzzy, php-format
+#| msgid "creating connections..."
+msgid "%d connections"
+msgstr "vytvorenie prepojenia..."
+
+#: admin/views/edit_rename_place.php:144 admin/views/maps_locations.php:611
+msgid "Latitude"
+msgstr "Zem. šírka"
+
+#: admin/views/edit_rename_place.php:156 admin/views/maps_locations.php:620
+msgid "Longitude"
+msgstr "Zem. dĺžka"
+
+#: admin/views/edit_rename_place.php:171
+#, fuzzy
+#| msgid "Source for name:"
+msgid "Geocode from name"
+msgstr "Zdroj pre meno:"
+
+#: admin/views/edit_rename_place.php:175
+msgid ""
+"Drag the marker to fine-tune the location — the coordinate fields update "
+"automatically. The Geocode button looks up coordinates by name. Click Save "
+"to apply all changes."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:183
+#, fuzzy
+#| msgid "Added by"
+msgid "Used by"
+msgstr "Pridané"
+
+#: admin/views/edit_rename_place.php:252
+#, fuzzy
+#| msgid "Search"
+msgid "Searching…"
+msgstr "Hľadaj"
+
+#: admin/views/edit_rename_place.php:265
+msgid "Found. Check the coordinates on the map, then Save."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:268
+msgid "Not found. Try a more specific name or enter coordinates manually."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:273
+msgid "Request failed. Enter coordinates manually."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:283
+msgid "Places without coordinates"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:291 admin/views/edit_rename_place.php:469
+msgid "Geocode all missing"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:297
+#, php-format
+msgid "Estimated time: %s"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:299 admin/views/edit_rename_place.php:465
+#, php-format
+msgid "%1$d min %2$d sec."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:300 admin/views/edit_rename_place.php:466
+#, php-format
+msgid "%d sec."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:309
+msgid ""
+"Click a place name to load it in the editor above. Unused places (no events, "
+"no other references) can be deleted."
+msgstr ""
+
+# Language indicator, used for birthday RSS
+#: admin/views/edit_rename_place.php:316 admin/views/editor_person.php:1742
+#: admin/views/editor_person.php:1747 admin/views/editor_relation.php:1121
+#: admin/views/editor_relation.php:1126 include/EditorEvent.php:956
+#: views/list.php:82 views/list.php:83 views/list.php:909
+msgid "Events"
+msgstr "Udalosti"
+
+#: admin/views/edit_rename_place.php:318 admin/views/edit_rename_place.php:380
+msgid "Other uses (shared addresses and source records)"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:319
+#, fuzzy
+#| msgid "Other names"
+msgid "Other uses"
+msgstr "Iné mená"
+
+#: admin/views/edit_rename_place.php:372
+#, fuzzy, php-format
+#| msgid "Show details"
+msgid "Show all %d"
+msgstr "Ukáž podrobnosti"
+
+#: admin/views/edit_rename_place.php:383
+msgid "All places have coordinates."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:389
+msgid "Map provider and API keys are configured in Editor › World map."
+msgstr ""
+
+#: admin/views/edit_rename_place.php:404 admin/views/gedcom_import.php:610
+#: admin/views/maps_locations.php:473
+msgid "Cancel"
+msgstr "Zruš"
+
+#: admin/views/edit_rename_place.php:462
+#, php-format
+msgid ""
+"This will look up coordinates for %1$d locations one by one (1 per second). "
+"Estimated time: %2$s. Continue?"
+msgstr ""
+
+#: admin/views/edit_rename_place.php:471
+#, fuzzy
+#| msgid "Contains"
+msgid "Continue"
+msgstr "Obsahuje"
+
+#: admin/views/edit_rename_place.php:500
+#, fuzzy
+#| msgid "Select place"
+msgid "Delete place"
+msgstr "Vyber miesto"
+
+#: admin/views/edit_rename_place.php:501
+#, fuzzy
+#| msgid "Delete geolocation database"
+msgid "Delete this place from the database?"
+msgstr "Vymazať geolokačnú databázu"
 
 #: admin/views/edit_repository.php:26
 msgid ""
@@ -1871,7 +2141,7 @@ msgstr "Titul"
 #: admin/views/editor_relation.php:1452 admin/views/editor_relation.php:1471
 #: admin/views/editor_sources.php:167 admin/views/editor_sources.php:323
 #: admin/views/partial/editor_addresses.php:229
-#: app/Model/TreeIndexModel.php:1025 include/EditorEvent.php:1106
+#: app/Model/TreeIndexModel.php:1026 include/EditorEvent.php:1106
 #: include/ShowSourcePDF.php:47 views/list.php:249 views/list.php:269
 #: views/list.php:670 views/list.php:708 views/source.php:43
 #: views/source.php:122 views/sources.php:72
@@ -2017,7 +2287,7 @@ msgid "Favourites list"
 msgstr "Zoznam obľúbených"
 
 #: admin/views/editor.php:79 admin/views/tree_check.php:65
-#: admin/views/tree_check_changes.php:8 views/help.php:114 views/layout.php:666
+#: admin/views/tree_check_changes.php:8 views/help.php:114 views/layout.php:679
 msgid "Latest changes"
 msgstr "Posledné zmeny"
 
@@ -2085,7 +2355,7 @@ msgstr "Ženatý/ Vydatá"
 #: include/MarriageCls.php:894 include/MarriageCls.php:898
 #: include/MarriageCls.php:911 include/MarriageCls.php:915
 #: views/ancestor_report.php:183 views/ancestor_report_pdf.php:192
-#: views/ancestor_report_rtf.php:231 views/descendant_chart.php:406
+#: views/ancestor_report_rtf.php:231 views/descendant_chart.php:400
 msgid " to: "
 msgstr "  k:"
 
@@ -2116,7 +2386,7 @@ msgstr "Rodičia"
 #: include/PersonNameExtended.php:335 include/PersonNameExtended.php:405
 #: include/PersonNameExtended.php:425 include/Witness.php:221
 #: include/Witness.php:228 views/ancestor_sheet_pdf.php:100
-#: views/ancestor_sheet_pdf.php:207 views/descendant_chart.php:474
+#: views/ancestor_sheet_pdf.php:207 views/descendant_chart.php:468
 #: views/list.php:1009 views/list_places_families.php:381
 msgid "N.N."
 msgstr "N.N."
@@ -2152,7 +2422,7 @@ msgstr "Nie sú uvedení rodičia."
 msgid "Editing in %s? <b>Always backup your data!</b>"
 msgstr "Upravujete v %s? <b>Vždy zálohujte svoje údaje!</b>"
 
-#: admin/views/editor.php:656 admin/views/menu.php:121
+#: admin/views/editor.php:656 admin/views/menu.php:124
 msgid "Add person"
 msgstr "Pridať osobu"
 
@@ -2184,7 +2454,7 @@ msgstr "=klikni a otvor výber popup zobrazenia."
 msgid "= click to open extended editor items."
 msgstr "= klikni a otvor rozšírený editor položiek."
 
-#: admin/views/editor.php:667 views/layout.php:890 views/list.php:459
+#: admin/views/editor.php:667 views/layout.php:903 views/list.php:459
 #: views/maps.php:28 views/relations.php:367 views/timeline.php:182
 msgid "Help"
 msgstr "Pomoc"
@@ -2421,8 +2691,10 @@ msgstr ""
 
 #: admin/views/editor_person.php:1097 include/EditorEvent.php:46
 #: include/EditorEvent.php:654 include/Witness.php:71
-msgid "godfather"
-msgstr "krstný otec"
+#, fuzzy
+#| msgid "Grandparents"
+msgid "godparent"
+msgstr "Starí rodičia"
 
 #: admin/views/editor_person.php:1186 admin/views/editor_person.php:1189
 #: admin/views/editor_person.php:1192 admin/views/editor_person.php:1201
@@ -2543,13 +2815,13 @@ msgstr "telo venované pre vedu"
 msgid "Text for person"
 msgstr "Text pre osobu"
 
-#: admin/views/editor_person.php:1550 include/ShowSources.php:88
-#: include/ShowSources.php:207 include/ShowSources.php:340
+#: admin/views/editor_person.php:1550 include/ShowSources.php:83
+#: include/ShowSources.php:203 include/ShowSources.php:281
 msgid "Source for person"
 msgstr "Zdroje podľa osoby"
 
 #: admin/views/editor_person.php:1572 admin/views/editor_person.php:1575
-#: admin/views/editor_person.php:1583 include/ShowSources.php:390
+#: admin/views/editor_person.php:1583 include/ShowSources.php:325
 #: include/ShowSourcesFootnotes.php:73 include/TreeMerge.php:386
 msgid "own code"
 msgstr "vlastný kód"
@@ -2588,14 +2860,6 @@ msgstr ""
 #: include/EditorEvent.php:902
 msgid "Religion"
 msgstr "Vierovyznanie"
-
-# Language indicator, used for birthday RSS
-#: admin/views/editor_person.php:1742 admin/views/editor_person.php:1747
-#: admin/views/editor_relation.php:1121 admin/views/editor_relation.php:1126
-#: include/EditorEvent.php:956 views/list.php:82 views/list.php:83
-#: views/list.php:909
-msgid "Events"
-msgstr "Udalosti"
 
 #: admin/views/editor_person.php:1749 include/EditorEvent.php:68
 #: include/EditorEvent.php:766 include/EditorEvent.php:977
@@ -2851,8 +3115,8 @@ msgstr "Vyber rodičov"
 msgid "Results are limited, use search to find more parents."
 msgstr "Výsledky sú neúplné, skús hľadať viac rodičov cez \"hľadaj\"."
 
-#: admin/views/editor_sources.php:286 include/ShowSources.php:239
-#: include/tfpdf/tFPDFextend.php:967
+#: admin/views/editor_sources.php:286 include/ShowSources.php:368
+#: include/tfpdf/tFPDFextend.php:975
 #, fuzzy
 #| msgid "Source for cohabitation:"
 msgid "Source citation"
@@ -2873,7 +3137,7 @@ msgid "e.g. Writer, Brother, Sister, Father."
 msgstr "napr. Spisovateľ, Brat, Sestra, Otec."
 
 #: admin/views/editor_sources.php:301 include/ShowSourcePDF.php:124
-#: include/tfpdf/tFPDFextend.php:1197 views/source.php:77
+#: include/tfpdf/tFPDFextend.php:1209 views/source.php:77
 msgid "Page"
 msgstr "Strana"
 
@@ -2949,7 +3213,7 @@ msgstr ""
 #: admin/views/editor_user_settings.php:72 admin/views/groups.php:708
 #: admin/views/maps_locations.php:115 admin/views/notes.php:20
 #: admin/views/trees.php:38 views/help.php:68 views/help.php:72
-#: views/help.php:76 views/help.php:81 views/layout.php:571 views/list.php:423
+#: views/help.php:76 views/help.php:81 views/layout.php:584 views/list.php:423
 #: views/list.php:608 views/statistics.php:17
 msgid "Family tree"
 msgstr "Rodokmeň"
@@ -3347,8 +3611,8 @@ msgstr "Pridať tento GEDCOM súbor k existujúceho rodokmneňa"
 
 #: admin/views/gedcom_import.php:332 admin/views/gedcom_import.php:335
 #: admin/views/gedcom_import.php:388 admin/views/gedcom_import.php:603
-#: admin/views/gedcom_import.php:1208 admin/views/gedcom_import.php:1335
-#: admin/views/gedcom_import.php:1358
+#: admin/views/gedcom_import.php:1214 admin/views/gedcom_import.php:1341
+#: admin/views/gedcom_import.php:1364
 msgid "Step"
 msgstr "Krok"
 
@@ -3357,7 +3621,7 @@ msgid "STEP 2) Remove old family tree:"
 msgstr "KROK 2) Vymaž starý rodokmeň:"
 
 #: admin/views/gedcom_import.php:387 admin/views/gedcom_import.php:725
-#: admin/views/gedcom_import.php:1358
+#: admin/views/gedcom_import.php:1364
 msgid "ONLY use in case of a time-out, to continue click:"
 msgstr "IBA v prípade chyby TIME-OUT, klikni:"
 
@@ -3365,10 +3629,6 @@ msgstr "IBA v prípade chyby TIME-OUT, klikni:"
 msgid ""
 "The data in this GEDCOM will be appended to the existing data in this tree!"
 msgstr "Údaje z GEDCOM budú pripojené k existujúcim údajom tohto rodokmeňa!"
-
-#: admin/views/gedcom_import.php:610 admin/views/maps_locations.php:473
-msgid "Cancel"
-msgstr "Zruš"
 
 #: admin/views/gedcom_import.php:701
 msgid ""
@@ -3388,108 +3648,108 @@ msgstr "Reštart"
 msgid "Restarts reading of GEDCOM using a controlled time-out."
 msgstr "Reštartuje sa čítanie GEDCOM pomocou riadeného časového limitu."
 
-#: admin/views/gedcom_import.php:803 admin/views/gedcom_import.php:1148
-#: admin/views/gedcom_import.php:1312 admin/views/gedcom_import.php:1551
-#: admin/views/gedcom_import.php:1742 admin/views/gedcom_import.php:1951
-#: admin/views/gedcom_import.php:1996
+#: admin/views/gedcom_import.php:803 admin/views/gedcom_import.php:1154
+#: admin/views/gedcom_import.php:1318 admin/views/gedcom_import.php:1557
+#: admin/views/gedcom_import.php:1749 admin/views/gedcom_import.php:1958
+#: admin/views/gedcom_import.php:2003
 msgid "lines processed"
 msgstr "riadkov spracovaných"
 
-#: admin/views/gedcom_import.php:1101
+#: admin/views/gedcom_import.php:1107
 msgid "GEDCOM file"
 msgstr "GEDCOM súbor"
 
-#: admin/views/gedcom_import.php:1103
+#: admin/views/gedcom_import.php:1109
 #, php-format
 msgid "this is an <b>%s</b> file"
 msgstr "to je <b>%s</b> súbor"
 
-#: admin/views/gedcom_import.php:1208
+#: admin/views/gedcom_import.php:1214
 msgid "Controlled time-out to continue reading of GEDCOM file, click:"
 msgstr ""
 "Kontrolovaný časový limit pre pokračovanie v čítaní súboru GEDCOM, kliknite "
 "na:"
 
-#: admin/views/gedcom_import.php:1209
+#: admin/views/gedcom_import.php:1215
 #, php-format
 msgid ""
 "Or wait %s seconds for automatic continuation. Some browsers will give a "
 "reload message..."
 msgstr "Alebo počkaj % sekúnd pre automatické pokračovanie."
 
-#: admin/views/gedcom_import.php:1234 admin/views/gedcom_import.php:1246
+#: admin/views/gedcom_import.php:1240 admin/views/gedcom_import.php:1252
 msgid "Persons added by GEDCOM import."
 msgstr "Osoby pridané z Gedcom."
 
-#: admin/views/gedcom_import.php:1266
+#: admin/views/gedcom_import.php:1272
 #, php-format
 msgid "Reading in the file took: %d seconds"
 msgstr "Načítanie bude trvať: %d sekúnd"
 
-#: admin/views/gedcom_import.php:1275
+#: admin/views/gedcom_import.php:1281
 msgid "Non-processed items"
 msgstr "Nespracované položky"
 
-#: admin/views/gedcom_import.php:1279 admin/views/gedcom_import.php:1280
-#: admin/views/gedcom_import.php:1281 admin/views/gedcom_import.php:1282
+#: admin/views/gedcom_import.php:1285 admin/views/gedcom_import.php:1286
+#: admin/views/gedcom_import.php:1287 admin/views/gedcom_import.php:1288
 msgid "Level"
 msgstr "Úroveň"
 
-#: admin/views/gedcom_import.php:1301
+#: admin/views/gedcom_import.php:1307
 msgid "All items have been processed!"
 msgstr "Všetky položky boli spracované!"
 
-#: admin/views/gedcom_import.php:1350
+#: admin/views/gedcom_import.php:1356
 msgid "STEP 4) Final database processing:"
 msgstr "KROK 4) Finálne spracovanie databázy:"
 
-#: admin/views/gedcom_import.php:1520
+#: admin/views/gedcom_import.php:1526
 msgid "Processing of referenced texts into standard texts..."
 msgstr "Spracovanie referenčných textov do štandardných textov ..."
 
-#: admin/views/gedcom_import.php:1742 admin/views/index_admin.php:551
+#: admin/views/gedcom_import.php:1749 admin/views/index_admin.php:551
 #: admin/views/statistics_families.php:41 admin/views/tree_admin.php:89
 #: app/Model/TreeIndexModel.php:309
 msgid "persons"
 msgstr "osoby"
 
-#: admin/views/gedcom_import.php:1951 admin/views/index_admin.php:551
+#: admin/views/gedcom_import.php:1958 admin/views/index_admin.php:551
 #: admin/views/statistics_families.php:41 admin/views/tree_admin.php:89
 #: app/Model/TreeIndexModel.php:309
 msgid "families"
 msgstr "rodiny"
 
-#: admin/views/gedcom_import.php:2015
+#: admin/views/gedcom_import.php:2022
 msgid "Processing texts IN names..."
 msgstr "Spracovanie textov V menách ..."
 
-#: admin/views/gedcom_import.php:2052
+#: admin/views/gedcom_import.php:2059
 msgid "Order children..."
 msgstr "Zoradenie detí..."
 
-#: admin/views/gedcom_import.php:2080
+#: admin/views/gedcom_import.php:2087
 msgid "Order families..."
 msgstr "Zoraďenie rodiny..."
 
-#: admin/views/gedcom_import.php:2270
+#: admin/views/gedcom_import.php:2277
 msgid "Counting persons and families and enter into database..."
 msgstr "Počítanie osôb a rodín a presun do databázy..."
 
-#: admin/views/gedcom_import.php:2291
+#: admin/views/gedcom_import.php:2298
 #, php-format
 msgid "Processing took: %d seconds"
 msgstr "Bude to trvať %d sekúnd"
 
-#: admin/views/gedcom_import.php:2292
+#: admin/views/gedcom_import.php:2299
 msgid "No error messages? In this case the database is ready for use!"
 msgstr "Žiadna chyba? Potom je databáza pripravená!"
 
-#: admin/views/gedcom_import.php:2294
+#: admin/views/gedcom_import.php:2301
 #, php-format
 msgid "Ready! Now click %s to watch the family tree"
 msgstr "Pripravený! Teraz klikni %s pre zobrazenie rodokmeňa"
 
-#: admin/views/gedcom_import.php:2295
+#: admin/views/gedcom_import.php:2302
 msgid ""
 "TIP: Use <a href=\"index.php?page=cal_date\">\"Calculated birth dates\"</a> "
 "for a better privacy filter."
@@ -3964,7 +4224,7 @@ msgid "Hide or show family trees per user group."
 msgstr "Skryť alebo ukázať rodokmene podľa užívateľskej skupiny."
 
 #: admin/views/groups.php:702 admin/views/index_admin.php:567
-#: admin/views/menu.php:86 include/PersonPopup.php:144
+#: admin/views/menu.php:85 include/PersonPopup.php:144
 msgid "Editor"
 msgstr "Editor"
 
@@ -3982,7 +4242,7 @@ msgstr "Tieto nastavenia môžu byť tiež nastavené pre užívateľa!"
 msgid "Hide or show photo categories per user group."
 msgstr "Skryť alebo zobraziť kategórie fotografií pre užívateľskú skupinu."
 
-#: admin/views/groups.php:799 admin/views/thumbs.php:780
+#: admin/views/groups.php:799 admin/views/thumbs.php:793
 msgid "Category prefix"
 msgstr "Prefix kategórie"
 
@@ -4160,13 +4420,13 @@ msgstr "Záloha databázy"
 msgid "Thumbnail libraries and tools"
 msgstr ""
 
-#: admin/views/index_admin.php:381 admin/views/thumbs.php:234
+#: admin/views/index_admin.php:381 admin/views/thumbs.php:247
 #, fuzzy
 #| msgid "Pictures/ create thumbnails"
 msgid "Automatically create thumbnails?"
 msgstr "Obrázky/ vytvor náhľady"
 
-#: admin/views/index_admin.php:382 admin/views/thumbs.php:532
+#: admin/views/index_admin.php:382 admin/views/thumbs.php:545
 msgid "Secure media folder for direct access?"
 msgstr ""
 
@@ -4362,8 +4622,8 @@ msgstr "Vytváranie tabuliek:"
 #: admin/views/install.php:659 admin/views/install.php:689
 #: admin/views/install.php:726 admin/views/install.php:754
 #: admin/views/install.php:788 admin/views/install.php:818
-#: admin/views/install.php:856 admin/views/install.php:879
-#: admin/views/install.php:913 admin/views/install.php:946
+#: admin/views/install.php:857 admin/views/install.php:880
+#: admin/views/install.php:914 admin/views/install.php:947
 #, php-format
 msgid "create table: %s."
 msgstr "vytvorenie tabuľky %s."
@@ -4375,11 +4635,11 @@ msgstr "vytvorenie tabuľky %s."
 msgid "filling table: %s."
 msgstr "vytvorenie tabuľky %s."
 
-#: admin/views/install.php:978
+#: admin/views/install.php:983
 msgid "No errors above? This means that the database has been processed!"
 msgstr "Žiadne chyby vyššie? To znamená, že databáza bol spracovaná!"
 
-#: admin/views/install.php:979
+#: admin/views/install.php:984
 #, fuzzy, php-format
 #| msgid "All updates completed, click at \"Mainmenu\""
 msgid "All updates completed, go to: %s"
@@ -4476,8 +4736,8 @@ msgstr "Používateľské meno alebo e-mailová adresa"
 msgid "Two factor authentication (2FA) code if needed"
 msgstr ""
 
-#: admin/views/login.php:35 views/help.php:119 views/layout.php:676
-#: views/layout.php:678 views/login.php:16 views/login.php:50
+#: admin/views/login.php:35 views/help.php:119 views/layout.php:689
+#: views/layout.php:691 views/login.php:16 views/login.php:50
 msgid "Login"
 msgstr "Prihlásenie"
 
@@ -4525,7 +4785,7 @@ msgstr ""
 "Skontroluj, koľko nových miest musí byť indexované a ako dlho môže trvať "
 "indexovanie (približne)."
 
-#: admin/views/maps_locations.php:61 app/Model/TreeIndexModel.php:611
+#: admin/views/maps_locations.php:61 app/Model/TreeIndexModel.php:612
 #: views/list.php:159 views/list.php:426
 msgid "All family trees"
 msgstr "Všetky rodokmene"
@@ -4640,14 +4900,6 @@ msgstr "lokality boli rozpoznané  a boli uložené v databáze."
 #: admin/views/maps_locations.php:508
 msgid "Location already exists. Updated latitude/longitude"
 msgstr ""
-
-#: admin/views/maps_locations.php:611
-msgid "Latitude"
-msgstr "Zem. šírka"
-
-#: admin/views/maps_locations.php:620
-msgid "Longitude"
-msgstr "Zem. dĺžka"
 
 #: admin/views/maps_locations.php:627
 #, fuzzy
@@ -4805,7 +5057,7 @@ msgstr ""
 msgid "API key"
 msgstr "API kľúč"
 
-#: admin/views/menu.php:34 views/help.php:64 views/layout.php:541
+#: admin/views/menu.php:34 views/help.php:64 views/layout.php:554
 msgid "Home"
 msgstr "Domov"
 
@@ -4813,15 +5065,15 @@ msgstr "Domov"
 msgid "Website"
 msgstr "Webstránka"
 
-#: admin/views/menu.php:42 views/layout.php:703
+#: admin/views/menu.php:42 views/layout.php:716
 msgid "Logoff"
 msgstr "Odhlásenie"
 
-#: admin/views/menu.php:51 views/layout.php:691
+#: admin/views/menu.php:51 views/layout.php:704
 msgid "Control"
 msgstr "Správa"
 
-#: admin/views/menu.php:128
+#: admin/views/menu.php:131
 msgid "Open Sidebar"
 msgstr ""
 
@@ -4862,7 +5114,7 @@ msgid "Priority"
 msgstr ""
 
 #: admin/views/partial/editor_addresses.php:11 include/TreeMerge.php:882
-#: views/addresses.php:12 views/layout.php:616
+#: views/addresses.php:12 views/layout.php:629
 msgid "Addresses"
 msgstr "Adresy"
 
@@ -4986,7 +5238,8 @@ msgstr "Zmeň miesto"
 
 #: admin/views/settings.php:109
 #, php-format
-msgid "Upload favicon.ico file. File size max: %1$d kB."
+msgid ""
+"Upload favicon (.ico, .svg, .png, .jpg or .jpeg). File size max: %1$d kB."
 msgstr ""
 
 #: admin/views/settings.php:115
@@ -5350,7 +5603,7 @@ msgstr "Maďarsky - reports and lists: Smith John"
 msgid "Default timeline file (per language)"
 msgstr "Základná časová os (podľa jazyka)"
 
-#: admin/views/settings.php:675 admin/views/thumbs.php:816
+#: admin/views/settings.php:675 admin/views/thumbs.php:829
 #: admin/views/tree_admin.php:22 admin/views/tree_text.php:22
 msgid "Default"
 msgstr "Základné"
@@ -5517,7 +5770,7 @@ msgid "Position"
 msgstr "Pozícia"
 
 #: admin/views/settings_homepage.php:28 admin/views/statistics_general.php:70
-#: admin/views/tree_check_changes.php:68
+#: admin/views/tree_check_changes.php:71
 #: admin/views/tree_check_integrity.php:29
 #: app/Model/ChatGenealogyApiModel.php:303 views/stats_persons.php:6
 #: views/stats_tree.php:11
@@ -5545,18 +5798,18 @@ msgid "Right"
 msgstr "Vpravo"
 
 #: admin/views/settings_homepage.php:91 admin/views/settings_homepage.php:226
-#: admin/views/statistics_families.php:28 app/Model/TreeIndexModel.php:604
+#: admin/views/statistics_families.php:28 app/Model/TreeIndexModel.php:605
 msgid "Select family tree"
 msgstr "Vybrať rodokmeň"
 
 #: admin/views/settings_homepage.php:92 admin/views/settings_homepage.php:227
-#: app/Model/TreeIndexModel.php:259 app/Model/TreeIndexModel.php:605
+#: app/Model/TreeIndexModel.php:259 app/Model/TreeIndexModel.php:606
 #: views/list.php:158 views/list.php:425
 msgid "Selected family tree"
 msgstr "Vybratý rodokmeň"
 
 #: admin/views/settings_homepage.php:94 admin/views/settings_homepage.php:229
-#: app/Model/TreeIndexModel.php:143 views/help.php:72 views/layout.php:583
+#: app/Model/TreeIndexModel.php:143 views/help.php:72 views/layout.php:596
 msgid "Names"
 msgstr "Mená"
 
@@ -5974,149 +6227,149 @@ msgstr ""
 msgid "GD (images)"
 msgstr ""
 
-#: admin/views/thumbs.php:227
+#: admin/views/thumbs.php:240
 #, fuzzy
 #| msgid "No beta version available."
 msgid "No Thumbnail library available"
 msgstr "Nie je Beta verzia."
 
-#: admin/views/thumbs.php:273
+#: admin/views/thumbs.php:286
 #, fuzzy
 #| msgid "This folder does not exists!"
 msgid "This media directory exists."
 msgstr "Tento adresár neexistuje!"
 
-#: admin/views/thumbs.php:276
+#: admin/views/thumbs.php:289
 msgid "I can't find this directory. Check if it's created."
 msgstr ""
 
-#: admin/views/thumbs.php:285
+#: admin/views/thumbs.php:298
 msgid "This directory is under the document root."
 msgstr ""
 
-#: admin/views/thumbs.php:288
+#: admin/views/thumbs.php:301
 msgid "On Apache we can operate both modes (media privacy on and off)."
 msgstr ""
 
-#: admin/views/thumbs.php:292
+#: admin/views/thumbs.php:305
 msgid ""
 "This directory is outside the document root so media privacy mode is only "
 "one working for this directory."
 msgstr ""
 
-#: admin/views/thumbs.php:294
+#: admin/views/thumbs.php:307
 msgid "In privacy mode your files will be safe and will be displayed."
 msgstr ""
 
-#: admin/views/thumbs.php:297
+#: admin/views/thumbs.php:310
 msgid ""
 "In privacy mode disabled your files will still be safe but will not be "
 "displayed at all."
 msgstr ""
 
-#: admin/views/thumbs.php:322
+#: admin/views/thumbs.php:335
 #, php-format
 msgid ""
 "Couldn't create \"%s\" in this directory. You will be unable to upload "
 "files. Check if directory has write permissions."
 msgstr ""
 
-#: admin/views/thumbs.php:326
+#: admin/views/thumbs.php:339
 #, php-format
 msgid "Created \"%s\" in this directory. Upload to directory is possible."
 msgstr ""
 
-#: admin/views/thumbs.php:331
+#: admin/views/thumbs.php:344
 msgid "Checking if we can use .htaccess on Apache compatible servers:"
 msgstr ""
 
-#: admin/views/thumbs.php:333
+#: admin/views/thumbs.php:346
 msgid ""
 "Couldn't create .htaccess in this directory. Check if directory has write "
 "permissions."
 msgstr ""
 
-#: admin/views/thumbs.php:336
+#: admin/views/thumbs.php:349
 msgid "Created .htaccess in this directory."
 msgstr ""
 
-#: admin/views/thumbs.php:343
+#: admin/views/thumbs.php:356
 #, php-format
 msgid ""
 "Couldn't read %s which means test .htaccess protects files in this directory."
 msgstr ""
 
-#: admin/views/thumbs.php:348
+#: admin/views/thumbs.php:361
 msgid "Test .htaccess file deleted."
 msgstr ""
 
-#: admin/views/thumbs.php:350
+#: admin/views/thumbs.php:363
 msgid "Couldn't delete htaccess test file."
 msgstr ""
 
-#: admin/views/thumbs.php:360
+#: admin/views/thumbs.php:373
 msgid ""
 "File .htaccess permanently modified in this directory protecting your files."
 msgstr ""
 
-#: admin/views/thumbs.php:379
+#: admin/views/thumbs.php:392
 #, php-format
 msgid ""
 "Couldn't read %s which means this directory is protected from direct access."
 msgstr ""
 
-#: admin/views/thumbs.php:385
+#: admin/views/thumbs.php:398
 #, fuzzy, php-format
 #| msgid "Location: "
 msgid "Test file \"%s\" deleted."
 msgstr "Lokalita:"
 
-#: admin/views/thumbs.php:405
+#: admin/views/thumbs.php:418
 #, php-format
 msgid ""
 "Directory index for \"%s\" is not publicly accessible or indexing is "
 "disabled."
 msgstr ""
 
-#: admin/views/thumbs.php:422
+#: admin/views/thumbs.php:435
 msgid "Checking server:"
 msgstr ""
 
-#: admin/views/thumbs.php:429
+#: admin/views/thumbs.php:442
 msgid ""
 "Apache. Media privacy mode is fully compatible with Apache. It can operate "
 "both modes."
 msgstr ""
 
-#: admin/views/thumbs.php:472 admin/views/thumbs.php:475
+#: admin/views/thumbs.php:485 admin/views/thumbs.php:488
 #, fuzzy
 #| msgid "Check admin account"
 msgid "Check media path:"
 msgstr "Skontrolujte účet administrátora"
 
-#: admin/views/thumbs.php:479
+#: admin/views/thumbs.php:492
 #, fuzzy
 #| msgid "Owner family tree:"
 msgid "In use for family trees:"
 msgstr "Vlastník rodokmeňa:"
 
-#: admin/views/thumbs.php:525
+#: admin/views/thumbs.php:538
 msgid ""
 "If You create or change media path for any of your trees You must reenable, "
 "redisable this option."
 msgstr ""
 
-#: admin/views/thumbs.php:544
+#: admin/views/thumbs.php:557
 msgid ""
 "If enabled, media files will be served by using an URL, otherwise media "
 "files will be served directly."
 msgstr ""
 
-#: admin/views/thumbs.php:545
+#: admin/views/thumbs.php:558
 msgid "Only use this option if showing of media is disabled for visitors."
 msgstr ""
 
-#: admin/views/thumbs.php:558
+#: admin/views/thumbs.php:571
 msgid ""
 "- Creating thumbnails<br>\n"
 "- ATTENTION: it may be necessary to (temporarily) change access to the "
@@ -6129,27 +6382,27 @@ msgstr ""
 "(rwxrwxrwx) <br>\n"
 "- Niekedy musí byť php.ini mierne zmenené, odstrániť ; pred riadkom s: "
 
-#: admin/views/thumbs.php:591
+#: admin/views/thumbs.php:604
 msgid "Photos"
 msgstr "Fotky"
 
-#: admin/views/thumbs.php:723
+#: admin/views/thumbs.php:736
 msgid "Prefix has to be 2 letters and _"
 msgstr "Prefix má mať 2 písmena a _"
 
-#: admin/views/thumbs.php:732
+#: admin/views/thumbs.php:745
 msgid "When creating a category you have to give it a name"
 msgstr "Pri vytváraní kategórii budete musieť dať jej meno"
 
-#: admin/views/thumbs.php:749
+#: admin/views/thumbs.php:762
 msgid "A category with this prefix already exists!"
 msgstr "Kategória s týmto prefixom už existuje!"
 
-#: admin/views/thumbs.php:766
+#: admin/views/thumbs.php:779
 msgid "Create categories for your photo albums"
 msgstr "Vytvor kategórie pre tvoj fotoalbum"
 
-#: admin/views/thumbs.php:772
+#: admin/views/thumbs.php:785
 msgid ""
 "Here you can create categories for all your photo albums.</li><li><b>A "
 "category will not be displayed in the photobook menu unless there is at "
@@ -6180,51 +6433,51 @@ msgstr ""
 "Fotografie, ktoré chcete zobraziť v základnej kategórii fotografií "
 "nepotrebujú prefix."
 
-#: admin/views/thumbs.php:773
+#: admin/views/thumbs.php:786
 msgid ""
 "A (sub)directory could also be a category. Example: category prefix = ab_, "
 "the directory name = ab."
 msgstr ""
 
-#: admin/views/thumbs.php:781
+#: admin/views/thumbs.php:794
 msgid "Category name"
 msgstr "Názov kategórie"
 
-#: admin/views/thumbs.php:860
+#: admin/views/thumbs.php:873
 msgid "default - without prefix"
 msgstr "základné - bez prefixu"
 
-#: admin/views/thumbs.php:867
+#: admin/views/thumbs.php:880
 #, fuzzy
 #| msgid "Category name"
 msgid "Delete Category"
 msgstr "Názov kategórie"
 
-#: admin/views/thumbs.php:873
+#: admin/views/thumbs.php:886
 msgid "Move Up"
 msgstr ""
 
-#: admin/views/thumbs.php:879
+#: admin/views/thumbs.php:892
 msgid "Move Down"
 msgstr ""
 
-#: admin/views/thumbs.php:919
+#: admin/views/thumbs.php:932
 msgid "Do you really want to delete category:"
 msgstr "Naozaj chceš vymazať kategóriu:"
 
-#: admin/views/thumbs.php:926
+#: admin/views/thumbs.php:939
 msgid "Save changes"
 msgstr "Ulož zmeny"
 
-#: admin/views/thumbs.php:968 admin/views/thumbs.php:970
+#: admin/views/thumbs.php:981 admin/views/thumbs.php:983
 msgid "Changed filename:"
 msgstr "Zmenený názov súboru:"
 
-#: admin/views/thumbs.php:968 admin/views/thumbs.php:970
+#: admin/views/thumbs.php:981 admin/views/thumbs.php:983
 msgid "into filename:"
 msgstr "na súbor:"
 
-#: admin/views/thumbs.php:1079
+#: admin/views/thumbs.php:1092
 msgid "Change filename"
 msgstr "Zmeň názov súboru"
 
@@ -6373,19 +6626,19 @@ msgstr "Editor adresy"
 
 #: admin/views/tree_check_changes.php:51
 #: app/Model/ChatGenealogyApiModel.php:304 views/help.php:68
-#: views/layout.php:578 views/statistics.php:20
+#: views/layout.php:591 views/statistics.php:20
 msgid "Persons"
 msgstr "Osoby"
 
-#: admin/views/tree_check_changes.php:69 views/latest_changes.php:31
+#: admin/views/tree_check_changes.php:72 views/latest_changes.php:31
 msgid "Changed/ Added"
 msgstr "Zmenené/ Pridané"
 
-#: admin/views/tree_check_changes.php:70 views/latest_changes.php:32
+#: admin/views/tree_check_changes.php:73 views/latest_changes.php:32
 msgid "When changed"
 msgstr "Kedy zmenené"
 
-#: admin/views/tree_check_changes.php:71 views/latest_changes.php:33
+#: admin/views/tree_check_changes.php:74 views/latest_changes.php:33
 msgid "When added"
 msgstr "Kedy pridané"
 
@@ -7535,7 +7788,7 @@ msgstr "Spracované riadky..."
 msgid "Database updated!"
 msgstr "Názov Databázy"
 
-#: admin/views/update.php:228
+#: admin/views/update.php:229
 msgid "All updates completed, click at \"Mainmenu\""
 msgstr "Všetky obnovy sú kompletné. Klikni na Hlavné menu."
 
@@ -7723,7 +7976,7 @@ msgstr ""
 msgid "Latest update"
 msgstr "Posledné zmeny"
 
-#: app/Model/ChatGenealogyApiModel.php:334 app/Model/TreeIndexModel.php:362
+#: app/Model/ChatGenealogyApiModel.php:334 app/Model/TreeIndexModel.php:363
 #, fuzzy
 #| msgid "More statistics"
 msgid "Show more statistics"
@@ -7789,26 +8042,26 @@ msgstr ""
 #: app/Model/ChatGenealogyApiModel.php:573 include/AncestorBox.php:75
 #: include/Editor_cls.php:325 include/PersonPopup.php:172
 #: views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:116
-#: views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:364
+#: views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:358
 #: views/list.php:40 views/list.php:851 views/list.php:1038 views/list.php:1054
 #: views/relations.php:172 views/relations.php:300
 msgid "*"
 msgstr "*"
 
-#: app/Model/FamilyModel.php:268 views/family_pdf.php:65
+#: app/Model/FamilyModel.php:277 views/family_pdf.php:65
 #: views/family_pdf.php:131 views/family_rtf.php:102 views/help.php:26
 msgid "Descendant report"
 msgstr "Výpis potomkov"
 
-#: app/Model/FamilyModel.php:280 views/descendant_chart.php:141
+#: app/Model/FamilyModel.php:289 views/descendant_chart.php:141
 msgid "Descendant chart"
 msgstr "Graf potomkov"
 
-#: app/Model/FamilyModel.php:290 include/PersonPopup.php:126
+#: app/Model/FamilyModel.php:299 include/PersonPopup.php:126
 msgid "DNA Charts"
 msgstr "DNA graf"
 
-#: app/Model/FamilyModel.php:296 views/help.php:30
+#: app/Model/FamilyModel.php:305 views/help.php:30
 #: views/outline_report_pdf.php:84 views/outline_report_pdf.php:101
 msgid "Outline report"
 msgstr "Outline správa"
@@ -8299,16 +8552,16 @@ msgstr "Vyber rodokmeň"
 msgid "Latest update:"
 msgstr "Posledné zmeny:"
 
-#: app/Model/TreeIndexModel.php:318
+#: app/Model/TreeIndexModel.php:319
 msgid "Owner family tree:"
 msgstr "Vlastník rodokmeňa:"
 
-#: app/Model/TreeIndexModel.php:353 app/Model/TreeIndexModel.php:355
+#: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356
 #: views/stats_surnames.php:78 views/stats_surnames.php:81
 msgid "Surname"
 msgstr "Priezvisko"
 
-#: app/Model/TreeIndexModel.php:353 app/Model/TreeIndexModel.php:355
+#: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356
 #: views/list_names.php:66 views/list_names.php:69
 #: views/stats_firstnames.php:117 views/stats_firstnames.php:119
 #: views/stats_firstnames.php:121 views/stats_firstnames.php:123
@@ -8316,31 +8569,31 @@ msgstr "Priezvisko"
 msgid "Total"
 msgstr "Celkom"
 
-#: app/Model/TreeIndexModel.php:582 views/list.php:130
+#: app/Model/TreeIndexModel.php:583 views/list.php:130
 msgid "Enter name or part of name"
 msgstr "Napíš meno, alebo časť mena"
 
-#: app/Model/TreeIndexModel.php:584 views/list.php:133
+#: app/Model/TreeIndexModel.php:585 views/list.php:133
 msgid "Enter private name"
 msgstr "Napíš súkromné meno"
 
-#: app/Model/TreeIndexModel.php:598
+#: app/Model/TreeIndexModel.php:599
 msgid "Minimum: 3 characters."
 msgstr "Najmenej 3 znaky."
 
-#: app/Model/TreeIndexModel.php:617 views/list.php:160 views/list.php:427
+#: app/Model/TreeIndexModel.php:618 views/list.php:160 views/list.php:427
 msgid "All but selected tree"
 msgstr "Všetkých ale z vybratého rodokmeňa"
 
-#: app/Model/TreeIndexModel.php:626 views/layout.php:416 views/list.php:170
+#: app/Model/TreeIndexModel.php:627 views/layout.php:428 views/list.php:170
 msgid "Advanced search"
 msgstr "Rozšírené hľadanie"
 
-#: app/Model/TreeIndexModel.php:922
+#: app/Model/TreeIndexModel.php:923
 msgid "Patronyms"
 msgstr "Otcovské mená"
 
-#: app/Model/TreeIndexModel.php:1041 app/Model/TreeIndexModel.php:1068
+#: app/Model/TreeIndexModel.php:1042 app/Model/TreeIndexModel.php:1069
 #: views/anniversary.php:161 views/anniversary.php:332 views/list.php:1117
 #: views/list_places_families.php:242
 msgid " persons are not shown due to privacy settings"
@@ -8387,14 +8640,14 @@ msgstr "Osoby, ktoré tu zomreli do "
 
 #: include/AncestorBox.php:66 include/AncestorBox.php:68
 #: views/anniversary.php:141 views/anniversary.php:146
-#: views/anniversary.php:311 views/descendant_chart.php:359
-#: views/descendant_chart.php:463
+#: views/anniversary.php:311 views/descendant_chart.php:353
+#: views/descendant_chart.php:457
 msgid " PRIVACY FILTER"
 msgstr " SÚKROMNÝ FILTER"
 
 # Baptise
 #: include/AncestorBox.php:80 include/Editor_cls.php:328
-#: include/PersonPopup.php:174 views/descendant_chart.php:369 views/list.php:50
+#: include/PersonPopup.php:174 views/descendant_chart.php:363 views/list.php:50
 #: views/list.php:859 views/list.php:1035 views/list.php:1051
 #: views/relations.php:169 views/relations.php:297
 msgid "~"
@@ -8403,14 +8656,14 @@ msgstr "~"
 # Death sign
 #: include/AncestorBox.php:86 include/Editor_cls.php:334
 #: include/PersonPopup.php:178 views/ancestor_sheet.php:84
-#: views/ancestor_sheet_pdf.php:76 views/descendant_chart.php:375
+#: views/ancestor_sheet_pdf.php:76 views/descendant_chart.php:369
 #: views/list.php:66 views/list.php:892 views/list.php:1070 views/list.php:1086
 msgid "&#134;"
 msgstr "&#134;"
 
 # Buried
 #: include/AncestorBox.php:91 include/Editor_cls.php:340
-#: include/PersonPopup.php:180 views/descendant_chart.php:380 views/list.php:74
+#: include/PersonPopup.php:180 views/descendant_chart.php:374 views/list.php:74
 #: views/list.php:900 views/list.php:1067 views/list.php:1083
 msgid "[]"
 msgstr "[]"
@@ -8419,7 +8672,7 @@ msgstr "[]"
 #: include/AncestorBox.php:106 include/AncestorBox.php:122
 #: include/AncestorBox.php:123 include/AncestorBox.php:157
 #: views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:262
-#: views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:392
+#: views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:386
 #: views/list.php:998 views/list_places_families.php:54
 #: views/list_places_families.php:313 views/list_places_families.php:370
 #: views/list_places_families.php:455 views/list_places_families.php:472
@@ -8998,21 +9251,25 @@ msgstr "e.g. Prof., Dr."
 msgid "e.g. Lord of Amsterdam"
 msgstr "e.g. Lord of Amsterdam"
 
-#: include/EditorEvent.php:1232
+#: include/EditorEvent.php:1246
 msgid "Upload new image"
 msgstr ""
 
-#: include/EditorEvent.php:1241
+#: include/EditorEvent.php:1256
+msgid "Do not resize (not recommended)"
+msgstr ""
+
+#: include/EditorEvent.php:1262
 msgid "Main media folder"
 msgstr ""
 
-#: include/EditorEvent.php:1250
+#: include/EditorEvent.php:1271
 #, fuzzy
 #| msgid "Category name"
 msgid "Category"
 msgstr "Názov kategórie"
 
-#: include/EditorEvent.php:1252
+#: include/EditorEvent.php:1273
 #, fuzzy
 #| msgid "Directory created."
 msgid "Directory"
@@ -9530,7 +9787,7 @@ msgstr "List rodinnej skupiny"
 msgid "Timeline"
 msgstr "Časová os"
 
-#: include/PersonPopup.php:114 views/help.php:100 views/layout.php:649
+#: include/PersonPopup.php:114 views/help.php:100 views/layout.php:662
 msgid "Relationship calculator"
 msgstr "Kalkulačka vzťahov"
 
@@ -9538,11 +9795,11 @@ msgstr "Kalkulačka vzťahov"
 msgid "Hourglass chart"
 msgstr "Graf v tvare presýpacích hodín"
 
-#: include/PersonPopup.php:143 views/layout.php:697
+#: include/PersonPopup.php:143 views/layout.php:710
 msgid "Admin"
 msgstr "Admin"
 
-#: include/SelectTree.php:27 views/layout.php:344 views/maps.php:37
+#: include/SelectTree.php:27 views/layout.php:356 views/maps.php:37
 msgid "Select a family tree:"
 msgstr "Vyber rodokmeň:"
 
@@ -9584,33 +9841,33 @@ msgstr "Nie ste oprávnený vidieť túto stránku."
 msgid "Archive"
 msgstr "Archív"
 
-#: include/ShowSources.php:83 include/ShowSources.php:197
-#: include/ShowSources.php:337
+#: include/ShowSources.php:78 include/ShowSources.php:193
+#: include/ShowSources.php:278
 msgid "Sources for person"
 msgstr "Zdroje pre osobu"
 
-#: include/ShowSources.php:85 include/ShowSources.php:220
-#: include/ShowSources.php:358
+#: include/ShowSources.php:80 include/ShowSources.php:216
+#: include/ShowSources.php:299
 msgid "Sources for family"
 msgstr "Zdroje pre rodinu"
 
-#: include/ShowSources.php:90 include/ShowSources.php:230
-#: include/ShowSources.php:361
+#: include/ShowSources.php:85 include/ShowSources.php:226
+#: include/ShowSources.php:302
 msgid "Source for family"
 msgstr "Zdroj pre rodinu"
 
-#: include/ShowSources.php:125 include/ShowSources.php:233
-#: include/ShowSources.php:317
+#: include/ShowSources.php:121 include/ShowSources.php:229
+#: include/ShowSources.php:258
 msgid "sources"
 msgstr "zdroje"
 
-#: include/ShowSources.php:272 include/tfpdf/tFPDFextend.php:1005
+#: include/ShowSources.php:401 include/tfpdf/tFPDFextend.php:1013
 #: views/source.php:350
 msgid "role"
 msgstr "úloha"
 
-#: include/ShowSources.php:282 include/ShowSources.php:291
-#: include/tfpdf/tFPDFextend.php:1018 include/tfpdf/tFPDFextend.php:1031
+#: include/ShowSources.php:411 include/ShowSources.php:420
+#: include/tfpdf/tFPDFextend.php:1026 include/tfpdf/tFPDFextend.php:1039
 #: views/source.php:354
 msgid "page"
 msgstr "strana"
@@ -9746,7 +10003,7 @@ msgstr "svedkovia sobáša"
 msgid "marriage witness (religious)"
 msgstr "svedkovia sobáša (cirkevní)"
 
-#: include/tfpdf/tFPDFextend.php:1193
+#: include/tfpdf/tFPDFextend.php:1205
 #, fuzzy, php-format
 #| msgid "Generated with %s on %s"
 msgid "PDF Created with %s on"
@@ -9891,7 +10148,7 @@ msgstr ""
 msgid "No history yet"
 msgstr "Dnes v histórii"
 
-#: views/cookies.php:1 views/layout.php:893
+#: views/cookies.php:1 views/layout.php:906
 #, php-format
 msgid "%s cookie information"
 msgstr "Informácia o cookies %s"
@@ -9932,7 +10189,7 @@ msgstr ""
 "návšteve.</li></ul></p><p>Ak nechcete, aby %s vytváral tieto súbory cookie, "
 "môžete jednoducho nemeniť predvolené hodnoty pre vyššie uvedené funkcie.</p>"
 
-#: views/descendant_chart.php:121 views/hourglass.php:365
+#: views/descendant_chart.php:121 views/hourglass.php:363
 msgid ""
 "Right click on the image below and save it as a .png file to your computer."
 "<br>You can then print it over multiple pages with dedicated third-party "
@@ -9942,7 +10199,7 @@ msgstr ""
 "do svojho počítača.<br>Potom ho môžete vytlačiť na viacerých stranách "
 "pomocou špecializovaných programov tretích strán, ako sú napríklad bezplatné:"
 
-#: views/descendant_chart.php:122 views/hourglass.php:365
+#: views/descendant_chart.php:122 views/hourglass.php:363
 msgid ""
 "If you have a plotter you can use its software to print the image on one "
 "large sheet."
@@ -10001,7 +10258,7 @@ msgstr "Č. generácie"
 msgid "Zoom level:"
 msgstr "Úroveň zväčšenia:"
 
-#: views/descendant_chart.php:395 views/list.php:996
+#: views/descendant_chart.php:389 views/list.php:996
 #: views/list_places_families.php:368
 msgid "&amp;"
 msgstr "&amp;"
@@ -10299,7 +10556,7 @@ msgstr ""
 msgid "Menu items"
 msgstr "Položky ponuky - Menu"
 
-#: views/help.php:64 views/help.php:146 views/layout.php:574
+#: views/help.php:64 views/help.php:146 views/layout.php:587
 msgid "Family tree index"
 msgstr "Zoznam rodokmeňov"
 
@@ -10359,7 +10616,7 @@ msgstr ""
 "sa\" a \"začína na\". Aj tu si môžete vybrať medzi rozšíreným alebo stručným "
 "zobrazením. Výsledky budú zoradené abecedne podľa názvu miesta."
 
-#: views/help.php:81 views/layout.php:593
+#: views/help.php:81 views/layout.php:606
 msgid "Photobook"
 msgstr "Fotokniha"
 
@@ -10375,7 +10632,7 @@ msgstr ""
 
 #: views/help.php:86 views/help.php:90 views/help.php:95 views/help.php:100
 #: views/help.php:105 views/help.php:109 views/help.php:114
-#: views/layout.php:637
+#: views/layout.php:650
 msgid "Tools"
 msgstr "Nástroje"
 
@@ -10385,7 +10642,7 @@ msgid ""
 msgstr ""
 "Tu nájdete zoznam všetkých zdrojov použitých pri genealogickom výskume."
 
-#: views/help.php:90 views/layout.php:641
+#: views/help.php:90 views/layout.php:654
 msgid "Anniversary list"
 msgstr "Zoznam výročí"
 
@@ -10447,7 +10704,7 @@ msgstr ""
 "Toto zobrazí Google mapu týkajúcu sa ľudí prítomných v databáze s možnosťou "
 "mapovania podľa narodení alebo úmrtí."
 
-#: views/help.php:109 views/layout.php:661
+#: views/help.php:109 views/layout.php:674
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -10498,7 +10755,7 @@ msgstr ""
 "Na paneli s ponukami napravo od tlačidiel ponuky si všimnete niekoľko "
 "národných vlajok, ktoré vám umožňujú zmeniť jazyk zobrazenia."
 
-#: views/help.php:129 views/help.php:136 views/layout.php:693
+#: views/help.php:129 views/help.php:136 views/layout.php:706
 #: views/user_settings.php:15
 msgid "User settings"
 msgstr "Užívateľské nastavenia"
@@ -10579,45 +10836,45 @@ msgstr ""
 msgid "Recently changed persons and new persons"
 msgstr "Nedávno zmenené osoby a nové osoby"
 
-#: views/layout.php:401 views/list.php:152
+#: views/layout.php:413 views/list.php:152
 msgid "Minimum:"
 msgstr "Minimum:"
 
-#: views/layout.php:401 views/list.php:152
+#: views/layout.php:413 views/list.php:152
 msgid "characters"
 msgstr "znakov"
 
-#: views/layout.php:437
+#: views/layout.php:449
 msgid "Favourites list:"
 msgstr "Zoznam obľúbených:"
 
-#: views/layout.php:552
+#: views/layout.php:565
 msgid "Information"
 msgstr "Informácie"
 
-#: views/layout.php:562
+#: views/layout.php:575
 msgid "Chat"
 msgstr ""
 
-#: views/layout.php:588
+#: views/layout.php:601
 msgid "Places (by persons)"
 msgstr "Miesta (podľa osôb)"
 
-#: views/layout.php:589
+#: views/layout.php:602
 msgid "Places (by families)"
 msgstr "Miesta (podľa rodín)"
 
-#: views/layout.php:682
+#: views/layout.php:695
 msgid "Register"
 msgstr "Registrovať"
 
-#: views/layout.php:875
+#: views/layout.php:888
 #, fuzzy, php-format
 #| msgid "This database is made by %s, a freeware genealogical  program"
 msgid "This website is created using %s, a freeware genealogical  program"
 msgstr "Táto databáza je vytvorená %s, bezplatným programom"
 
-#: views/layout.php:881
+#: views/layout.php:894
 #, php-format
 msgid "European law: %s cookie information"
 msgstr "Európske právo: %s HuMo-gen pre cookie informácie"
@@ -11635,6 +11892,28 @@ msgstr "Vyber tému"
 msgid "Standard-colours"
 msgstr "Štandarné farby"
 
+#, fuzzy
+#~| msgid "Admin"
+#~ msgid "min"
+#~ msgstr "Admin"
+
+#, fuzzy
+#~| msgid "is"
+#~ msgid "s"
+#~ msgstr "je"
+
+#~ msgid "Rename places"
+#~ msgstr "Premenuj miesta"
+
+#~ msgid "Select location"
+#~ msgstr "Vyber miesto"
+
+#~ msgid "Change location"
+#~ msgstr "Zmeň miesto"
+
+#~ msgid "godfather"
+#~ msgstr "krstný otec"
+
 #~ msgid "source text"
 #~ msgstr "zdroj textu"
 
@@ -11661,9 +11940,6 @@ msgstr "Štandarné farby"
 
 #~ msgid "Please wait while the automatic merges are processed..."
 #~ msgstr "Počkaj, je vykonávané automatické zlúčenie..."
-
-#~ msgid "Select place"
-#~ msgstr "Vyber miesto"
 
 #~ msgid ""
 #~ "Add new locations to geo-location database (for Google Maps locations). "
@@ -11693,11 +11969,6 @@ msgstr "Štandarné farby"
 
 #~ msgid "Create or update geolocation database"
 #~ msgstr "Vytvoriť alebo obnoviť geolokačnú databázu"
-
-#, fuzzy
-#~| msgid "Delete geolocation database"
-#~ msgid "Delete entire geolocation database"
-#~ msgstr "Vymazať geolokačnú databázu"
 
 #~ msgid "Add this location"
 #~ msgstr "Pridať túto lokalitu"

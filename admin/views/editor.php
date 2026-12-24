@@ -1157,14 +1157,14 @@ function show_person($gedcomnumber, $gedcom_date = false, $show_link = true)
 
     if ($gedcom_date == true) {
         if ($personDb->pers_birth_date) {
-            $text .= ' * ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_birth_date, ''));
+            $text .= ' * ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_birth_date, ''));
         } elseif ($personDb->pers_bapt_date) {
-            $text .= ' ~ ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_bapt_date, ''));
+            $text .= ' ~ ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_bapt_date, ''));
         } elseif ($personDb->pers_death_date) {
-            $text .= ' &#134; ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_death_date, ''));
+            $text .= ' &#134; ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_death_date, ''));
             //$text.=' &dagger; '.$datePlace->date_place($personDb->pers_death_date,'');
         } elseif ($personDb->pers_buried_date) {
-            $text .= ' [] ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_buried_date, ''));
+            $text .= ' [] ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_buried_date, ''));
         }
     }
     return $text;
@@ -1203,14 +1203,14 @@ function show_person_with_id($person_id, $gedcom_date = false, $show_link = true
 
     if ($gedcom_date == true) {
         if ($personDb->pers_birth_date) {
-            $text .= ' * ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_birth_date, ''));
+            $text .= ' * ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_birth_date, ''));
         } elseif ($personDb->pers_bapt_date) {
-            $text .= ' ~ ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_bapt_date, ''));
+            $text .= ' ~ ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_bapt_date, ''));
         } elseif ($personDb->pers_death_date) {
-            $text .= ' &#134; ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_death_date, ''));
+            $text .= ' &#134; ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_death_date, ''));
             //$text.=' &dagger; '.$datePlace->date_place($personDb->pers_death_date,'');
         } elseif ($personDb->pers_buried_date) {
-            $text .= ' [] ' . $HtmlEscaper->escHtml((string) $datePlace->date_place($personDb->pers_buried_date, ''));
+            $text .= ' [] ' . $HtmlEscaper->escHtmlDecoded($datePlace->date_place($personDb->pers_buried_date, ''));
         }
     }
     return $text;

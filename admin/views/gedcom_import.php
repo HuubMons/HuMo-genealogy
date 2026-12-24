@@ -46,11 +46,11 @@ if (!defined('ADMIN_PAGE')) {
         <div class="row mb-12">
             <div class="col-md-auto">
                 <?php if ($trees['upload_success']) { ?>
-                    <div class="alert alert-success" role="alert"><b><?= $HtmlEscaper->escHtml((string) $trees['upload_success']); ?></b></div>
+                    <div class="alert alert-success" role="alert"><b><?= nl2br($HtmlEscaper->escHtml((string) $trees['upload_success'])); ?></b></div>
                 <?php } ?>
 
                 <?php if ($trees['upload_failed']) { ?>
-                    <div class="alert alert-danger" role="alert"><b><?= $HtmlEscaper->escHtml((string) $trees['upload_failed']); ?></b></div>
+                    <div class="alert alert-danger" role="alert"><b><?= nl2br($HtmlEscaper->escHtml((string) $trees['upload_failed'])); ?></b></div>
                 <?php } ?>
 
                 <!-- Upload form -->
@@ -831,7 +831,8 @@ elseif ($trees['step'] == '3') {
         if ($total > 1000000) {
             $devider = 200;
         }
-        $step = round($total / $devider);
+        //$step = round($total / $devider);
+        $step = max(1, round($total / $devider));
     }
     // *** END preparation of progress bar ***
 
@@ -933,6 +934,11 @@ elseif ($trees['step'] == '3') {
         $buffer = fgets($handle);
         $buffer = rtrim($buffer, "\n\r");  // *** strip newline ***
         $buffer = ltrim($buffer, " ");  // *** Strip starting spaces, for Pro-gen ***
+
+        // *** GEDCOM 7 shared note: SNOTE is the new name for a shared NOTE record ***
+        // *** Normalise the tag so the existing NOTE processing handles it ***
+        $buffer = preg_replace('/^0 (@[^@]+@) SNOTE(?= |$)/', '0 $1 NOTE', $buffer);
+        $buffer = preg_replace('/^([1-9]) SNOTE(?= |$)/', '$1 NOTE', $buffer);
 
         //TEST, show line after controlled time-out:
         //if ($last_pointer==0) echo 'New line: '.$buffer.'<br>';
@@ -1577,7 +1583,8 @@ elseif ($trees['step'] == '4') {
             if ($nr_records > 1000000) {
                 $devider = 200;
             }
-            $step = round($nr_records / $devider);
+            //$step = round($nr_records / $devider);
+            $step = max(1, round($nr_records / $devider));
         }
 
         // *** Process texts in person table ***

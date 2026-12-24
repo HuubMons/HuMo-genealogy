@@ -254,7 +254,7 @@ class ResizePicture
     }
 
     // GD library - returns true on success or if no resizing has to be done
-    private function resize_picture_GD($folder, $file, $maxheight = 1080, $maxwidth = 1920)
+    private function resize_picture_GD($folder, $file, $maxwidth = 1920, $maxheight = 1080)
     {
         $success = false;
 
@@ -273,14 +273,10 @@ class ResizePicture
         if ($height == 0) {
             return (false);
         }
-        if ($maxheight <= $maxwidth) {
-            $rheight = $maxheight;
-            $rwidth = ($rheight / $height) * $width;
-        } else {
-            $rwidth = $maxwidth;
-            $rheight = ($rwidth / $width) * $height;
-        }
-        echo ('Resize: ' . $rwidth . ' - ' . $rheight);
+        // *** Fit within maxwidth x maxheight, keep aspect ratio ***
+        $scale = min($maxwidth / $width, $maxheight / $height);
+        $rwidth = max(1, (int) round($width * $scale));
+        $rheight = max(1, (int) round($height * $scale));
         if (($imtype == 'JPEG' || $imtype == 'JPG') && $is_gdjpg) {
             rename($pict_path_original, $picture_original_tmp);
             $create_resized = imagecreatetruecolor($rwidth, $rheight);

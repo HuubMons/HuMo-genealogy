@@ -220,6 +220,19 @@ Use a relative path, exactly as shown here: <b>../pictures/</b>'), 'HuMo-genealo
                     </div>
                     <div class="col-md-auto">
                         <b><?= extension_loaded('gd') ? strtolower(__('Yes')) : strtolower(__('No')); ?></b>
+                        <?php if (extension_loaded('gd')) {
+                            $gd_info = gd_info();
+                            $gd_formats = [
+                                'JPEG' => !empty($gd_info['JPEG Support']),
+                                'PNG' => !empty($gd_info['PNG Support']),
+                                'GIF' => !empty($gd_info['GIF Read Support']),
+                            ];
+                            $gd_format_text = [];
+                            foreach ($gd_formats as $gd_format => $gd_supported) {
+                                $gd_format_text[] = $gd_format . ': ' . strtolower($gd_supported ? __('Yes') : __('No'));
+                            }
+                            echo '(' . implode(', ', $gd_format_text) . ')';
+                        } ?>
                     </div>
                 </div>
 

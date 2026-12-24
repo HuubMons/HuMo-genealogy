@@ -950,8 +950,16 @@ class tFPDFextend extends tFPDF
             $footnote_nr_array = explode('~', $value);
             foreach ($footnote_nr_array as $footnote_nr) {
                 $ofs = 0;
-                if (is_numeric($footnote_nr)) {
+                $detail_id = null;
+                $footnote_suffix = '';
+                if (preg_match('/^(\d+)(?:-(\d+))?([,.;:]*)$/', trim($footnote_nr), $matches)) {
+                    // *** Footnote number - connection id, for source details.
+                    // Punctuation after the source, for example a comma, is
+                    // kept apart and printed after the source details ***
+                    $footnote_nr = $matches[1];
                     $ofs = $footnote_nr - 1;
+                    $detail_id = $matches[2] ?? null;
+                    $footnote_suffix = $matches[3] ?? '';
                 } // offset starts with 0
                 if ($ofs >= 0 && isset($pdf_footnotes[$ofs])) {
                     // is footnote to source from general source list
@@ -960,77 +968,81 @@ class tFPDFextend extends tFPDF
                     $this->Write(6, ' [' . $footnote_nr . ']', $pdf_footnotes[$ofs]);
                     $this->SetTextColor(0);
 
-                    // *** Show source citation ***
-                    if ($pdf_source_array['connect_role'][$ofs] || $pdf_source_array['connect_page'][$ofs] || (isset($pdf_source_array['source_repo_page'][$ofs]) && $pdf_source_array['source_repo_page'][$ofs]) || $pdf_source_array['connect_text'][$ofs] || $pdf_source_array['connect_date_place'][$ofs]) {
-                        $startCitation = true;
+                    // *** Show source details (bronvermelding) ***
+                    if (($pdf_source_array['connect_role'][$detail_id] ?? '') || ($pdf_source_array['connect_page'][$detail_id] ?? '') || ($pdf_source_array['source_repo_page'][$detail_id] ?? '') || ($pdf_source_array['connect_text'][$detail_id] ?? '') || ($pdf_source_array['connect_date_place'][$detail_id] ?? '')) {
+                        $startDetails = true;
                         $this->SetFont($this->pdf_font, '', 10);
                         $this->Write(6, ' ' . __('Source citation') . ': ');
-                        $startCitation = false;
+                        $startDetails = false;
                     }
 
                     // Show date and place
-                    if ($pdf_source_array['connect_date_place'][$ofs]) {
-                        if (!$startCitation) {
-                            $startCitation = true;
+                    if (($pdf_source_array['connect_date_place'][$detail_id] ?? '')) {
+                        if (!$startDetails) {
+                            $startDetails = true;
                         } else {
                             $this->Write(6, ', ');
                         }
                         $this->SetFont($this->pdf_font, '', 10);
-                        $this->Write(6, $pdf_source_array['connect_date_place'][$ofs]);
+                        $this->Write(6, ($pdf_source_array['connect_date_place'][$detail_id] ?? ''));
                     }
 
                     // Show extra source text
-                    if ($pdf_source_array['connect_text'][$ofs]) {
-                        if (!$startCitation) {
-                            $startCitation = true;
+                    if (($pdf_source_array['connect_text'][$detail_id] ?? '')) {
+                        if (!$startDetails) {
+                            $startDetails = true;
                         } else {
                             $this->Write(6, ', ');
                         }
                         //$this->SetFont($this->pdf_font, 'B', 10);
                         //$this->Write(6, __('extra text'));
                         //$this->SetFont($this->pdf_font, '', 10);
-                        //$this->Write(6, ': ' . nl2br($pdf_source_array['connect_text'][$ofs]));
+                        //$this->Write(6, ': ' . nl2br(($pdf_source_array['connect_text'][$detail_id] ?? '')));
                         $this->SetFont($this->pdf_font, 'I', 10);
-                        $this->Write(6, nl2br($pdf_source_array['connect_text'][$ofs]));
+                        $this->Write(6, nl2br(($pdf_source_array['connect_text'][$detail_id] ?? '')));
                     }
 
                     // Source role
-                    if ($pdf_source_array['connect_role'][$ofs]) {
-                        if (!$startCitation) {
-                            $startCitation = true;
+                    if (($pdf_source_array['connect_role'][$detail_id] ?? '')) {
+                        if (!$startDetails) {
+                            $startDetails = true;
                         } else {
                             $this->Write(6, ', ');
                         }
                         $this->SetFont($this->pdf_font, 'B', 10);
                         $this->Write(6, __('role'));
                         $this->SetFont($this->pdf_font, '', 10);
-                        $this->Write(6, ': ' . $pdf_source_array['connect_role'][$ofs]);
+                        $this->Write(6, ': ' . ($pdf_source_array['connect_role'][$detail_id] ?? ''));
                     }
 
                     // Source page (connection table)
-                    if ($pdf_source_array['connect_page'][$ofs]) {
-                        if (!$startCitation) {
-                            $startCitation = true;
+                    if (($pdf_source_array['connect_page'][$detail_id] ?? '')) {
+                        if (!$startDetails) {
+                            $startDetails = true;
                         } else {
                             $this->Write(6, ', ');
                         }
                         $this->SetFont($this->pdf_font, 'B', 10);
                         $this->Write(6, __('page'));
                         $this->SetFont($this->pdf_font, '', 10);
-                        $this->Write(6, ': ' . $pdf_source_array['connect_page'][$ofs]);
+                        $this->Write(6, ': ' . ($pdf_source_array['connect_page'][$detail_id] ?? ''));
                     }
 
                     // Page by source
-                    if (isset($pdf_source_array['source_repo_page'][$ofs]) && $pdf_source_array['source_repo_page'][$ofs]) {
-                        if (!$startCitation) {
-                            $startCitation = true;
+                    if ($pdf_source_array['source_repo_page'][$detail_id] ?? '') {
+                        if (!$startDetails) {
+                            $startDetails = true;
                         } else {
                             $this->Write(6, ', ');
                         }
                         $this->SetFont($this->pdf_font, 'B', 10);
                         $this->Write(6, __('page'));
                         $this->SetFont($this->pdf_font, '', 10);
-                        $this->Write(6, ': ' . $pdf_source_array['source_repo_page'][$ofs]);
+                        $this->Write(6, ': ' . ($pdf_source_array['source_repo_page'][$detail_id] ?? ''));
+                    }
+                    if ($footnote_suffix) {
+                        $this->SetTextColor(0);
+                        $this->Write(6, $footnote_suffix . (str_contains(',;', $footnote_suffix) ? ' ' : ''));
                     }
                 } else {
                     // "manual" source list as regular non-clickable text

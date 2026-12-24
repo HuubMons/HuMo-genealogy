@@ -153,7 +153,7 @@ if (isset($database_check) && $database_check) {
     }
 
     // *** Check HuMo-genealogy database status, will be changed if database update is needed ***
-    if (isset($humo_option["update_status"]) && $humo_option["update_status"] < 21) {
+    if (isset($humo_option["update_status"]) && $humo_option["update_status"] < 22) {
         $page = 'update';
         $main_admin['show_menu'] = false;
     }
@@ -366,12 +366,25 @@ if (isset($_SESSION['current_ip_address']) == FALSE) {
     $_SESSION['current_ip_address'] = $visitor_ip;
 }
 
-// *** Use your own favicon.ico in media folder ***
-if (file_exists('../media/favicon.ico')) {
-    $favicon = '<link href="' . $htmlEscaper->escHtml('../' . $mediaPath->give_media_path("media/", "favicon.ico")) . '" rel="shortcut icon" type="image/x-icon">';
-} else {
-    $favicon = '<link href="../favicon.ico" rel="shortcut icon" type="image/x-icon">';
+// *** Use your own favicon in the media folder ***
+$faviconLink = '../favicon.ico';
+$faviconType = 'image/x-icon';
+$faviconFiles = [
+    'svg' => 'image/svg+xml',
+    'ico' => 'image/x-icon',
+    'png' => 'image/png',
+    'jpg' => 'image/jpeg',
+    'jpeg' => 'image/jpeg',
+];
+foreach ($faviconFiles as $faviconExtension => $faviconMimeType) {
+    $faviconFilename = 'favicon.' . $faviconExtension;
+    if (file_exists('../media/' . $faviconFilename)) {
+        $faviconLink = '../' . $mediaPath->give_media_path("media/", $faviconFilename);
+        $faviconType = $faviconMimeType;
+        break;
+    }
 }
+$favicon = '<link href="' . $htmlEscaper->escHtml($faviconLink) . '" rel="shortcut icon" type="' . $htmlEscaper->escHtml($faviconType) . '">';
 ?>
 
 <!DOCTYPE html>
@@ -578,7 +591,6 @@ if ($popup == false) {
                             <li><a href="index.php?page=edit_cms_pages"><?= __('CMS Own pages'); ?></a></li>
                             <li><a href="index.php?page=language_editor"><?= __('Language editor'); ?></a></li>
                             <li><a href="index.php?page=prefix_editor"><?= __('Prefix editor'); ?></a></li>
-                            <li><a href="index.php?page=maps"><?= __('World map'); ?></a></li>
                         </ul>
 
                         <!-- Family trees -->
@@ -620,7 +632,8 @@ if ($popup == false) {
                         <li><a href="index.php?page=edit_sources"><?= __('Sources'); ?></a></li>
                         <li><a href="index.php?page=edit_repositories"><?= __('Repositories'); ?></a></li>
                         <li><a href="index.php?page=edit_addresses"><?= __('Shared addresses'); ?></a></li>
-                        <li><a href="index.php?page=edit_places"><?= __('Rename places'); ?></a></li>
+                        <li><a href="index.php?page=edit_places"><?= __('Places'); ?></a></li>
+                        <li><a href="index.php?page=maps"><?= __('World map'); ?></a></li>
                     </ul>
 
                     <!-- Users -->

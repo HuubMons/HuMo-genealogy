@@ -46,6 +46,15 @@ class TreeCheckChangesModel extends AdminBaseModel
         return $show_families;
     }
 
+    public function get_show_places(): bool
+    {
+        $show_places = false;
+        if (isset($_POST['show_places']) && $_POST['show_places'] == '1') {
+            $show_places = true;
+        }
+        return $show_places;
+    }
+
     public function get_changes($tree_check): array
     {
         $personLink = new PersonLink();
@@ -162,6 +171,47 @@ class TreeCheckChangesModel extends AdminBaseModel
             }
         }
 
+        if ($tree_check['show_places']) {
+            if ($tree_check['editor']) {
+                $place_qry = "SELECT * FROM humo_location
+                    WHERE (location_changed_datetime IS NOT NULL AND location_changed_user_id='" . $tree_check['editor'] . "')
+                       OR (location_new_datetime IS NOT NULL AND location_new_user_id='" . $tree_check['editor'] . "')
+                    ORDER BY COALESCE(location_changed_datetime, location_new_datetime) DESC
+                    LIMIT 0," . $tree_check['limit'];
+            } else {
+                $place_qry = "SELECT * FROM humo_location
+                    WHERE location_changed_datetime IS NOT NULL OR location_new_datetime IS NOT NULL
+                    ORDER BY COALESCE(location_changed_datetime, location_new_datetime) DESC
+                    LIMIT 0," . $tree_check['limit'];
+            }
+
+            $place_result = $this->dbh->query($place_qry);
+            while ($place = $place_result->fetch(PDO::FETCH_OBJ)) {
+                $tree_check['changes'][$row][0] = __('Place');
+
+                $url = 'index.php?page=edit_places&place_select=' . urlencode($place->location_location);
+                $text = '<a href="' . $htmlEscaper->escHtml($url) . '">' . $htmlEscaper->escHtml($place->location_location) . '</a>';
+                $tree_check['changes'][$row][1] = $text;
+
+                $text = '';
+                if ($place->location_changed_datetime) {
+                    $user_name = $this->db_functions->get_user_name($place->location_changed_user_id);
+                    $text .= $htmlEscaper->escHtml($languageDate->show_datetime($place->location_changed_datetime) . ' ' . $user_name);
+                }
+                $tree_check['changes'][$row][2] = $text;
+
+                $text = '';
+                if ($place->location_new_datetime) {
+                    $user_name = $this->db_functions->get_user_name($place->location_new_user_id);
+                    $text .= $htmlEscaper->escHtml($languageDate->show_datetime($place->location_new_datetime) . ' ' . $user_name);
+                }
+                $tree_check['changes'][$row][3] = $text;
+
+                $tree_check['changes'][$row][4] = $place->location_changed_datetime ?? $place->location_new_datetime;
+                $row++;
+            }
+        }
+
         // *** Order array ***
         /*
         function cmp($a, $b)
@@ -187,6 +237,10 @@ class TreeCheckChangesModel extends AdminBaseModel
         if ($tree_check['show_families']) {
             $select_editor_qry .= " UNION (SELECT fam_new_user_id AS user FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "')";
             $select_editor_qry .= " UNION (SELECT fam_changed_user_id AS user FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "')";
+        }
+        if ($tree_check['show_places']) {
+            $select_editor_qry .= " UNION (SELECT location_new_user_id AS user FROM humo_location WHERE location_new_user_id IS NOT NULL)";
+            $select_editor_qry .= " UNION (SELECT location_changed_user_id AS user FROM humo_location WHERE location_changed_user_id IS NOT NULL)";
         }
         $select_editor_qry .= " ORDER BY user DESC LIMIT 0,50";
         return $this->dbh->query($select_editor_qry);

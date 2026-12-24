@@ -130,7 +130,7 @@ class PersonData
                             $text = ucfirst($text);
                         }
                         if ($templ_person["bknames" . $eventnr] != '') {
-                            $temp = "bk_names" . $eventnr;
+                            $temp = "bknames" . $eventnr;
                         }
                         $process_text .= $text;
 

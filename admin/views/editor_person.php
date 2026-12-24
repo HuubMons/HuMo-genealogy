@@ -1094,7 +1094,7 @@ Don't use this link, witness and other buttons won't work anymore
                 ?>
                 <?= hideshow_editor($hideshow, $hideshow_text, $pers_bapt_text); ?>
 
-                <input type="submit" name="add_baptism_witness" value="<?= __('witness') . ' - ' . __('clergy') . ' - ' . __('godfather'); ?>" class="btn btn-sm btn-outline-primary ms-4">
+                <input type="submit" name="add_baptism_witness" value="<?= __('witness') . ' - ' . __('clergy') . ' - ' . __('godparent'); ?>" class="btn btn-sm btn-outline-primary ms-4">
 
                 <span class="humo row<?= $hideshow; ?>" style="margin-left:0px;display:none;">
 

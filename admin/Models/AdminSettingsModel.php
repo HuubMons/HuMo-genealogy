@@ -153,19 +153,33 @@ class AdminSettingsModel extends AdminBaseModel
 
             // *** Upload favicon icon to folder /media ***
             if (isset($_FILES['upload_favicon']) and $_FILES['upload_favicon']['name']) {
-                if ($_FILES['upload_favicon']['type'] == "image/x-icon" || $_FILES['upload_favicon']['type'] == "image/png" || $_FILES['upload_favicon']['type'] == "image/jpeg") {
-                    $fault = "";
-                    // 100000=100kb.
-                    if ($_FILES['upload_favicon']['size'] > 100000) {
-                        $fault = __('Photo too large');
+                $fault = "";
+                $extension = strtolower(pathinfo($_FILES['upload_favicon']['name'], PATHINFO_EXTENSION));
+                $allowed_extensions = ['ico', 'svg', 'png', 'jpg', 'jpeg'];
+                $finfo = new \finfo(FILEINFO_MIME_TYPE);
+                $detected_type = $finfo->file($_FILES['upload_favicon']['tmp_name']);
+
+                if (!in_array($extension, $allowed_extensions, true)
+                    || !in_array($detected_type, ['image/x-icon', 'image/vnd.microsoft.icon', 'image/svg+xml', 'image/png', 'image/jpeg'], true)) {
+                    $fault = __('Invalid favicon file');
+                } elseif ($_FILES['upload_favicon']['size'] > 100000) {
+                    $fault = __('Photo too large');
+                } elseif ($extension === 'svg') {
+                    $svg = file_get_contents($_FILES['upload_favicon']['tmp_name']);
+                    if (!preg_match('/<svg\b/i', $svg)
+                        || stripos($svg, '<script') !== false
+                        || stripos($svg, 'foreignObject') !== false
+                        || preg_match('/\son[a-z]+\s*=|javascript\s*:/i', $svg)) {
+                        $fault = __('Invalid favicon file');
                     }
-                    if (!$fault) {
-                        $picture_original = '../media/favicon' . substr($_FILES['upload_favicon']['name'], -4);
-                        if (move_uploaded_file($_FILES['upload_favicon']['tmp_name'], $picture_original)) {
-                            echo __('Changed favicon icon.');
-                        } else {
-                            echo __('Photo upload failed, check folder rights');
-                        }
+                }
+
+                if (!$fault) {
+                    $picture_original = '../media/favicon.' . $extension;
+                    if (move_uploaded_file($_FILES['upload_favicon']['tmp_name'], $picture_original)) {
+                        echo __('Changed favicon icon.');
+                    } else {
+                        echo __('Photo upload failed, check folder rights');
                     }
                 }
             }

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HuMo-genealogy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 14:28+0100\n"
-"PO-Revision-Date: 2026-11-03 13:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:54+0100\n"
+"PO-Revision-Date: 2026-12-24 15:37+0100\n"
 "Last-Translator: Vittorino Lepore <vlepore47@libero.it>, 2019-2022,2024-2026\n"
 "Language-Team: Italian (http://app.transifex.com/humo-gen/humo-gen/language/it/)\n"
 "Language: it\n"
@@ -117,19 +117,23 @@ msgstr "Il file di configurazione non ha i diritti di scrittura! Cambiare il fil
 msgid "There is a problem in the db_login file, maybe an old db_login file is used."
 msgstr "C'è un problema nel file db_login, forse viene usato un vecchio file db_login."
 
-#: admin/Models/AdminSettingsModel.php:160 admin/Models/AdminSettingsModel.php:179
+#: admin/Models/AdminSettingsModel.php:164 admin/Models/AdminSettingsModel.php:173
+msgid "Invalid favicon file"
+msgstr "File favicon non valido"
+
+#: admin/Models/AdminSettingsModel.php:166 admin/Models/AdminSettingsModel.php:193
 msgid "Photo too large"
 msgstr "Foto troppo grande"
 
-#: admin/Models/AdminSettingsModel.php:165
+#: admin/Models/AdminSettingsModel.php:180
 msgid "Changed favicon icon."
 msgstr "Icon favicon cambiata."
 
-#: admin/Models/AdminSettingsModel.php:167 admin/Models/AdminSettingsModel.php:186 admin/Models/EditorModel.php:2692
+#: admin/Models/AdminSettingsModel.php:182 admin/Models/AdminSettingsModel.php:200
 msgid "Photo upload failed, check folder rights"
 msgstr "Caricamento foto non riuscito, controllare diritti di una cartella"
 
-#: admin/Models/AdminSettingsModel.php:184
+#: admin/Models/AdminSettingsModel.php:198
 msgid "Changed logo."
 msgstr "Logo cambiato."
 
@@ -141,7 +145,7 @@ msgstr "riservato"
 msgid "No valid source number."
 msgstr "Numero della Fonte non valido."
 
-#: admin/Models/AdminSourcesModel.php:45 admin/views/editor.php:119 admin/views/editor_media_select.php:83 admin/views/editor_person.php:462 admin/views/editor_person.php:612 admin/views/editor_person_select.php:82 admin/views/editor_relation_select.php:151 admin/views/gedcom_export.php:152 admin/views/gedcom_export.php:279 admin/views/tree_merge_manual.php:104 app/Model/MailformModel.php:83 app/Model/RegisterModel.php:101 app/Model/TreeIndexModel.php:598 app/Model/TreeIndexModel.php:1025 app/Model/UserSettingsModel.php:103 include/EditorEvent.php:58 include/EditorEvent.php:620 include/EditorEventSelection.php:23 views/anniversary.php:106 views/family.php:1142 views/family.php:1213 views/layout.php:401 views/list.php:152 views/list.php:604 views/list_names.php:65 views/list_names.php:68 views/mailform.php:50 views/mailform.php:52 views/maps.php:245 views/maps.php:349 views/register.php:58 views/relations.php:85 views/relations.php:87 views/relations.php:214
+#: admin/Models/AdminSourcesModel.php:45 admin/views/edit_rename_place.php:133 admin/views/editor.php:119 admin/views/editor_media_select.php:83 admin/views/editor_person.php:462 admin/views/editor_person.php:612 admin/views/editor_person_select.php:82 admin/views/editor_relation_select.php:151 admin/views/gedcom_export.php:152 admin/views/gedcom_export.php:279 admin/views/tree_merge_manual.php:104 app/Model/MailformModel.php:83 app/Model/RegisterModel.php:101 app/Model/TreeIndexModel.php:599 app/Model/TreeIndexModel.php:1026 app/Model/UserSettingsModel.php:103 include/EditorEvent.php:58 include/EditorEvent.php:620 include/EditorEventSelection.php:23 views/anniversary.php:106 views/family.php:1142 views/family.php:1213 views/layout.php:413 views/list.php:152 views/list.php:604 views/list_names.php:65 views/list_names.php:68 views/mailform.php:50 views/mailform.php:52 views/maps.php:245 views/maps.php:349 views/register.php:58 views/relations.php:85 views/relations.php:87 views/relations.php:214
 msgid "Name"
 msgstr "Nome"
 
@@ -149,15 +153,15 @@ msgstr "Nome"
 msgid "Sex"
 msgstr "Sesso"
 
-#: admin/Models/AdminSourcesModel.php:57 admin/Models/AdminSourcesModel.php:63 admin/views/editor_person.php:713 admin/views/editor_relation.php:1397 app/Model/TreeIndexModel.php:981 app/Model/TreeIndexModel.php:983 googlemaps/namesearch.php:195 include/PersonData.php:266 include/PersonData.php:267 include/PersonData.php:269 include/PersonData.php:270 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:384 views/anniversary.php:105 views/descendant_chart.php:466 views/family.php:1043 views/list.php:247 views/list.php:255 views/list.php:605
+#: admin/Models/AdminSourcesModel.php:57 admin/Models/AdminSourcesModel.php:63 admin/views/editor_person.php:713 admin/views/editor_relation.php:1397 app/Model/TreeIndexModel.php:982 app/Model/TreeIndexModel.php:984 googlemaps/namesearch.php:195 include/PersonData.php:266 include/PersonData.php:267 include/PersonData.php:269 include/PersonData.php:270 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:384 views/anniversary.php:105 views/descendant_chart.php:460 views/family.php:1043 views/list.php:247 views/list.php:255 views/list.php:605
 msgid "born"
 msgstr "nato"
 
-#: admin/Models/AdminSourcesModel.php:69 admin/views/editor_person.php:1083 admin/views/editor_relation.php:1430 app/Model/TimelineModel.php:81 app/Model/TreeIndexModel.php:990 app/Model/TreeIndexModel.php:992 googlemaps/namesearch.php:198 include/PersonData.php:431 include/PersonData.php:432 include/PersonData.php:434 include/PersonData.php:435 views/family.php:1045 views/list.php:247 views/list.php:255 views/list.php:605
+#: admin/Models/AdminSourcesModel.php:69 admin/views/editor_person.php:1083 admin/views/editor_relation.php:1430 app/Model/TimelineModel.php:81 app/Model/TreeIndexModel.php:991 app/Model/TreeIndexModel.php:993 googlemaps/namesearch.php:198 include/PersonData.php:431 include/PersonData.php:432 include/PersonData.php:434 include/PersonData.php:435 views/family.php:1045 views/list.php:247 views/list.php:255 views/list.php:605
 msgid "baptised"
 msgstr "battezzato"
 
-#: admin/Models/AdminSourcesModel.php:75 admin/Models/AdminSourcesModel.php:81 admin/views/editor_person.php:1170 admin/views/editor_relation.php:1449 app/Model/TreeIndexModel.php:999 app/Model/TreeIndexModel.php:1001 googlemaps/namesearch.php:204 include/PersonData.php:584 include/PersonData.php:585 include/PersonData.php:587 include/PersonData.php:588 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:384 views/anniversary.php:107 views/descendant_chart.php:470 views/list.php:267 views/list.php:275 views/list.php:606
+#: admin/Models/AdminSourcesModel.php:75 admin/Models/AdminSourcesModel.php:81 admin/views/editor_person.php:1170 admin/views/editor_relation.php:1449 app/Model/TreeIndexModel.php:1000 app/Model/TreeIndexModel.php:1002 googlemaps/namesearch.php:204 include/PersonData.php:584 include/PersonData.php:585 include/PersonData.php:587 include/PersonData.php:588 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:384 views/anniversary.php:107 views/descendant_chart.php:464 views/list.php:267 views/list.php:275 views/list.php:606
 msgid "died"
 msgstr "morto"
 
@@ -165,7 +169,7 @@ msgstr "morto"
 msgid "buried"
 msgstr "inumazione"
 
-#: admin/Models/AdminSourcesModel.php:93 include/ShowSources.php:128 include/ShowSources.php:320
+#: admin/Models/AdminSourcesModel.php:93 include/ShowSources.php:124 include/ShowSources.php:261
 msgid "source"
 msgstr "fonte"
 
@@ -201,7 +205,7 @@ msgstr "Matrimonio religioso"
 msgid "Divorce"
 msgstr "Divorzio"
 
-#: admin/Models/AdminSourcesModel.php:147 admin/views/editor.php:1243 admin/views/editor_sources.php:380 admin/views/gedcom_import.php:1283 admin/views/notes.php:220 admin/views/partial/editor_addresses.php:140 include/EditorEvent.php:124
+#: admin/Models/AdminSourcesModel.php:147 admin/views/editor.php:1243 admin/views/editor_sources.php:380 admin/views/gedcom_import.php:1289 admin/views/notes.php:220 admin/views/partial/editor_addresses.php:140 include/EditorEvent.php:124
 msgid "text"
 msgstr "testo"
 
@@ -210,7 +214,7 @@ msgid "relation"
 msgstr "relazione"
 
 # Language indicator, used for birthday RSS
-#: admin/Models/AdminSourcesModel.php:172 admin/Models/AdminSourcesModel.php:179 admin/views/editor_person.php:1748 admin/views/editor_person.php:1761 admin/views/editor_relation.php:1127 admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1025 include/EditorEvent.php:40 include/EditorEvent.php:939 include/TreeMerge.php:652
+#: admin/Models/AdminSourcesModel.php:172 admin/Models/AdminSourcesModel.php:179 admin/views/editor_person.php:1748 admin/views/editor_person.php:1761 admin/views/editor_relation.php:1127 admin/views/editor_relation.php:1138 app/Model/TreeIndexModel.php:1026 include/EditorEvent.php:40 include/EditorEvent.php:939 include/TreeMerge.php:652
 msgid "Event"
 msgstr "Evento"
 
@@ -242,37 +246,69 @@ msgstr "La famiglia manualmente selezionata, non è una famiglia esistente nell'
 msgid "Child already has parents connected! Are you sure you want to connect this child?"
 msgstr "Questo figlio ha già i genitori collegati! Sei sicuro di volerlo ricollegare?"
 
-#: admin/Models/EditorModel.php:1696 admin/Models/EditorModel.php:3011 admin/Models/EditorModel.php:3485 admin/Models/EditorModel.php:3859 admin/views/edit_address.php:31 admin/views/edit_cms_pages.php:37 admin/views/edit_cms_pages.php:59 admin/views/edit_repository.php:33 admin/views/edit_source.php:82 admin/views/editor.php:288 admin/views/editor.php:302 admin/views/editor_relation.php:387 admin/views/editor_user_settings.php:91 admin/views/gedcom_export.php:378 admin/views/gedcom_export.php:388 admin/views/gedcom_export.php:399 admin/views/gedcom_export.php:438 admin/views/gedcom_import.php:84 admin/views/groups.php:57 admin/views/groups.php:621 admin/views/index_admin.php:381 admin/views/index_admin.php:382 admin/views/install.php:167 admin/views/maps_locations.php:126 admin/views/notes.php:88 admin/views/settings.php:150 admin/views/settings.php:165 admin/views/settings.php:180 admin/views/settings.php:263 admin/views/settings.php:290 admin/views/settings.php:313 admin/views/settings.php:328 admin/views/settings.php:370 admin/views/settings.php:382 admin/views/settings.php:397 admin/views/settings.php:434 admin/views/settings.php:908 admin/views/settings_homepage.php:369 admin/views/thumbs.php:185 admin/views/thumbs.php:198 admin/views/thumbs.php:211 admin/views/thumbs.php:222 admin/views/thumbs.php:239 admin/views/thumbs.php:537 admin/views/thumbs.php:920 admin/views/tree_merge_settings.php:42 admin/views/tree_merge_settings.php:55 admin/views/tree_merge_settings.php:68 admin/views/tree_merge_settings.php:85 admin/views/trees.php:29
-#: admin/views/users.php:18 views/mailform.php:81
+#: admin/Models/EditorModel.php:1696 admin/Models/EditorModel.php:3035 admin/Models/EditorModel.php:3509 admin/Models/EditorModel.php:3883 admin/views/edit_address.php:31 admin/views/edit_cms_pages.php:37 admin/views/edit_cms_pages.php:59 admin/views/edit_repository.php:33 admin/views/edit_source.php:82 admin/views/editor.php:288 admin/views/editor.php:302 admin/views/editor_relation.php:387 admin/views/editor_user_settings.php:91 admin/views/gedcom_export.php:378 admin/views/gedcom_export.php:388 admin/views/gedcom_export.php:399 admin/views/gedcom_export.php:438 admin/views/gedcom_import.php:84 admin/views/groups.php:57 admin/views/groups.php:621 admin/views/index_admin.php:381 admin/views/index_admin.php:382 admin/views/install.php:167 admin/views/maps_locations.php:126 admin/views/notes.php:88 admin/views/settings.php:150 admin/views/settings.php:165 admin/views/settings.php:180 admin/views/settings.php:263 admin/views/settings.php:290 admin/views/settings.php:313 admin/views/settings.php:328 admin/views/settings.php:370 admin/views/settings.php:382 admin/views/settings.php:397 admin/views/settings.php:434 admin/views/settings.php:908 admin/views/settings_homepage.php:369 admin/views/thumbs.php:185 admin/views/thumbs.php:198 admin/views/thumbs.php:211 admin/views/thumbs.php:222 admin/views/thumbs.php:232 admin/views/thumbs.php:252 admin/views/thumbs.php:550 admin/views/thumbs.php:933 admin/views/tree_merge_settings.php:42 admin/views/tree_merge_settings.php:55 admin/views/tree_merge_settings.php:68 admin/views/tree_merge_settings.php:85
+#: admin/views/trees.php:29 admin/views/users.php:18 views/mailform.php:81
 msgid "Yes"
 msgstr "Si"
 
-#: admin/Models/EditorModel.php:1697 admin/Models/EditorModel.php:3012 admin/Models/EditorModel.php:3486 admin/Models/EditorModel.php:3860 admin/views/edit_address.php:32 admin/views/edit_cms_pages.php:38 admin/views/edit_cms_pages.php:60 admin/views/edit_repository.php:34 admin/views/edit_source.php:83 admin/views/editor.php:289 admin/views/editor.php:303 admin/views/editor_relation.php:388 admin/views/editor_user_settings.php:92 admin/views/gedcom_export.php:379 admin/views/gedcom_export.php:389 admin/views/gedcom_export.php:400 admin/views/gedcom_export.php:437 admin/views/gedcom_import.php:85 admin/views/groups.php:58 admin/views/groups.php:622 admin/views/index_admin.php:381 admin/views/index_admin.php:382 admin/views/install.php:168 admin/views/maps_locations.php:127 admin/views/notes.php:89 admin/views/settings.php:151 admin/views/settings.php:166 admin/views/settings.php:181 admin/views/settings.php:264 admin/views/settings.php:291 admin/views/settings.php:314 admin/views/settings.php:329 admin/views/settings.php:371 admin/views/settings.php:383 admin/views/settings.php:398 admin/views/settings.php:435 admin/views/settings.php:909 admin/views/settings_homepage.php:370 admin/views/thumbs.php:185 admin/views/thumbs.php:198 admin/views/thumbs.php:211 admin/views/thumbs.php:222 admin/views/thumbs.php:238 admin/views/thumbs.php:536 admin/views/thumbs.php:921 admin/views/tree_merge_settings.php:43 admin/views/tree_merge_settings.php:56 admin/views/tree_merge_settings.php:69 admin/views/tree_merge_settings.php:86 admin/views/trees.php:30
-#: admin/views/users.php:19 views/mailform.php:82
+#: admin/Models/EditorModel.php:1697 admin/Models/EditorModel.php:3036 admin/Models/EditorModel.php:3510 admin/Models/EditorModel.php:3884 admin/views/edit_address.php:32 admin/views/edit_cms_pages.php:38 admin/views/edit_cms_pages.php:60 admin/views/edit_repository.php:34 admin/views/edit_source.php:83 admin/views/editor.php:289 admin/views/editor.php:303 admin/views/editor_relation.php:388 admin/views/editor_user_settings.php:92 admin/views/gedcom_export.php:379 admin/views/gedcom_export.php:389 admin/views/gedcom_export.php:400 admin/views/gedcom_export.php:437 admin/views/gedcom_import.php:85 admin/views/groups.php:58 admin/views/groups.php:622 admin/views/index_admin.php:381 admin/views/index_admin.php:382 admin/views/install.php:168 admin/views/maps_locations.php:127 admin/views/notes.php:89 admin/views/settings.php:151 admin/views/settings.php:166 admin/views/settings.php:181 admin/views/settings.php:264 admin/views/settings.php:291 admin/views/settings.php:314 admin/views/settings.php:329 admin/views/settings.php:371 admin/views/settings.php:383 admin/views/settings.php:398 admin/views/settings.php:435 admin/views/settings.php:909 admin/views/settings_homepage.php:370 admin/views/thumbs.php:185 admin/views/thumbs.php:198 admin/views/thumbs.php:211 admin/views/thumbs.php:222 admin/views/thumbs.php:232 admin/views/thumbs.php:251 admin/views/thumbs.php:549 admin/views/thumbs.php:934 admin/views/tree_merge_settings.php:43 admin/views/tree_merge_settings.php:56 admin/views/tree_merge_settings.php:69 admin/views/tree_merge_settings.php:86
+#: admin/views/trees.php:30 admin/views/users.php:19 views/mailform.php:82
 msgid "No"
 msgstr "No"
 
-#: admin/Models/EditorModel.php:2739
+#: admin/Models/EditorModel.php:2695
+msgid "the file is larger than the maximum upload size of the server"
+msgstr "Il file è più grande della dimensione massima di caricamento del server"
+
+#: admin/Models/EditorModel.php:2697
+msgid "the file was only partially uploaded"
+msgstr "Il file è stato caricato solo parzialmente."
+
+#: admin/Models/EditorModel.php:2699
+msgid "the server could not write the uploaded file"
+msgstr "il server non è riuscito a scrivere il file caricato"
+
+#: admin/Models/EditorModel.php:2701
+msgid "the media folder does not exist"
+msgstr "la cartella media non esiste"
+
+#: admin/Models/EditorModel.php:2703
+msgid "the media folder is not writable"
+msgstr "La cartella dei contenuti multimediali non è scrivibile."
+
+#: admin/Models/EditorModel.php:2705
+msgid "unknown error"
+msgstr "errore sconosciuto"
+
+#: admin/Models/EditorModel.php:2708
+msgid "Photo upload failed"
+msgstr "Caricamento della foto non riuscito"
+
+#: admin/Models/EditorModel.php:2713
+msgid "Image uploaded, but it could not be resized and no thumbnail was created, because the Imagick and GD extensions are missing on the server."
+msgstr "Immagine caricata, ma non è stato possibile ridimensionarla né creare un'anteprima, poiché sul server mancano le estensioni Imagick e GD."
+
+#: admin/Models/EditorModel.php:2763
 msgid "No valid picture, media or document file"
 msgstr "Nessuna immagine valida, file di media o documento"
 
-#: admin/Models/EditorModel.php:2991 admin/Models/EditorModel.php:3484
+#: admin/Models/EditorModel.php:3015 admin/Models/EditorModel.php:3508
 msgid "Are you sure you want to remove this event?"
 msgstr "Sei sicuro di voler rimuovere questo evento?"
 
-#: admin/Models/EditorModel.php:3006
+#: admin/Models/EditorModel.php:3030
 msgid "Also remove colour marks of"
 msgstr "Rimuovi anche il colore di"
 
-#: admin/Models/EditorModel.php:3007 admin/views/gedcom_export.php:228 include/EditorEvent.php:865 include/PersonPopup.php:86 views/hourglass.php:170 views/partial/descendant_header.php:5
+#: admin/Models/EditorModel.php:3031 admin/views/gedcom_export.php:228 include/EditorEvent.php:865 include/PersonPopup.php:86 views/hourglass.php:170 views/partial/descendant_header.php:5
 msgid "Descendants"
 msgstr "Discendenti"
 
-#: admin/Models/EditorModel.php:3008 admin/views/gedcom_export.php:232 include/EditorEvent.php:866 include/PersonPopup.php:94 views/hourglass.php:149 views/partial/ancestor_header.php:5
+#: admin/Models/EditorModel.php:3032 admin/views/gedcom_export.php:232 include/EditorEvent.php:866 include/PersonPopup.php:94 views/hourglass.php:149 views/partial/ancestor_header.php:5
 msgid "Ancestors"
 msgstr "Antenati"
 
-#: admin/Models/EditorModel.php:3856 admin/views/notes.php:84
+#: admin/Models/EditorModel.php:3880 admin/views/notes.php:84
 msgid "Are you sure you want to remove this note?"
 msgstr "Sei sicuro di voler rimuovere questa nota?"
 
@@ -284,21 +320,33 @@ msgstr "File caricato con successo."
 msgid "Upload has failed."
 msgstr "L'upload è fallito."
 
+#: admin/Models/GedcomModel.php:72
+msgid "Successfully unzipped file!"
+msgstr "File decompresso correttamente!"
+
+#: admin/Models/GedcomModel.php:75
+msgid "Error in unzipping file!"
+msgstr "Errore durante la decompressione del file!"
+
 #: admin/Models/LanguageEditorModel.php:88 admin/views/prefix_editor.php:11
 msgid "Saved"
 msgstr "Salvato"
 
-#: admin/Models/LanguageEditorModel.php:88 admin/views/thumbs.php:805 admin/views/tree_text.php:20
+#: admin/Models/LanguageEditorModel.php:88 admin/views/thumbs.php:818 admin/views/tree_text.php:20
 msgid "Language"
 msgstr "Lingua"
 
-#: admin/Models/TreeCheckChangesModel.php:79 admin/views/editor.php:118 admin/views/editor.php:377 admin/views/tree_check_consistency.php:287 admin/views/tree_merge_manual.php:113 admin/views/tree_merge_manual.php:197 views/family.php:1208 views/relations.php:83 views/relations.php:210
+#: admin/Models/TreeCheckChangesModel.php:88 admin/views/editor.php:118 admin/views/editor.php:377 admin/views/tree_check_consistency.php:287 admin/views/tree_merge_manual.php:113 admin/views/tree_merge_manual.php:197 views/family.php:1208 views/relations.php:83 views/relations.php:210
 msgid "Person"
 msgstr "Persona"
 
-#: admin/Models/TreeCheckChangesModel.php:136 admin/views/editor.php:380 admin/views/editor_relation.php:176 admin/views/editor_relation.php:179 admin/views/statistics_families.php:70 admin/views/statistics_general.php:287 app/Controller/DescendantChartController.php:97 app/Controller/FamilyController.php:44 app/Controller/HourglassController.php:79 app/Controller/OutlineReportController.php:59 app/Model/TreeIndexModel.php:720 views/list_places_families.php:211
+#: admin/Models/TreeCheckChangesModel.php:145 admin/views/editor.php:380 admin/views/editor_relation.php:176 admin/views/editor_relation.php:179 admin/views/statistics_families.php:70 admin/views/statistics_general.php:287 app/Controller/DescendantChartController.php:97 app/Controller/FamilyController.php:44 app/Controller/HourglassController.php:79 app/Controller/OutlineReportController.php:59 app/Model/TreeIndexModel.php:721 views/list_places_families.php:211
 msgid "Family"
 msgstr "Famiglia"
+
+#: admin/Models/TreeCheckChangesModel.php:190 admin/views/edit_address.php:141 admin/views/edit_rename_place.php:315 admin/views/edit_repository.php:169 admin/views/edit_source.php:199 admin/views/editor_person.php:740 admin/views/editor_person.php:838 admin/views/editor_person.php:936 admin/views/editor_person.php:1033 admin/views/editor_person.php:1109 admin/views/editor_person.php:1241 admin/views/editor_person.php:1386 admin/views/editor_person.php:1462 admin/views/editor_person.php:1652 admin/views/editor_person.php:1711 admin/views/editor_relation.php:518 admin/views/editor_relation.php:594 admin/views/editor_relation.php:687 admin/views/editor_relation.php:821 admin/views/editor_relation.php:896 admin/views/editor_relation.php:993 admin/views/editor_relation.php:1406 admin/views/editor_relation.php:1439 admin/views/editor_relation.php:1458 admin/views/editor_relation.php:1477 admin/views/editor_sources.php:174 admin/views/editor_sources.php:330 admin/views/partial/editor_addresses.php:169 include/EditorEvent.php:1128 include/ShowSourcePDF.php:82 views/address.php:27 views/list.php:262 views/list.php:282 views/list.php:352 views/list.php:359 views/list.php:689 views/list.php:727 views/source.php:56 views/source.php:126 views/sources.php:89
+msgid "Place"
+msgstr "Luogo"
 
 #: admin/Models/TreeTextModel.php:22 admin/views/editor.php:1145 admin/views/editor.php:1191 app/Model/PhotoalbumModel.php:75 include/ShowTreeText.php:18
 msgid "NO NAME"
@@ -352,175 +400,175 @@ msgstr "Informazioni di debug:"
 msgid "Access to admin pages is not allowed."
 msgstr "L'accesso alle pagine di amministrazione non è consentito."
 
-#: admin/index.php:386 admin/views/index_admin.php:10 admin/views/menu.php:38
+#: admin/index.php:399 admin/views/index_admin.php:10 admin/views/menu.php:38
 msgid "Administration"
 msgstr "Amministrazione"
 
-#: admin/index.php:542
+#: admin/index.php:555
 msgid "Sidebar"
 msgstr "Barra laterale"
 
-#: admin/index.php:554 admin/views/install.php:8 admin/views/install.php:166 admin/views/install.php:170 admin/views/menu.php:54
+#: admin/index.php:567 admin/views/install.php:8 admin/views/install.php:166 admin/views/install.php:170 admin/views/menu.php:54
 msgid "Install"
 msgstr "Installa"
 
-#: admin/index.php:556 admin/views/extensions.php:8 admin/views/menu.php:55
+#: admin/index.php:569 admin/views/extensions.php:8 admin/views/menu.php:55
 msgid "Extensions"
 msgstr "Estensioni"
 
-#: admin/index.php:558 admin/views/extensions.php:13
+#: admin/index.php:571 admin/views/extensions.php:13
 msgid "Show/ hide languages"
 msgstr "Mostra / Nascondi Lingue"
 
-#: admin/index.php:559 admin/views/extensions.php:44
+#: admin/index.php:572 admin/views/extensions.php:44
 msgid "Show/ hide theme's"
 msgstr "Mostra / Nascondi Temi"
 
-#: admin/index.php:562 admin/update/install_update.php:78 admin/views/gedcom_export.php:310 admin/views/maps.php:36 admin/views/maps_settings.php:16 admin/views/menu.php:56 admin/views/settings_admin.php:8 admin/views/settings_admin.php:40 admin/views/tree_merge.php:389 views/family.php:1220 views/partial/family_top_line.php:40
+#: admin/index.php:575 admin/update/install_update.php:78 admin/views/gedcom_export.php:310 admin/views/maps.php:36 admin/views/maps_settings.php:16 admin/views/menu.php:56 admin/views/settings_admin.php:8 admin/views/settings_admin.php:40 admin/views/tree_merge.php:389 views/family.php:1220 views/partial/family_top_line.php:40
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: admin/index.php:564 admin/index.php:566 admin/views/menu.php:57 admin/views/settings_admin.php:45
+#: admin/index.php:577 admin/index.php:579 admin/views/menu.php:57 admin/views/settings_admin.php:45
 msgid "Homepage"
 msgstr "Homepage"
 
-#: admin/index.php:567
+#: admin/index.php:580
 msgid "Homepage favourites"
 msgstr "Preferiti sulla home page"
 
-#: admin/index.php:568 admin/views/settings_homepage.php:355
+#: admin/index.php:581 admin/views/settings_homepage.php:355
 msgid "Slideshow on the homepage"
 msgstr "Sequenza di Immagini sulla pagina principale"
 
-#: admin/index.php:572 admin/views/menu.php:58 admin/views/settings_admin.php:50
+#: admin/index.php:585 admin/views/menu.php:58 admin/views/settings_admin.php:50
 msgid "Special settings"
 msgstr "Impostazioni speciali"
 
-#: admin/index.php:574 admin/views/settings_special.php:9
+#: admin/index.php:587 admin/views/settings_special.php:9
 msgid "Jewish settings"
 msgstr "Impostazioni ebraiche"
 
-#: admin/index.php:575 admin/views/settings_special.php:59 admin/views/settings_special.php:62
+#: admin/index.php:588 admin/views/settings_special.php:59 admin/views/settings_special.php:62
 msgid "Sitemap"
 msgstr "Mappa del sito"
 
-#: admin/index.php:578 admin/views/edit_cms_pages.php:8 admin/views/menu.php:59 admin/views/settings_homepage.php:101 admin/views/settings_homepage.php:236
+#: admin/index.php:591 admin/views/edit_cms_pages.php:8 admin/views/menu.php:59 admin/views/settings_homepage.php:101 admin/views/settings_homepage.php:236
 msgid "CMS Own pages"
 msgstr "Pagine CMS proprie"
 
-#: admin/index.php:579 admin/views/language_editor.php:160 admin/views/menu.php:60
+#: admin/index.php:592 admin/views/language_editor.php:160 admin/views/menu.php:60
 msgid "Language editor"
 msgstr "Editor della lingua"
 
-#: admin/index.php:580 admin/views/menu.php:61 admin/views/prefix_editor.php:19
+#: admin/index.php:593 admin/views/menu.php:61 admin/views/prefix_editor.php:19
 msgid "Prefix editor"
 msgstr "Editor dei Prefissi dei Nomi"
 
-#: admin/index.php:581 admin/views/maps.php:30 admin/views/menu.php:62 views/help.php:105 views/layout.php:654
-msgid "World map"
-msgstr "Mappa del mondo"
-
-#: admin/index.php:586 admin/views/index_admin.php:528 admin/views/menu.php:68 admin/views/menu.php:71
+#: admin/index.php:598 admin/views/index_admin.php:528 admin/views/menu.php:67 admin/views/menu.php:70
 msgid "Family trees"
 msgstr "Alberi genealogici"
 
-#: admin/index.php:588 admin/views/groups.php:222 admin/views/menu.php:72 admin/views/tree_data.php:46
+#: admin/index.php:600 admin/views/groups.php:222 admin/views/menu.php:71 admin/views/tree_data.php:46
 msgid "Pictures/ create thumbnails"
 msgstr "Immagini / crea miniature"
 
-#: admin/index.php:590 admin/views/gedcom_import.php:213 admin/views/index_admin.php:383 admin/views/thumbs.php:24
+#: admin/index.php:602 admin/views/gedcom_import.php:213 admin/views/index_admin.php:383 admin/views/thumbs.php:24
 msgid "Picture settings"
 msgstr "Impostazioni dell'immagine"
 
-#: admin/index.php:591 admin/views/thumbs.php:27 admin/views/thumbs.php:129 admin/views/thumbs.php:134
+#: admin/index.php:603 admin/views/thumbs.php:27 admin/views/thumbs.php:129 admin/views/thumbs.php:134
 msgid "Create thumbnails"
 msgstr "Crea miniature"
 
-#: admin/index.php:592 admin/views/thumbs.php:33
+#: admin/index.php:604 admin/views/thumbs.php:33
 msgid "Photo album categories"
 msgstr "Categorie di album fotografici"
 
-#: admin/index.php:595 admin/views/menu.php:73 admin/views/notes.php:13
+#: admin/index.php:607 admin/views/menu.php:72 admin/views/notes.php:13
 msgid "Notes"
 msgstr "Note"
 
-#: admin/index.php:597 admin/views/menu.php:74 admin/views/tree_check.php:16 admin/views/tree_check.php:31
+#: admin/index.php:609 admin/views/menu.php:73 admin/views/tree_check.php:16 admin/views/tree_check.php:31
 msgid "Family tree data check"
 msgstr "Controllare dati Albero genealogico"
 
-#: admin/index.php:599 admin/views/tree_check.php:34 admin/views/tree_check.php:49 admin/views/tree_check_consistency.php:39
+#: admin/index.php:611 admin/views/tree_check.php:34 admin/views/tree_check.php:49 admin/views/tree_check_consistency.php:39
 msgid "Check consistency of dates"
 msgstr "Controlla la coerenza delle date"
 
-#: admin/index.php:600 admin/views/tree_check.php:37
+#: admin/index.php:612 admin/views/tree_check.php:37
 msgid "Find invalid dates"
 msgstr "Trova le date non valide"
 
-#: admin/index.php:601 admin/views/tree_check.php:40 admin/views/tree_check.php:62
+#: admin/index.php:613 admin/views/tree_check.php:40 admin/views/tree_check.php:62
 msgid "Check database integrity"
 msgstr "Verifica l'integrità del database"
 
-#: admin/index.php:604 admin/views/menu.php:75 admin/views/tree_check.php:43
+#: admin/index.php:616 admin/views/menu.php:74 admin/views/tree_check.php:43
 msgid "View latest changes"
 msgstr "Visualizza le ultime modifiche"
 
-#: admin/index.php:606 admin/views/cal_date.php:60 admin/views/editor_person.php:663 admin/views/groups.php:428 admin/views/menu.php:76
+#: admin/index.php:618 admin/views/cal_date.php:60 admin/views/editor_person.php:663 admin/views/groups.php:428 admin/views/menu.php:75
 msgid "Calculated birth date"
 msgstr "Data di nascita calcolata"
 
-#: admin/index.php:608 admin/views/editor.php:1082 admin/views/editor_person.php:652 admin/views/groups.php:420 app/Model/ChatGenealogyApiModel.php:469
+#: admin/index.php:620 admin/views/editor.php:1082 admin/views/editor_person.php:652 admin/views/groups.php:420 app/Model/ChatGenealogyApiModel.php:469
 msgid "Privacy filter"
 msgstr "Filtro della privacy"
 
-#: admin/index.php:611 admin/views/menu.php:77
+#: admin/index.php:623 admin/views/menu.php:76
 msgid "Gedcom export"
 msgstr "Esporta Gedcom"
 
-#: admin/index.php:612 admin/views/backup.php:32 admin/views/index_admin.php:365 admin/views/index_admin.php:369 admin/views/menu.php:78
+#: admin/index.php:624 admin/views/backup.php:32 admin/views/index_admin.php:365 admin/views/index_admin.php:369 admin/views/menu.php:77
 msgid "Database backup"
 msgstr "Salvataggio Database"
 
-#: admin/index.php:613 admin/views/admin_statistics.php:8 admin/views/menu.php:79 admin/views/users.php:54 views/help.php:95 views/layout.php:645
+#: admin/index.php:625 admin/views/admin_statistics.php:8 admin/views/menu.php:78 admin/views/users.php:54 views/help.php:95 views/layout.php:658
 msgid "Statistics"
 msgstr "Statistiche"
 
-#: admin/index.php:619 admin/views/menu.php:89
+#: admin/index.php:631 admin/views/menu.php:88
 msgid "Persons and families"
 msgstr "Persone e famiglie"
 
-#: admin/index.php:620 admin/views/edit_source.php:67 admin/views/groups.php:337 admin/views/menu.php:90 app/Controller/SourcesController.php:31 include/ShowSourcesFootnotes.php:26 include/TreeMerge.php:802 views/ancestor_report_pdf.php:283 views/family_pdf.php:545 views/help.php:86 views/layout.php:603 views/partial/family_top_line.php:68 views/sources.php:19
+#: admin/index.php:632 admin/views/edit_source.php:67 admin/views/groups.php:337 admin/views/menu.php:89 app/Controller/SourcesController.php:31 include/ShowSourcesFootnotes.php:26 include/TreeMerge.php:802 views/ancestor_report_pdf.php:283 views/family_pdf.php:545 views/help.php:86 views/layout.php:616 views/partial/family_top_line.php:68 views/sources.php:19
 msgid "Sources"
 msgstr "Fonte"
 
-#: admin/index.php:621 admin/views/edit_repository.php:25 admin/views/menu.php:91
+#: admin/index.php:633 admin/views/edit_repository.php:25 admin/views/menu.php:90
 msgid "Repositories"
 msgstr "Repository"
 
-#: admin/index.php:622 admin/views/edit_address.php:22 admin/views/gedcom_export.php:408 admin/views/menu.php:92
+#: admin/index.php:634 admin/views/edit_address.php:22 admin/views/gedcom_export.php:408 admin/views/menu.php:91
 msgid "Shared addresses"
 msgstr "Indirizzi condivisi"
 
-#: admin/index.php:623 admin/views/edit_rename_place.php:13 admin/views/menu.php:93
-msgid "Rename places"
-msgstr "Rinomina luoghi"
+#: admin/index.php:635 admin/views/edit_rename_place.php:25 admin/views/menu.php:92 admin/views/tree_check_changes.php:57 views/help.php:76 views/list.php:602 views/list_places_families.php:210
+msgid "Places"
+msgstr "Luoghi"
 
-#: admin/index.php:629 admin/views/menu.php:100 admin/views/menu.php:103 admin/views/users.php:11
+#: admin/index.php:636 admin/views/maps.php:30 admin/views/menu.php:95 views/help.php:105 views/layout.php:667
+msgid "World map"
+msgstr "Mappa del mondo"
+
+#: admin/index.php:642 admin/views/menu.php:103 admin/views/menu.php:106 admin/views/users.php:11
 msgid "Users"
 msgstr "Utente"
 
-#: admin/index.php:630 admin/views/groups.php:41 admin/views/menu.php:104 admin/views/thumbs.php:178
+#: admin/index.php:643 admin/views/groups.php:41 admin/views/menu.php:107 admin/views/thumbs.php:178
 msgid "User groups"
 msgstr "Gruppo utenti"
 
-#: admin/index.php:632 admin/views/log.php:28 admin/views/menu.php:105
+#: admin/index.php:645 admin/views/log.php:28 admin/views/menu.php:108
 msgid "Log"
 msgstr "Log"
 
-#: admin/index.php:635 admin/views/index_admin.php:457 admin/views/log.php:32
+#: admin/index.php:648 admin/views/index_admin.php:457 admin/views/log.php:32
 msgid "Logfile users"
 msgstr "Logfile utente"
 
-#: admin/index.php:636 admin/views/log.php:35
+#: admin/index.php:649 admin/views/log.php:35
 msgid "IP Blacklist"
 msgstr "Lista nera IP"
 
@@ -672,7 +720,7 @@ msgstr "Installa i file!"
 msgid "Update completed and installation files removed! Click %s to return to the main menu."
 msgstr "Aggiornamento è completato e files di installazione rimossi! Clicca %s per tornare al menu principale."
 
-#: admin/update/install_update.php:546 admin/views/install.php:979 admin/views/menu.php:38 admin/views/update.php:229
+#: admin/update/install_update.php:546 admin/views/install.php:984 admin/views/menu.php:38 admin/views/update.php:230
 msgid "Main menu"
 msgstr "Menu principale"
 
@@ -764,7 +812,7 @@ msgstr "Caricamento non riuscito, controlla i diritti della cartella"
 msgid "3. Upload humo-gen_update.zip:"
 msgstr "3. Carica humo-gen_update.zip:"
 
-#: admin/update/install_update.php:606 admin/views/backup.php:131 admin/views/gedcom_import.php:64 admin/views/settings.php:102 admin/views/settings.php:756 include/EditorEvent.php:1269
+#: admin/update/install_update.php:606 admin/views/backup.php:131 admin/views/gedcom_import.php:64 admin/views/settings.php:102 admin/views/settings.php:756 include/EditorEvent.php:1290
 msgid "Upload"
 msgstr "Carica"
 
@@ -1014,15 +1062,15 @@ msgstr "Creazione di file di backup. Questo potrebbe richiedere del tempo. Si pr
 msgid "Skipped backup of table:"
 msgstr "Backup della tabella non effettuato:"
 
-#: admin/views/backup.php:339
+#: admin/views/backup.php:338
 msgid "A backup file was saved to the server. We strongly suggest you download a copy to your computer in case you might need it later."
 msgstr "Un file di backup è stato salvato sul server. Vi consigliamo vivamente di scaricare una copia sul vostro computer nel caso in cui potrebbe essere necessario in seguito."
 
-#: admin/views/backup.php:431
+#: admin/views/backup.php:430
 msgid "Processed lines..."
 msgstr "Linee elaborate ..."
 
-#: admin/views/backup.php:484
+#: admin/views/backup.php:483
 msgid "Database has been restored successfully!"
 msgstr "Il database è stato ripristinato correttamente!"
 
@@ -1044,7 +1092,7 @@ msgstr "Scegli l'albero genealogico"
 msgid "Recalculate all persons"
 msgstr "Ricalcola tutte le persone"
 
-#: admin/views/cal_date.php:93 admin/views/editor_person.php:358 admin/views/editor_sources.php:410 admin/views/notes.php:76 admin/views/notes.php:185 admin/views/statistics_date.php:43 admin/views/statistics_visitors.php:40 admin/views/tree_check_changes.php:60
+#: admin/views/cal_date.php:93 admin/views/editor_person.php:358 admin/views/editor_sources.php:410 admin/views/notes.php:76 admin/views/notes.php:185 admin/views/statistics_date.php:43 admin/views/statistics_visitors.php:40 admin/views/tree_check_changes.php:63
 msgid "Select"
 msgstr "Seleziona"
 
@@ -1072,7 +1120,7 @@ msgstr "L'indirizzo è stato rimosso!"
 msgid "gedcomnumber (ID)"
 msgstr "numero Gedcom (ID)"
 
-#: admin/views/edit_address.php:57 admin/views/edit_source.php:102 admin/views/editor.php:120 admin/views/editor.php:254 admin/views/editor.php:664 admin/views/editor_media_select.php:86 admin/views/editor_person.php:186 admin/views/editor_person.php:269 admin/views/editor_person.php:357 admin/views/editor_person_select.php:94 admin/views/editor_relation.php:284 admin/views/editor_relation.php:451 admin/views/editor_relation.php:470 admin/views/editor_relation.php:1313 admin/views/editor_relation_select.php:160 admin/views/editor_sources.php:383 admin/views/gedcom_export.php:161 admin/views/language_editor.php:246 admin/views/maps_locations.php:605 admin/views/settings_homepage.php:93 admin/views/settings_homepage.php:228 admin/views/tree_merge_manual.php:106 admin/views/tree_merge_manual.php:121 admin/views/tree_merge_manual.php:206 admin/views/users.php:129 app/Model/TreeIndexModel.php:74 app/Model/TreeIndexModel.php:179 app/Model/TreeIndexModel.php:623 include/EditorEvent.php:603 include/EditorEvent.php:725 include/EditorEvent.php:770 views/addresses.php:29 views/latest_changes.php:20 views/layout.php:402 views/list.php:106 views/list.php:167 views/list.php:434 views/list_places_families.php:95 views/photoalbum.php:104 views/relations.php:88 views/relations.php:96 views/relations.php:212 views/relations.php:215 views/relations.php:223 views/sources.php:29
+#: admin/views/edit_address.php:57 admin/views/edit_source.php:102 admin/views/editor.php:120 admin/views/editor.php:254 admin/views/editor.php:664 admin/views/editor_media_select.php:86 admin/views/editor_person.php:186 admin/views/editor_person.php:269 admin/views/editor_person.php:357 admin/views/editor_person_select.php:94 admin/views/editor_relation.php:284 admin/views/editor_relation.php:451 admin/views/editor_relation.php:470 admin/views/editor_relation.php:1313 admin/views/editor_relation_select.php:160 admin/views/editor_sources.php:383 admin/views/gedcom_export.php:161 admin/views/language_editor.php:246 admin/views/maps_locations.php:605 admin/views/settings_homepage.php:93 admin/views/settings_homepage.php:228 admin/views/tree_merge_manual.php:106 admin/views/tree_merge_manual.php:121 admin/views/tree_merge_manual.php:206 admin/views/users.php:129 app/Model/TreeIndexModel.php:74 app/Model/TreeIndexModel.php:179 app/Model/TreeIndexModel.php:624 include/EditorEvent.php:603 include/EditorEvent.php:725 include/EditorEvent.php:770 views/addresses.php:29 views/latest_changes.php:20 views/layout.php:414 views/list.php:106 views/list.php:167 views/list.php:434 views/list_places_families.php:95 views/photoalbum.php:104 views/relations.php:88 views/relations.php:96 views/relations.php:212 views/relations.php:215 views/relations.php:223 views/sources.php:29
 msgid "Search"
 msgstr "Cerca"
 
@@ -1088,7 +1136,7 @@ msgstr "Nessun indirizzo trovato."
 msgid "Results are limited, use search to find more addresses."
 msgstr "I risultati sono limitati, usa la ricerca per trovare altri indirizzi."
 
-#: admin/views/edit_address.php:88 admin/views/edit_address.php:280 admin/views/edit_cms_pages.php:116 admin/views/edit_repository.php:71 admin/views/edit_repository.php:231 admin/views/edit_source.php:136 admin/views/edit_source.php:351 admin/views/editor_person.php:1301 admin/views/editor_person.php:1876 admin/views/editor_relation.php:1196 admin/views/index_admin.php:564 admin/views/thumbs.php:815 include/CalculateDates.php:406 include/CalculateDates.php:432 include/CalculateDates.php:541 include/CalculateDates.php:567
+#: admin/views/edit_address.php:88 admin/views/edit_address.php:280 admin/views/edit_cms_pages.php:116 admin/views/edit_repository.php:71 admin/views/edit_repository.php:231 admin/views/edit_source.php:136 admin/views/edit_source.php:351 admin/views/editor_person.php:1301 admin/views/editor_person.php:1876 admin/views/editor_relation.php:1196 admin/views/index_admin.php:564 admin/views/thumbs.php:828 include/CalculateDates.php:406 include/CalculateDates.php:432 include/CalculateDates.php:541 include/CalculateDates.php:567
 msgid "or"
 msgstr "o"
 
@@ -1099,10 +1147,6 @@ msgstr "Aggiungi indirizzo"
 #: admin/views/edit_address.php:99
 msgid "No valid address number."
 msgstr "Numero di indirizzo non valido."
-
-#: admin/views/edit_address.php:141 admin/views/edit_repository.php:169 admin/views/edit_source.php:199 admin/views/editor_person.php:740 admin/views/editor_person.php:838 admin/views/editor_person.php:936 admin/views/editor_person.php:1033 admin/views/editor_person.php:1109 admin/views/editor_person.php:1241 admin/views/editor_person.php:1386 admin/views/editor_person.php:1462 admin/views/editor_person.php:1652 admin/views/editor_person.php:1711 admin/views/editor_relation.php:518 admin/views/editor_relation.php:594 admin/views/editor_relation.php:687 admin/views/editor_relation.php:821 admin/views/editor_relation.php:896 admin/views/editor_relation.php:993 admin/views/editor_relation.php:1406 admin/views/editor_relation.php:1439 admin/views/editor_relation.php:1458 admin/views/editor_relation.php:1477 admin/views/editor_sources.php:174 admin/views/editor_sources.php:330 admin/views/partial/editor_addresses.php:169 include/EditorEvent.php:1128 include/ShowSourcePDF.php:82 views/address.php:27 views/list.php:262 views/list.php:282 views/list.php:352 views/list.php:359 views/list.php:689 views/list.php:727 views/source.php:56 views/source.php:126 views/sources.php:89
-msgid "Place"
-msgstr "Luogo"
 
 #: admin/views/edit_address.php:144 admin/views/edit_repository.php:172 admin/views/edit_source.php:201 admin/views/editor_person.php:743 admin/views/editor_person.php:841 admin/views/editor_person.php:938 admin/views/editor_person.php:1035 admin/views/editor_person.php:1112 admin/views/editor_person.php:1244 admin/views/editor_person.php:1389 admin/views/editor_person.php:1465 admin/views/editor_person.php:1654 admin/views/editor_person.php:1713 admin/views/editor_relation.php:521 admin/views/editor_relation.php:597 admin/views/editor_relation.php:690 admin/views/editor_relation.php:824 admin/views/editor_relation.php:899 admin/views/editor_relation.php:996 admin/views/editor_relation.php:1409 admin/views/editor_relation.php:1442 admin/views/editor_relation.php:1461 admin/views/editor_relation.php:1480 admin/views/editor_sources.php:176 admin/views/partial/editor_addresses.php:172 include/EditorEvent.php:1131 views/list.php:103 views/list_places_families.php:92
 msgid "Start typing to search for a place."
@@ -1124,7 +1168,7 @@ msgstr "Telefono"
 msgid "Source"
 msgstr "Provenienza"
 
-#: admin/views/edit_address.php:208 admin/views/editor.php:997 views/maps.php:214 views/maps.php:487 views/maps.php:498
+#: admin/views/edit_address.php:208 admin/views/edit_rename_place.php:400 admin/views/editor.php:997 views/maps.php:214 views/maps.php:487 views/maps.php:498
 msgid "Close"
 msgstr "Chiudere"
 
@@ -1136,11 +1180,11 @@ msgstr "Testo"
 msgid "Add"
 msgstr "Aggiungi"
 
-#: admin/views/edit_address.php:276 admin/views/edit_address.php:279 admin/views/edit_cms_pages.php:157 admin/views/edit_cms_pages.php:216 admin/views/edit_rename_place.php:76 admin/views/edit_repository.php:227 admin/views/edit_repository.php:230 admin/views/edit_source.php:348 admin/views/edit_source.php:350 admin/views/editor_person.php:396 admin/views/editor_person.php:1875 admin/views/editor_relation.php:405 admin/views/editor_relation.php:1194 admin/views/editor_sources.php:39 admin/views/index_admin.php:141 admin/views/language_editor.php:260 admin/views/maps_worldmap.php:103 admin/views/maps_worldmap.php:119 admin/views/prefix_editor.php:25 admin/views/tree_merge_settings.php:98
+#: admin/views/edit_address.php:276 admin/views/edit_address.php:279 admin/views/edit_cms_pages.php:157 admin/views/edit_cms_pages.php:216 admin/views/edit_rename_place.php:195 admin/views/edit_repository.php:227 admin/views/edit_repository.php:230 admin/views/edit_source.php:348 admin/views/edit_source.php:350 admin/views/editor_person.php:396 admin/views/editor_person.php:1875 admin/views/editor_relation.php:405 admin/views/editor_relation.php:1194 admin/views/editor_sources.php:39 admin/views/index_admin.php:141 admin/views/language_editor.php:260 admin/views/maps_worldmap.php:103 admin/views/maps_worldmap.php:119 admin/views/prefix_editor.php:25 admin/views/tree_merge_settings.php:98
 msgid "Save"
 msgstr "Salva"
 
-#: admin/views/edit_address.php:281 admin/views/edit_repository.php:232 admin/views/edit_source.php:351
+#: admin/views/edit_address.php:281 admin/views/edit_rename_place.php:201 admin/views/edit_rename_place.php:360 admin/views/edit_rename_place.php:502 admin/views/edit_repository.php:232 admin/views/edit_source.php:351
 msgid "Delete"
 msgstr "Cancella"
 
@@ -1286,17 +1330,198 @@ msgstr "Indice principale standard"
 msgid "Set per language"
 msgstr "Set per lingua"
 
-#: admin/views/edit_rename_place.php:19 views/help.php:76 views/list.php:602 views/list_places_families.php:210
-msgid "Places"
-msgstr "Luoghi"
+#: admin/views/edit_rename_place.php:30 admin/views/edit_rename_place.php:104
+#, php-format
+#| msgid "places"
+msgid "%d places"
+msgstr "%d luoghi"
 
-#: admin/views/edit_rename_place.php:25
-msgid "Select location"
-msgstr "Seleziona il paese"
+#: admin/views/edit_rename_place.php:33
+#, php-format
+#| msgid "with coordinates"
+msgid "%d with coordinates"
+msgstr "%d con le coordinate"
 
-#: admin/views/edit_rename_place.php:64
-msgid "Change location"
-msgstr "Cambia paese"
+#: admin/views/edit_rename_place.php:36
+#, php-format
+#| msgid "without coordinates"
+msgid "%d without coordinates"
+msgstr "%d senza coordinate"
+
+#: admin/views/edit_rename_place.php:38 admin/views/edit_rename_place.php:100
+msgid "Only not used"
+msgstr "Solo non usato"
+
+#: admin/views/edit_rename_place.php:39
+#, php-format
+#| msgid "not used"
+msgid "%d not used"
+msgstr "%d non usati"
+
+#: admin/views/edit_rename_place.php:51
+#, php-format
+#| msgid "%d of %d locations geocoded successfully."
+msgid "%1$d of %2$d locations geocoded successfully."
+msgstr "%1$d o %2$d Località geocodificate correttamente."
+
+#: admin/views/edit_rename_place.php:58
+#, php-format
+#| msgid "Not found:"
+msgid "Not found: %s"
+msgstr "Non trovato: %s"
+
+#: admin/views/edit_rename_place.php:65
+msgid "The place is deleted."
+msgstr "Il luogo è stato eliminato."
+
+#: admin/views/edit_rename_place.php:67
+msgid "The place is still used and is not deleted."
+msgstr "Il luogo è ancora utilizzato e non è stato eliminato."
+
+#: admin/views/edit_rename_place.php:73
+msgid "Select place"
+msgstr "Seleziona il luogo"
+
+#: admin/views/edit_rename_place.php:94
+msgid "Filter places…"
+msgstr "Filtra i luoghi…"
+
+#: admin/views/edit_rename_place.php:113
+#, php-format
+#| msgid "events"
+msgid "%d events"
+msgstr "%d eventi"
+
+#: admin/views/edit_rename_place.php:114
+#, php-format
+#| msgid "addresses"
+msgid "%d addresses"
+msgstr "%d indirizzi"
+
+#: admin/views/edit_rename_place.php:115
+#, php-format
+#| msgid "sources"
+msgid "%d sources"
+msgstr "%d fonti"
+
+#: admin/views/edit_rename_place.php:116
+#, php-format
+#| msgid "connections"
+msgid "%d connections"
+msgstr "%d connessioni"
+
+#: admin/views/edit_rename_place.php:144 admin/views/maps_locations.php:611
+msgid "Latitude"
+msgstr "Latitudine"
+
+#: admin/views/edit_rename_place.php:156 admin/views/maps_locations.php:620
+msgid "Longitude"
+msgstr "Longitudine"
+
+#: admin/views/edit_rename_place.php:171
+msgid "Geocode from name"
+msgstr "Geocodifica a partire dal nome"
+
+#: admin/views/edit_rename_place.php:175
+msgid "Drag the marker to fine-tune the location — the coordinate fields update automatically. The Geocode button looks up coordinates by name. Click Save to apply all changes."
+msgstr "Trascina l'indicatore per regolare con precisione la posizione: i campi delle coordinate si aggiornano automaticamente. Il pulsante Geocodifica consente di cercare le coordinate a partire da un nome. Fai clic su Salva per applicare tutte le modifiche."
+
+#: admin/views/edit_rename_place.php:183
+msgid "Used by"
+msgstr "Utilizzato da"
+
+#: admin/views/edit_rename_place.php:252
+msgid "Searching…"
+msgstr "Ricerca in corso…"
+
+#: admin/views/edit_rename_place.php:265
+msgid "Found. Check the coordinates on the map, then Save."
+msgstr "Trovato. Controlla le coordinate sulla mappa, quindi salva."
+
+#: admin/views/edit_rename_place.php:268
+msgid "Not found. Try a more specific name or enter coordinates manually."
+msgstr "Not found. Try a more specific name or enter coordinates manually."
+
+#: admin/views/edit_rename_place.php:273
+msgid "Request failed. Enter coordinates manually."
+msgstr "Richiesta non riuscita. Inserire le coordinate manualmente."
+
+#: admin/views/edit_rename_place.php:283
+msgid "Places without coordinates"
+msgstr "Luoghi privi di coordinate"
+
+#: admin/views/edit_rename_place.php:291 admin/views/edit_rename_place.php:469
+msgid "Geocode all missing"
+msgstr "Geocodifica: tutti gli elementi mancanti"
+
+#: admin/views/edit_rename_place.php:297
+#, php-format
+msgid "Estimated time: %s"
+msgstr "Tempo stimato: %s"
+
+#: admin/views/edit_rename_place.php:299 admin/views/edit_rename_place.php:465
+#, php-format
+msgid "%1$d min %2$d sec."
+msgstr "%1$d min %2$d sec."
+
+#: admin/views/edit_rename_place.php:300 admin/views/edit_rename_place.php:466
+#, php-format
+msgid "%d sec."
+msgstr "%d sec."
+
+#: admin/views/edit_rename_place.php:309
+msgid "Click a place name to load it in the editor above. Unused places (no events, no other references) can be deleted."
+msgstr "Fai clic sul nome di un luogo per caricarlo nell'editor qui sopra. I luoghi inutilizzati (privi di eventi o altri riferimenti) possono essere eliminati."
+
+# Language indicator, used for birthday RSS
+#: admin/views/edit_rename_place.php:316 admin/views/editor_person.php:1742 admin/views/editor_person.php:1747 admin/views/editor_relation.php:1121 admin/views/editor_relation.php:1126 include/EditorEvent.php:956 views/list.php:82 views/list.php:83 views/list.php:909
+msgid "Events"
+msgstr "Evento"
+
+#: admin/views/edit_rename_place.php:318 admin/views/edit_rename_place.php:380
+#| msgid "Other uses = shared addresses and source records."
+msgid "Other uses (shared addresses and source records)"
+msgstr "Altri utilizzi (indirizzi condivisi e fonti)"
+
+#: admin/views/edit_rename_place.php:319
+msgid "Other uses"
+msgstr "Altri usi"
+
+#: admin/views/edit_rename_place.php:372
+#, php-format
+#| msgid "Show all"
+msgid "Show all %d"
+msgstr "Mostra tutto %d"
+
+#: admin/views/edit_rename_place.php:383
+msgid "All places have coordinates."
+msgstr "Tutti i luoghi hanno le coordinate."
+
+#: admin/views/edit_rename_place.php:389
+msgid "Map provider and API keys are configured in Editor › World map."
+msgstr "Il fornitore di mappe e le chiavi API si configurano in › Editor › Mappa del mondo."
+
+#: admin/views/edit_rename_place.php:404 admin/views/gedcom_import.php:610 admin/views/maps_locations.php:473
+msgid "Cancel"
+msgstr "Cancella"
+
+#: admin/views/edit_rename_place.php:462
+#, php-format
+#| msgid "ill look up coordinates for %d locations one by one (1 per second). ted time: %s. Continue?"
+msgid "This will look up coordinates for %1$d locations one by one (1 per second). Estimated time: %2$s. Continue?"
+msgstr "Verranno cercate le coordinate delle %1$d località, una per una (1 al secondo). Tempo stimato: %2$s. Continuare?"
+
+#: admin/views/edit_rename_place.php:471
+msgid "Continue"
+msgstr "Continuare"
+
+#: admin/views/edit_rename_place.php:500
+msgid "Delete place"
+msgstr "Elimina luogo"
+
+#: admin/views/edit_rename_place.php:501
+msgid "Delete this place from the database?"
+msgstr "Eliminare questo luogo dal database?"
 
 #: admin/views/edit_repository.php:26
 msgid "A repository can be connected to a source. Edit a source to connect a repository."
@@ -1326,7 +1551,7 @@ msgstr "Numero di repository non valido."
 msgid "Title"
 msgstr "Titolo"
 
-#: admin/views/edit_repository.php:159 admin/views/edit_source.php:191 admin/views/editor_person.php:733 admin/views/editor_person.php:831 admin/views/editor_person.php:929 admin/views/editor_person.php:1026 admin/views/editor_person.php:1102 admin/views/editor_person.php:1234 admin/views/editor_person.php:1379 admin/views/editor_person.php:1455 admin/views/editor_person.php:1645 admin/views/editor_person.php:1704 admin/views/editor_relation.php:511 admin/views/editor_relation.php:587 admin/views/editor_relation.php:680 admin/views/editor_relation.php:814 admin/views/editor_relation.php:889 admin/views/editor_relation.php:986 admin/views/editor_relation.php:1400 admin/views/editor_relation.php:1433 admin/views/editor_relation.php:1452 admin/views/editor_relation.php:1471 admin/views/editor_sources.php:167 admin/views/editor_sources.php:323 admin/views/partial/editor_addresses.php:229 app/Model/TreeIndexModel.php:1025 include/EditorEvent.php:1106 include/ShowSourcePDF.php:47 views/list.php:249 views/list.php:269 views/list.php:670 views/list.php:708 views/source.php:43 views/source.php:122 views/sources.php:72
+#: admin/views/edit_repository.php:159 admin/views/edit_source.php:191 admin/views/editor_person.php:733 admin/views/editor_person.php:831 admin/views/editor_person.php:929 admin/views/editor_person.php:1026 admin/views/editor_person.php:1102 admin/views/editor_person.php:1234 admin/views/editor_person.php:1379 admin/views/editor_person.php:1455 admin/views/editor_person.php:1645 admin/views/editor_person.php:1704 admin/views/editor_relation.php:511 admin/views/editor_relation.php:587 admin/views/editor_relation.php:680 admin/views/editor_relation.php:814 admin/views/editor_relation.php:889 admin/views/editor_relation.php:986 admin/views/editor_relation.php:1400 admin/views/editor_relation.php:1433 admin/views/editor_relation.php:1452 admin/views/editor_relation.php:1471 admin/views/editor_sources.php:167 admin/views/editor_sources.php:323 admin/views/partial/editor_addresses.php:229 app/Model/TreeIndexModel.php:1026 include/EditorEvent.php:1106 include/ShowSourcePDF.php:47 views/list.php:249 views/list.php:269 views/list.php:670 views/list.php:708 views/source.php:43 views/source.php:122 views/sources.php:72
 msgid "Date"
 msgstr "Data"
 
@@ -1434,7 +1659,7 @@ msgstr "Preferiti"
 msgid "Favourites list"
 msgstr "Elenco dei preferiti"
 
-#: admin/views/editor.php:79 admin/views/tree_check.php:65 admin/views/tree_check_changes.php:8 views/help.php:114 views/layout.php:666
+#: admin/views/editor.php:79 admin/views/tree_check.php:65 admin/views/tree_check_changes.php:8 views/help.php:114 views/layout.php:679
 msgid "Latest changes"
 msgstr "Ultime modifiche"
 
@@ -1478,7 +1703,7 @@ msgstr "matrimonio"
 msgid "Married"
 msgstr "Sposato/a"
 
-#: admin/views/editor.php:555 include/MarriageCls.php:162 include/MarriageCls.php:267 include/MarriageCls.php:381 include/MarriageCls.php:408 include/MarriageCls.php:470 include/MarriageCls.php:562 include/MarriageCls.php:681 include/MarriageCls.php:882 include/MarriageCls.php:886 include/MarriageCls.php:894 include/MarriageCls.php:898 include/MarriageCls.php:911 include/MarriageCls.php:915 views/ancestor_report.php:183 views/ancestor_report_pdf.php:192 views/ancestor_report_rtf.php:231 views/descendant_chart.php:406
+#: admin/views/editor.php:555 include/MarriageCls.php:162 include/MarriageCls.php:267 include/MarriageCls.php:381 include/MarriageCls.php:408 include/MarriageCls.php:470 include/MarriageCls.php:562 include/MarriageCls.php:681 include/MarriageCls.php:882 include/MarriageCls.php:886 include/MarriageCls.php:894 include/MarriageCls.php:898 include/MarriageCls.php:911 include/MarriageCls.php:915 views/ancestor_report.php:183 views/ancestor_report_pdf.php:192 views/ancestor_report_rtf.php:231 views/descendant_chart.php:400
 msgid " to: "
 msgstr " con: "
 
@@ -1491,7 +1716,7 @@ msgid "Parents"
 msgstr "Genitori"
 
 # Nomen Nescio: unknown name.
-#: admin/views/editor.php:590 admin/views/editor.php:599 admin/views/editor.php:1155 admin/views/editor.php:1201 admin/views/statistics_families.php:76 admin/views/statistics_families.php:88 include/EditorEvent.php:743 include/EditorEvent.php:752 include/Editor_cls.php:311 include/PersonData.php:1043 include/PersonData.php:1063 include/PersonData.php:1080 include/PersonData.php:1331 include/PersonName.php:499 include/PersonName.php:501 include/PersonName.php:502 include/PersonName.php:503 include/PersonName.php:504 include/PersonNameExtended.php:59 include/PersonNameExtended.php:60 include/PersonNameExtended.php:247 include/PersonNameExtended.php:248 include/PersonNameExtended.php:276 include/PersonNameExtended.php:277 include/PersonNameExtended.php:316 include/PersonNameExtended.php:318 include/PersonNameExtended.php:334 include/PersonNameExtended.php:335 include/PersonNameExtended.php:405 include/PersonNameExtended.php:425 include/Witness.php:221 include/Witness.php:228 views/ancestor_sheet_pdf.php:100 views/ancestor_sheet_pdf.php:207 views/descendant_chart.php:474 views/list.php:1009 views/list_places_families.php:381
+#: admin/views/editor.php:590 admin/views/editor.php:599 admin/views/editor.php:1155 admin/views/editor.php:1201 admin/views/statistics_families.php:76 admin/views/statistics_families.php:88 include/EditorEvent.php:743 include/EditorEvent.php:752 include/Editor_cls.php:311 include/PersonData.php:1043 include/PersonData.php:1063 include/PersonData.php:1080 include/PersonData.php:1331 include/PersonName.php:499 include/PersonName.php:501 include/PersonName.php:502 include/PersonName.php:503 include/PersonName.php:504 include/PersonNameExtended.php:59 include/PersonNameExtended.php:60 include/PersonNameExtended.php:247 include/PersonNameExtended.php:248 include/PersonNameExtended.php:276 include/PersonNameExtended.php:277 include/PersonNameExtended.php:316 include/PersonNameExtended.php:318 include/PersonNameExtended.php:334 include/PersonNameExtended.php:335 include/PersonNameExtended.php:405 include/PersonNameExtended.php:425 include/Witness.php:221 include/Witness.php:228 views/ancestor_sheet_pdf.php:100 views/ancestor_sheet_pdf.php:207 views/descendant_chart.php:468 views/list.php:1009 views/list_places_families.php:381
 msgid "N.N."
 msgstr "N.N."
 
@@ -1512,7 +1737,7 @@ msgstr "Non ci sono genitori."
 msgid "Editing in %s? <b>Always backup your data!</b>"
 msgstr "Modifica con %s? <b>Prima fai sempre il backup dei tuoi dati! </b>"
 
-#: admin/views/editor.php:656 admin/views/menu.php:121
+#: admin/views/editor.php:656 admin/views/menu.php:124
 msgid "Add person"
 msgstr "Aggiungi persona"
 
@@ -1536,7 +1761,7 @@ msgstr "= fare clic per aprire la schermata popup selezionata."
 msgid "= click to open extended editor items."
 msgstr "= fare clic per aprire gli elementi dell'editor esteso."
 
-#: admin/views/editor.php:667 views/layout.php:890 views/list.php:459 views/maps.php:28 views/relations.php:367 views/timeline.php:182
+#: admin/views/editor.php:667 views/layout.php:903 views/list.php:459 views/maps.php:28 views/relations.php:367 views/timeline.php:182
 msgid "Help"
 msgstr "Aiuto"
 
@@ -1725,8 +1950,8 @@ msgid "clergy"
 msgstr "clero"
 
 #: admin/views/editor_person.php:1097 include/EditorEvent.php:46 include/EditorEvent.php:654 include/Witness.php:71
-msgid "godfather"
-msgstr "padrino"
+msgid "godparent"
+msgstr "padrino/madrina"
 
 #: admin/views/editor_person.php:1186 admin/views/editor_person.php:1189 admin/views/editor_person.php:1192 admin/views/editor_person.php:1201 admin/views/editor_person.php:1204 admin/views/editor_person.php:1221 include/PersonData.php:509 include/PersonData.php:512 include/PersonData.php:515 include/PersonData.php:524 include/PersonData.php:527 include/PersonData.php:550 include/PersonData.php:552 include/PersonData.php:560 include/TreeMerge.php:380
 msgid "cause of death"
@@ -1824,11 +2049,11 @@ msgstr "donato alla scienza"
 msgid "Text for person"
 msgstr "Testo per la persona"
 
-#: admin/views/editor_person.php:1550 include/ShowSources.php:88 include/ShowSources.php:207 include/ShowSources.php:340
+#: admin/views/editor_person.php:1550 include/ShowSources.php:83 include/ShowSources.php:203 include/ShowSources.php:281
 msgid "Source for person"
 msgstr "Fonte per la persona"
 
-#: admin/views/editor_person.php:1572 admin/views/editor_person.php:1575 admin/views/editor_person.php:1583 include/ShowSources.php:390 include/ShowSourcesFootnotes.php:73 include/TreeMerge.php:386
+#: admin/views/editor_person.php:1572 admin/views/editor_person.php:1575 admin/views/editor_person.php:1583 include/ShowSources.php:325 include/ShowSourcesFootnotes.php:73 include/TreeMerge.php:386
 msgid "own code"
 msgstr "codice personale"
 
@@ -1847,11 +2072,6 @@ msgstr "Puoi aggiungere le tue icone create per una persona! Aggiungi l'icona ne
 #: admin/views/editor_person.php:1672 admin/views/editor_person.php:1694 admin/views/editor_person.php:1697 admin/views/editor_relation.php:942 admin/views/editor_relation.php:945 include/EditorEvent.php:78 include/EditorEvent.php:902
 msgid "Religion"
 msgstr "Religione"
-
-# Language indicator, used for birthday RSS
-#: admin/views/editor_person.php:1742 admin/views/editor_person.php:1747 admin/views/editor_relation.php:1121 admin/views/editor_relation.php:1126 include/EditorEvent.php:956 views/list.php:82 views/list.php:83 views/list.php:909
-msgid "Events"
-msgstr "Evento"
 
 #: admin/views/editor_person.php:1749 include/EditorEvent.php:68 include/EditorEvent.php:766 include/EditorEvent.php:977
 msgid "Adoption"
@@ -2075,7 +2295,7 @@ msgstr "Scegli i Genitori"
 msgid "Results are limited, use search to find more parents."
 msgstr "I risultati sono limitati, usa la ricerca per trovare più genitori."
 
-#: admin/views/editor_sources.php:286 include/ShowSources.php:239 include/tfpdf/tFPDFextend.php:967
+#: admin/views/editor_sources.php:286 include/ShowSources.php:368 include/tfpdf/tFPDFextend.php:975
 msgid "Source citation"
 msgstr "Citazione della fonte"
 
@@ -2091,7 +2311,7 @@ msgstr "Fonte di ruolo"
 msgid "e.g. Writer, Brother, Sister, Father."
 msgstr "per es. Narratore, Fratello, Sorella, Padre."
 
-#: admin/views/editor_sources.php:301 include/ShowSourcePDF.php:124 include/tfpdf/tFPDFextend.php:1197 views/source.php:77
+#: admin/views/editor_sources.php:301 include/ShowSourcePDF.php:124 include/tfpdf/tFPDFextend.php:1209 views/source.php:77
 msgid "Page"
 msgstr "Pagina"
 
@@ -2159,7 +2379,7 @@ msgstr "Nascondi o mostra alberi genealogici per gruppo di utenti."
 msgid "These are settings PER USER, it's also possible to set these setting PER USER GROUP."
 msgstr "Queste sono le impostazioni PER UTENTE, è anche possibile impostare queste impostazioni PER GRUPPO UTENTE."
 
-#: admin/views/editor_user_settings.php:72 admin/views/groups.php:708 admin/views/maps_locations.php:115 admin/views/notes.php:20 admin/views/trees.php:38 views/help.php:68 views/help.php:72 views/help.php:76 views/help.php:81 views/layout.php:571 views/list.php:423 views/list.php:608 views/statistics.php:17
+#: admin/views/editor_user_settings.php:72 admin/views/groups.php:708 admin/views/maps_locations.php:115 admin/views/notes.php:20 admin/views/trees.php:38 views/help.php:68 views/help.php:72 views/help.php:76 views/help.php:81 views/layout.php:584 views/list.php:423 views/list.php:608 views/statistics.php:17
 msgid "Family tree"
 msgstr "Alberi Genealogici"
 
@@ -2487,7 +2707,7 @@ msgstr "Sì, sostituisci l'albero genealogico esistente: <b> \" %1$s \"</b> con 
 msgid "Add this GEDCOM file to the existing tree"
 msgstr "‎Aggiungi questo file GEDCOM ad un albero esistente‎"
 
-#: admin/views/gedcom_import.php:332 admin/views/gedcom_import.php:335 admin/views/gedcom_import.php:388 admin/views/gedcom_import.php:603 admin/views/gedcom_import.php:1208 admin/views/gedcom_import.php:1335 admin/views/gedcom_import.php:1358
+#: admin/views/gedcom_import.php:332 admin/views/gedcom_import.php:335 admin/views/gedcom_import.php:388 admin/views/gedcom_import.php:603 admin/views/gedcom_import.php:1214 admin/views/gedcom_import.php:1341 admin/views/gedcom_import.php:1364
 msgid "Step"
 msgstr "Passo"
 
@@ -2495,17 +2715,13 @@ msgstr "Passo"
 msgid "STEP 2) Remove old family tree:"
 msgstr "PASSO 2) Rimuovere il vecchio albero genealogico:"
 
-#: admin/views/gedcom_import.php:387 admin/views/gedcom_import.php:725 admin/views/gedcom_import.php:1358
+#: admin/views/gedcom_import.php:387 admin/views/gedcom_import.php:725 admin/views/gedcom_import.php:1364
 msgid "ONLY use in case of a time-out, to continue click:"
 msgstr "Usare solo in caso di un time-out, per continuare fai clic su:"
 
 #: admin/views/gedcom_import.php:514
 msgid "The data in this GEDCOM will be appended to the existing data in this tree!"
 msgstr "I dati in questo GEDCOM saranno aggiunti ai dati esistenti in questo albero!"
-
-#: admin/views/gedcom_import.php:610 admin/views/maps_locations.php:473
-msgid "Cancel"
-msgstr "Cancella"
 
 #: admin/views/gedcom_import.php:701
 msgid ""
@@ -2525,96 +2741,96 @@ msgstr "Ricomincia"
 msgid "Restarts reading of GEDCOM using a controlled time-out."
 msgstr "Riavvia la lettura del GEDCOM utilizzando un time-out controllato."
 
-#: admin/views/gedcom_import.php:803 admin/views/gedcom_import.php:1148 admin/views/gedcom_import.php:1312 admin/views/gedcom_import.php:1551 admin/views/gedcom_import.php:1742 admin/views/gedcom_import.php:1951 admin/views/gedcom_import.php:1996
+#: admin/views/gedcom_import.php:803 admin/views/gedcom_import.php:1154 admin/views/gedcom_import.php:1318 admin/views/gedcom_import.php:1557 admin/views/gedcom_import.php:1749 admin/views/gedcom_import.php:1958 admin/views/gedcom_import.php:2003
 msgid "lines processed"
 msgstr "righe elaborate"
 
-#: admin/views/gedcom_import.php:1101
+#: admin/views/gedcom_import.php:1107
 msgid "GEDCOM file"
 msgstr "File GEDCOM"
 
-#: admin/views/gedcom_import.php:1103
+#: admin/views/gedcom_import.php:1109
 #, php-format
 msgid "this is an <b>%s</b> file"
 msgstr "questo è un file <b>%s</b>"
 
-#: admin/views/gedcom_import.php:1208
+#: admin/views/gedcom_import.php:1214
 msgid "Controlled time-out to continue reading of GEDCOM file, click:"
 msgstr "Timeout controllato per continuare la lettura del file GEDCOM, fare clic su:"
 
-#: admin/views/gedcom_import.php:1209
+#: admin/views/gedcom_import.php:1215
 #, php-format
 msgid "Or wait %s seconds for automatic continuation. Some browsers will give a reload message..."
 msgstr "Oppure aspetta %s secondi per la continuazione automatica. Alcuni browser daranno un messaggio di ricarica della pagina..."
 
-#: admin/views/gedcom_import.php:1234 admin/views/gedcom_import.php:1246
+#: admin/views/gedcom_import.php:1240 admin/views/gedcom_import.php:1252
 msgid "Persons added by GEDCOM import."
 msgstr "Persone aggiunte con importazione GEDCOM."
 
-#: admin/views/gedcom_import.php:1266
+#: admin/views/gedcom_import.php:1272
 #, php-format
 msgid "Reading in the file took: %d seconds"
 msgstr "La lettura nel file ha richiesto:%d secondi"
 
-#: admin/views/gedcom_import.php:1275
+#: admin/views/gedcom_import.php:1281
 msgid "Non-processed items"
 msgstr "Elementi non elaborati"
 
-#: admin/views/gedcom_import.php:1279 admin/views/gedcom_import.php:1280 admin/views/gedcom_import.php:1281 admin/views/gedcom_import.php:1282
+#: admin/views/gedcom_import.php:1285 admin/views/gedcom_import.php:1286 admin/views/gedcom_import.php:1287 admin/views/gedcom_import.php:1288
 msgid "Level"
 msgstr "Livello"
 
-#: admin/views/gedcom_import.php:1301
+#: admin/views/gedcom_import.php:1307
 msgid "All items have been processed!"
 msgstr "Tutti gli articoli sono stati elaborati!"
 
-#: admin/views/gedcom_import.php:1350
+#: admin/views/gedcom_import.php:1356
 msgid "STEP 4) Final database processing:"
 msgstr "PASSO 4) Elaborazione finale del database:"
 
-#: admin/views/gedcom_import.php:1520
+#: admin/views/gedcom_import.php:1526
 msgid "Processing of referenced texts into standard texts..."
 msgstr "Elaborazione di testi di riferimento in testi standard ..."
 
-#: admin/views/gedcom_import.php:1742 admin/views/index_admin.php:551 admin/views/statistics_families.php:41 admin/views/tree_admin.php:89 app/Model/TreeIndexModel.php:309
+#: admin/views/gedcom_import.php:1749 admin/views/index_admin.php:551 admin/views/statistics_families.php:41 admin/views/tree_admin.php:89 app/Model/TreeIndexModel.php:309
 msgid "persons"
 msgstr "persone"
 
-#: admin/views/gedcom_import.php:1951 admin/views/index_admin.php:551 admin/views/statistics_families.php:41 admin/views/tree_admin.php:89 app/Model/TreeIndexModel.php:309
+#: admin/views/gedcom_import.php:1958 admin/views/index_admin.php:551 admin/views/statistics_families.php:41 admin/views/tree_admin.php:89 app/Model/TreeIndexModel.php:309
 msgid "families"
 msgstr "famiglie"
 
-#: admin/views/gedcom_import.php:2015
+#: admin/views/gedcom_import.php:2022
 msgid "Processing texts IN names..."
 msgstr "Elaborazione di testi IN nomi ..."
 
-#: admin/views/gedcom_import.php:2052
+#: admin/views/gedcom_import.php:2059
 msgid "Order children..."
 msgstr "Ordina i figli..."
 
-#: admin/views/gedcom_import.php:2080
+#: admin/views/gedcom_import.php:2087
 msgid "Order families..."
 msgstr "Ordina famiglie ..."
 
-#: admin/views/gedcom_import.php:2270
+#: admin/views/gedcom_import.php:2277
 msgid "Counting persons and families and enter into database..."
 msgstr "Conta le persone e le famiglie che entrano nel database ..."
 
-#: admin/views/gedcom_import.php:2291
+#: admin/views/gedcom_import.php:2298
 #, php-format
 msgid "Processing took: %d seconds"
 msgstr "L'elaborazione ha richiesto: %d secondi"
 
-#: admin/views/gedcom_import.php:2292
+#: admin/views/gedcom_import.php:2299
 msgid "No error messages? In this case the database is ready for use!"
 msgstr "Nessun messaggio di errore? In questo caso il database è pronto per l'uso!"
 
-#: admin/views/gedcom_import.php:2294
+#: admin/views/gedcom_import.php:2301
 #, php-format
 msgid "Ready! Now click %s to watch the family tree"
 msgstr "Pronti! Ora cliccate %s per vedere l'albero genealogico"
 
-#: admin/views/gedcom_import.php:2295
+#: admin/views/gedcom_import.php:2302
 msgid "TIP: Use <a href=\"index.php?page=cal_date\">\"Calculated birth dates\"</a> for a better privacy filter."
 msgstr "SUGGERIMENTO: utilizza <a href=\"index.php?page=cal_date\">\"Date di nascita calcolate \"</a> per un filtro privacy migliore."
 
@@ -3037,7 +3253,7 @@ msgstr "Salva tutte le modifiche"
 msgid "Hide or show family trees per user group."
 msgstr "Nascondere o mostrare alberi genealogici a gruppo di utenti."
 
-#: admin/views/groups.php:702 admin/views/index_admin.php:567 admin/views/menu.php:86 include/PersonPopup.php:144
+#: admin/views/groups.php:702 admin/views/index_admin.php:567 admin/views/menu.php:85 include/PersonPopup.php:144
 msgid "Editor"
 msgstr "Editor"
 
@@ -3053,7 +3269,7 @@ msgstr "Queste impostazioni possono anche essere impostate per utente!"
 msgid "Hide or show photo categories per user group."
 msgstr "Nascondi o mostra le categorie di foto per gruppo di utenti."
 
-#: admin/views/groups.php:799 admin/views/thumbs.php:780
+#: admin/views/groups.php:799 admin/views/thumbs.php:793
 msgid "Category prefix"
 msgstr "Prefisso per la categoria"
 
@@ -3214,11 +3430,11 @@ msgstr "Ultimo backup  del database"
 msgid "Thumbnail libraries and tools"
 msgstr "Librerie e strumenti per le miniature"
 
-#: admin/views/index_admin.php:381 admin/views/thumbs.php:234
+#: admin/views/index_admin.php:381 admin/views/thumbs.php:247
 msgid "Automatically create thumbnails?"
 msgstr "Creare automaticamente le miniature?"
 
-#: admin/views/index_admin.php:382 admin/views/thumbs.php:532
+#: admin/views/index_admin.php:382 admin/views/thumbs.php:545
 msgid "Secure media folder for direct access?"
 msgstr "Proteggere la Cartella multimediale dall'accesso diretto?"
 
@@ -3380,7 +3596,7 @@ msgstr "Sei sicuro? Vuoi cancellare le precedenti impostazioni!"
 msgid "Creating tables:"
 msgstr "Crea tabelle:"
 
-#: admin/views/install.php:189 admin/views/install.php:221 admin/views/install.php:244 admin/views/install.php:379 admin/views/install.php:420 admin/views/install.php:437 admin/views/install.php:459 admin/views/install.php:478 admin/views/install.php:507 admin/views/install.php:525 admin/views/install.php:562 admin/views/install.php:591 admin/views/install.php:659 admin/views/install.php:689 admin/views/install.php:726 admin/views/install.php:754 admin/views/install.php:788 admin/views/install.php:818 admin/views/install.php:856 admin/views/install.php:879 admin/views/install.php:913 admin/views/install.php:946
+#: admin/views/install.php:189 admin/views/install.php:221 admin/views/install.php:244 admin/views/install.php:379 admin/views/install.php:420 admin/views/install.php:437 admin/views/install.php:459 admin/views/install.php:478 admin/views/install.php:507 admin/views/install.php:525 admin/views/install.php:562 admin/views/install.php:591 admin/views/install.php:659 admin/views/install.php:689 admin/views/install.php:726 admin/views/install.php:754 admin/views/install.php:788 admin/views/install.php:818 admin/views/install.php:857 admin/views/install.php:880 admin/views/install.php:914 admin/views/install.php:947
 #, php-format
 msgid "create table: %s."
 msgstr "crea tabella: %s."
@@ -3390,11 +3606,11 @@ msgstr "crea tabella: %s."
 msgid "filling table: %s."
 msgstr "tabella di compilazione %s."
 
-#: admin/views/install.php:978
+#: admin/views/install.php:983
 msgid "No errors above? This means that the database has been processed!"
 msgstr "Nessun errore segnalato? Ciò significa che il database è stato elaborato!"
 
-#: admin/views/install.php:979
+#: admin/views/install.php:984
 #, php-format
 msgid "All updates completed, go to: %s"
 msgstr "Tutti gli aggiornamenti completati, vai a:%s"
@@ -3481,7 +3697,7 @@ msgstr "Username o indirizzo e-mail"
 msgid "Two factor authentication (2FA) code if needed"
 msgstr "Codice di autenticazione a due fattori (2FA), se necessario"
 
-#: admin/views/login.php:35 views/help.php:119 views/layout.php:676 views/layout.php:678 views/login.php:16 views/login.php:50
+#: admin/views/login.php:35 views/help.php:119 views/layout.php:689 views/layout.php:691 views/login.php:16 views/login.php:50
 msgid "Login"
 msgstr "Accedi"
 
@@ -3516,7 +3732,7 @@ msgstr "%d località non-indicizzabili."
 msgid "Check how long the indexing may take (approximately)."
 msgstr "Verificare quanto tempo potrebbe richiedere l'indicizzazione (approssimativamente)."
 
-#: admin/views/maps_locations.php:61 app/Model/TreeIndexModel.php:611 views/list.php:159 views/list.php:426
+#: admin/views/maps_locations.php:61 app/Model/TreeIndexModel.php:612 views/list.php:159 views/list.php:426
 msgid "All family trees"
 msgstr "Tutti gli alberi genealogici"
 
@@ -3593,14 +3809,6 @@ msgstr "i luoghi sono stati riconosciuti da geocoding e sono stati salvati nel d
 #: admin/views/maps_locations.php:508
 msgid "Location already exists. Updated latitude/longitude"
 msgstr "La località esiste già. Latitudine/longitudine aggiornate"
-
-#: admin/views/maps_locations.php:611
-msgid "Latitude"
-msgstr "Latitudine"
-
-#: admin/views/maps_locations.php:620
-msgid "Longitude"
-msgstr "Longitudine"
 
 #: admin/views/maps_locations.php:627
 msgid "You can also drag the marker."
@@ -3703,7 +3911,7 @@ msgstr "Per usare OpenStreetMap è necessario geolocalizzare tutte le località.
 msgid "API key"
 msgstr "API key"
 
-#: admin/views/menu.php:34 views/help.php:64 views/layout.php:541
+#: admin/views/menu.php:34 views/help.php:64 views/layout.php:554
 msgid "Home"
 msgstr "Home"
 
@@ -3711,15 +3919,15 @@ msgstr "Home"
 msgid "Website"
 msgstr "Sito web"
 
-#: admin/views/menu.php:42 views/layout.php:703
+#: admin/views/menu.php:42 views/layout.php:716
 msgid "Logoff"
 msgstr "Esci"
 
-#: admin/views/menu.php:51 views/layout.php:691
+#: admin/views/menu.php:51 views/layout.php:704
 msgid "Control"
 msgstr "Controllo"
 
-#: admin/views/menu.php:128
+#: admin/views/menu.php:131
 msgid "Open Sidebar"
 msgstr "Apri la barra laterale"
 
@@ -3751,7 +3959,7 @@ msgstr "Approvato"
 msgid "Priority"
 msgstr "Priorità"
 
-#: admin/views/partial/editor_addresses.php:11 include/TreeMerge.php:882 views/addresses.php:12 views/layout.php:616
+#: admin/views/partial/editor_addresses.php:11 include/TreeMerge.php:882 views/addresses.php:12 views/layout.php:629
 msgid "Addresses"
 msgstr "Indirizzi"
 
@@ -3851,8 +4059,8 @@ msgstr "Cambia l'Icona Favicon"
 
 #: admin/views/settings.php:109
 #, php-format
-msgid "Upload favicon.ico file. File size max: %1$d kB."
-msgstr "Trasmetti il file favicon.ico. Dimensione max: %1$d kB."
+msgid "Upload favicon (.ico, .svg, .png, .jpg or .jpeg). File size max: %1$d kB."
+msgstr "Carica la favicon (.ico, .svg, .png, .jpg o .jpeg). Dimensione massima del file: %1$d kB."
 
 #: admin/views/settings.php:115
 msgid "Scripts in &lt;head&gt; section for all pages"
@@ -4179,7 +4387,7 @@ msgstr "Ungherese - rapporti e liste: Smith, John"
 msgid "Default timeline file (per language)"
 msgstr "File della timeline di default (per lingua)"
 
-#: admin/views/settings.php:675 admin/views/thumbs.php:816 admin/views/tree_admin.php:22 admin/views/tree_text.php:22
+#: admin/views/settings.php:675 admin/views/thumbs.php:829 admin/views/tree_admin.php:22 admin/views/tree_text.php:22
 msgid "Default"
 msgstr "Predefinito"
 
@@ -4336,7 +4544,7 @@ msgstr "Se la colonna di sinistra non viene utilizzata, la colonna centrale verr
 msgid "Position"
 msgstr "Posizione"
 
-#: admin/views/settings_homepage.php:28 admin/views/statistics_general.php:70 admin/views/tree_check_changes.php:68 admin/views/tree_check_integrity.php:29 app/Model/ChatGenealogyApiModel.php:303 views/stats_persons.php:6 views/stats_tree.php:11
+#: admin/views/settings_homepage.php:28 admin/views/statistics_general.php:70 admin/views/tree_check_changes.php:71 admin/views/tree_check_integrity.php:29 app/Model/ChatGenealogyApiModel.php:303 views/stats_persons.php:6 views/stats_tree.php:11
 msgid "Item"
 msgstr "Voce"
 
@@ -4360,15 +4568,15 @@ msgstr "Centro"
 msgid "Right"
 msgstr "Destra"
 
-#: admin/views/settings_homepage.php:91 admin/views/settings_homepage.php:226 admin/views/statistics_families.php:28 app/Model/TreeIndexModel.php:604
+#: admin/views/settings_homepage.php:91 admin/views/settings_homepage.php:226 admin/views/statistics_families.php:28 app/Model/TreeIndexModel.php:605
 msgid "Select family tree"
 msgstr "Selezionare un Albero Genealogico"
 
-#: admin/views/settings_homepage.php:92 admin/views/settings_homepage.php:227 app/Model/TreeIndexModel.php:259 app/Model/TreeIndexModel.php:605 views/list.php:158 views/list.php:425
+#: admin/views/settings_homepage.php:92 admin/views/settings_homepage.php:227 app/Model/TreeIndexModel.php:259 app/Model/TreeIndexModel.php:606 views/list.php:158 views/list.php:425
 msgid "Selected family tree"
 msgstr "Albero Genealogico scelto"
 
-#: admin/views/settings_homepage.php:94 admin/views/settings_homepage.php:229 app/Model/TreeIndexModel.php:143 views/help.php:72 views/layout.php:583
+#: admin/views/settings_homepage.php:94 admin/views/settings_homepage.php:229 app/Model/TreeIndexModel.php:143 views/help.php:72 views/layout.php:596
 msgid "Names"
 msgstr "Cognomi"
 
@@ -4703,121 +4911,121 @@ msgstr "ffmpeg (supporto film)"
 msgid "GD (images)"
 msgstr "GD (immagini)"
 
-#: admin/views/thumbs.php:227
+#: admin/views/thumbs.php:240
 msgid "No Thumbnail library available"
 msgstr "Nessuna libreria di miniature disponibile"
 
-#: admin/views/thumbs.php:273
+#: admin/views/thumbs.php:286
 msgid "This media directory exists."
 msgstr "Questa directory multimediale esiste."
 
-#: admin/views/thumbs.php:276
+#: admin/views/thumbs.php:289
 msgid "I can't find this directory. Check if it's created."
 msgstr "Non riesco a trovare questa directory. Controlla se è stata creata."
 
-#: admin/views/thumbs.php:285
+#: admin/views/thumbs.php:298
 msgid "This directory is under the document root."
 msgstr "Questa directory si trova sotto la radice del documento."
 
-#: admin/views/thumbs.php:288
+#: admin/views/thumbs.php:301
 msgid "On Apache we can operate both modes (media privacy on and off)."
 msgstr "Su Apache possiamo utilizzare entrambe le modalità (privacy dei media attivata e disattivata)."
 
-#: admin/views/thumbs.php:292
+#: admin/views/thumbs.php:305
 msgid "This directory is outside the document root so media privacy mode is only one working for this directory."
 msgstr "Questa directory si trova all'esterno della radice del documento, pertanto la modalità di privacy multimediale è l'unica disponibile per questa directory."
 
-#: admin/views/thumbs.php:294
+#: admin/views/thumbs.php:307
 msgid "In privacy mode your files will be safe and will be displayed."
 msgstr "In modalità privacy i tuoi file saranno al sicuro e verranno visualizzati."
 
-#: admin/views/thumbs.php:297
+#: admin/views/thumbs.php:310
 msgid "In privacy mode disabled your files will still be safe but will not be displayed at all."
 msgstr "Disattivando la modalità privacy, i tuoi file saranno comunque al sicuro, ma non verranno visualizzati."
 
-#: admin/views/thumbs.php:322
+#: admin/views/thumbs.php:335
 #, php-format
 msgid "Couldn't create \"%s\" in this directory. You will be unable to upload files. Check if directory has write permissions."
 msgstr "Impossibile creare \"%s\" in questa directory. Non sarai in grado di caricare file. Controlla se la directory ha permessi di scrittura."
 
-#: admin/views/thumbs.php:326
+#: admin/views/thumbs.php:339
 #, php-format
 msgid "Created \"%s\" in this directory. Upload to directory is possible."
 msgstr "Creato \"%s\" in questa directory. È possibile caricare nella directory."
 
-#: admin/views/thumbs.php:331
+#: admin/views/thumbs.php:344
 msgid "Checking if we can use .htaccess on Apache compatible servers:"
 msgstr "Verifichiamo se possiamo usare .htaccess sui server compatibili con Apache:"
 
-#: admin/views/thumbs.php:333
+#: admin/views/thumbs.php:346
 msgid "Couldn't create .htaccess in this directory. Check if directory has write permissions."
 msgstr "Impossibile creare .htaccess in questa directory. Controlla se la directory ha permessi di scrittura."
 
-#: admin/views/thumbs.php:336
+#: admin/views/thumbs.php:349
 msgid "Created .htaccess in this directory."
 msgstr "Creato .htaccess in questa directory."
 
-#: admin/views/thumbs.php:343
+#: admin/views/thumbs.php:356
 #, php-format
 msgid "Couldn't read %s which means test .htaccess protects files in this directory."
 msgstr "Impossibile leggere %s, il che significa che il test .htaccess protegge i file in questa directory."
 
-#: admin/views/thumbs.php:348
+#: admin/views/thumbs.php:361
 msgid "Test .htaccess file deleted."
 msgstr "Il file di prova .htaccess è stato eliminato."
 
-#: admin/views/thumbs.php:350
+#: admin/views/thumbs.php:363
 msgid "Couldn't delete htaccess test file."
 msgstr "Impossibile eliminare il file di test htaccess."
 
-#: admin/views/thumbs.php:360
+#: admin/views/thumbs.php:373
 msgid "File .htaccess permanently modified in this directory protecting your files."
 msgstr "Il file .htaccess viene modificato in modo permanente in questa directory, proteggendo i tuoi file."
 
-#: admin/views/thumbs.php:379
+#: admin/views/thumbs.php:392
 #, php-format
 msgid "Couldn't read %s which means this directory is protected from direct access."
 msgstr "Impossibile leggere %s, il che significa che questa directory è protetta dall'accesso diretto."
 
-#: admin/views/thumbs.php:385
+#: admin/views/thumbs.php:398
 #, php-format
 msgid "Test file \"%s\" deleted."
 msgstr "File di prova \"%s\" eliminato."
 
-#: admin/views/thumbs.php:405
+#: admin/views/thumbs.php:418
 #, php-format
 msgid "Directory index for \"%s\" is not publicly accessible or indexing is disabled."
 msgstr "L'indice della directory per \"%s\" non è accessibile al pubblico oppure l'indicizzazione è disabilitata."
 
-#: admin/views/thumbs.php:422
+#: admin/views/thumbs.php:435
 msgid "Checking server:"
 msgstr "Controllo del server:"
 
-#: admin/views/thumbs.php:429
+#: admin/views/thumbs.php:442
 msgid "Apache. Media privacy mode is fully compatible with Apache. It can operate both modes."
 msgstr "Apache. La modalità Media Privacy è completamente compatibile con Apache. Può funzionare con entrambe le modalità."
 
-#: admin/views/thumbs.php:472 admin/views/thumbs.php:475
+#: admin/views/thumbs.php:485 admin/views/thumbs.php:488
 msgid "Check media path:"
 msgstr "Controllare il percorso multimediale:"
 
-#: admin/views/thumbs.php:479
+#: admin/views/thumbs.php:492
 msgid "In use for family trees:"
 msgstr "In uso per gli alberi genealogici:"
 
-#: admin/views/thumbs.php:525
+#: admin/views/thumbs.php:538
 msgid "If You create or change media path for any of your trees You must reenable, redisable this option."
 msgstr "Se si crea o si modifica il percorso multimediale per uno qualsiasi degli alberi, è necessario abilitare o disabilitare questa opzione."
 
-#: admin/views/thumbs.php:544
+#: admin/views/thumbs.php:557
 msgid "If enabled, media files will be served by using an URL, otherwise media files will be served directly."
 msgstr "Se abilitata, i file multimediali verranno forniti tramite un URL, altrimenti verranno forniti direttamente."
 
-#: admin/views/thumbs.php:545
+#: admin/views/thumbs.php:558
 msgid "Only use this option if showing of media is disabled for visitors."
 msgstr "Utilizzare questa opzione solo se la visualizzazione dei contenuti multimediali è disabilitata per i visitatori."
 
-#: admin/views/thumbs.php:558
+#: admin/views/thumbs.php:571
 msgid ""
 "- Creating thumbnails<br>\n"
 "- ATTENTION: it may be necessary to (temporarily) change access to the folder with the pictures (rwxrwxrwx)<br>\n"
@@ -4827,71 +5035,71 @@ msgstr ""
 "- ATTENZIONE: può essere necessario (temporaneamente) cambiare l'accesso alla cartella con le immagini (rwxrwxrwx) <br>\n"
 "- A volte il file php.ini deve essere cambiato leggermente, togliere il ; prima della riga con:"
 
-#: admin/views/thumbs.php:591
+#: admin/views/thumbs.php:604
 msgid "Photos"
 msgstr "Foto"
 
-#: admin/views/thumbs.php:723
+#: admin/views/thumbs.php:736
 msgid "Prefix has to be 2 letters and _"
 msgstr "Il prefisso deve essere di 2 lettere e _"
 
-#: admin/views/thumbs.php:732
+#: admin/views/thumbs.php:745
 msgid "When creating a category you have to give it a name"
 msgstr "Quando crei una categoria devi dargli un nome"
 
-#: admin/views/thumbs.php:749
+#: admin/views/thumbs.php:762
 msgid "A category with this prefix already exists!"
 msgstr "Una categoria con questo prefisso esiste già!"
 
-#: admin/views/thumbs.php:766
+#: admin/views/thumbs.php:779
 msgid "Create categories for your photo albums"
 msgstr "Crea le categorie per i tuoi album fotografici"
 
-#: admin/views/thumbs.php:772
+#: admin/views/thumbs.php:785
 msgid "Here you can create categories for all your photo albums.</li><li><b>A category will not be displayed in the photobook menu unless there is at least one picture for it.</b></li><li>Click \"Default\" to create one default name in all languages. Choose a language from the list to set a specific name for that language.<br><b>TIP:</b> First set an English name as default for all languages, then create specific names for those languages that you know. That way no tabs will display without a name in any language. In any case, setting a default name will not overwrite names for specific languages that you have already set.</li><li>The category prefix has to be made up of two letters and an underscore (like: <b>sp_</b> or <b>ws_</b>).</li><li>Pictures that you want to appear in a specific category have to be named with that prefix like: <b>sp_</b>John Smith.jpg</li><li>Pictures that you want to be displayed in the default photo category don't need a prefix."
 msgstr "Qui puoi creare categorie per tutti i tuoi album fotografici. </li> <li> <b> Una categoria non verrà visualizzata nel menu del fotolibro a meno che non ci sia almeno un'immagine per essa. </b></li><li>  Fare clic su \"Predefinito \" per creare un nome predefinito in tutte le lingue. Scegli una lingua dall'elenco per impostare un nome specifico per quella lingua. <br> <b> SUGGERIMENTO: </b> imposta innanzitutto un nome in Italiano come predefinito per tutte le lingue, quindi crea nomi specifici per quelle lingue che conosci. In questo modo non verranno visualizzate schede senza un nome in nessuna lingua. In ogni caso, l'impostazione di un nome predefinito non sovrascriverà i nomi per lingue specifiche che hai già impostato. </li><li> Il prefisso di categoria deve essere composto da due lettere e un carattere di sottolineatura (come: <b>sp_</b> o <b>ws_</b>). </li><li> Le immagini che si desidera visualizzare in una categoria specifica devono essere denominate con quel prefisso come: <b> sp_</b>Mario Rossi.jpg </li><li> Le immagini che si desidera visualizzare nella categoria foto predefinita non hanno bisogno di un prefisso."
 
-#: admin/views/thumbs.php:773
+#: admin/views/thumbs.php:786
 msgid "A (sub)directory could also be a category. Example: category prefix = ab_, the directory name = ab."
 msgstr "Una (sotto)directory potrebbe anche essere una categoria. Esempio: prefisso della categoria = ab_, nome della directory = ab."
 
-#: admin/views/thumbs.php:781
+#: admin/views/thumbs.php:794
 msgid "Category name"
 msgstr "Nome della categoria"
 
-#: admin/views/thumbs.php:860
+#: admin/views/thumbs.php:873
 msgid "default - without prefix"
 msgstr "predefinito - senza prefisso"
 
-#: admin/views/thumbs.php:867
+#: admin/views/thumbs.php:880
 msgid "Delete Category"
 msgstr "Elimina categoria"
 
-#: admin/views/thumbs.php:873
+#: admin/views/thumbs.php:886
 msgid "Move Up"
 msgstr "Sposta verso l'alto"
 
-#: admin/views/thumbs.php:879
+#: admin/views/thumbs.php:892
 msgid "Move Down"
 msgstr "Sposta verso il basso"
 
-#: admin/views/thumbs.php:919
+#: admin/views/thumbs.php:932
 msgid "Do you really want to delete category:"
 msgstr "Vuoi davvero eliminare la categoria:"
 
-#: admin/views/thumbs.php:926
+#: admin/views/thumbs.php:939
 msgid "Save changes"
 msgstr "Salva le modifiche"
 
-#: admin/views/thumbs.php:968 admin/views/thumbs.php:970
+#: admin/views/thumbs.php:981 admin/views/thumbs.php:983
 msgid "Changed filename:"
 msgstr "Modificato il Nome del file:"
 
-#: admin/views/thumbs.php:968 admin/views/thumbs.php:970
+#: admin/views/thumbs.php:981 admin/views/thumbs.php:983
 msgid "into filename:"
 msgstr "nel nome del file:"
 
-#: admin/views/thumbs.php:1079
+#: admin/views/thumbs.php:1092
 msgid "Change filename"
 msgstr "Modifica il Nome del file"
 
@@ -4987,19 +5195,19 @@ msgstr "Scegli un Editor:"
 msgid "All editors"
 msgstr "Tutti gli editor"
 
-#: admin/views/tree_check_changes.php:51 app/Model/ChatGenealogyApiModel.php:304 views/help.php:68 views/layout.php:578 views/statistics.php:20
+#: admin/views/tree_check_changes.php:51 app/Model/ChatGenealogyApiModel.php:304 views/help.php:68 views/layout.php:591 views/statistics.php:20
 msgid "Persons"
 msgstr "Persone"
 
-#: admin/views/tree_check_changes.php:69 views/latest_changes.php:31
+#: admin/views/tree_check_changes.php:72 views/latest_changes.php:31
 msgid "Changed/ Added"
 msgstr "Modifica/ Inserimento"
 
-#: admin/views/tree_check_changes.php:70 views/latest_changes.php:32
+#: admin/views/tree_check_changes.php:73 views/latest_changes.php:32
 msgid "When changed"
 msgstr "Quando modificato"
 
-#: admin/views/tree_check_changes.php:71 views/latest_changes.php:33
+#: admin/views/tree_check_changes.php:74 views/latest_changes.php:33
 msgid "When added"
 msgstr "Quando inserito"
 
@@ -5792,7 +6000,7 @@ msgstr "Elaborazione in corso..."
 msgid "Database updated!"
 msgstr "Database aggiornato!"
 
-#: admin/views/update.php:228
+#: admin/views/update.php:229
 msgid "All updates completed, click at \"Mainmenu\""
 msgstr "Tutti gli aggiornamenti completati, fare clic su \"Menu Principale\""
 
@@ -5946,7 +6154,7 @@ msgstr "Valore"
 msgid "Latest update"
 msgstr "Ultimo aggiornamento"
 
-#: app/Model/ChatGenealogyApiModel.php:334 app/Model/TreeIndexModel.php:362
+#: app/Model/ChatGenealogyApiModel.php:334 app/Model/TreeIndexModel.php:363
 msgid "Show more statistics"
 msgstr "Mostra altre statistiche"
 
@@ -5993,23 +6201,23 @@ msgid "Found %d children for person(s) matching '%s':"
 msgstr "Trovati %d bambini per persona/e corrispondente/i a  '%s':"
 
 # Birth
-#: app/Model/ChatGenealogyApiModel.php:573 include/AncestorBox.php:75 include/Editor_cls.php:325 include/PersonPopup.php:172 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:116 views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:364 views/list.php:40 views/list.php:851 views/list.php:1038 views/list.php:1054 views/relations.php:172 views/relations.php:300
+#: app/Model/ChatGenealogyApiModel.php:573 include/AncestorBox.php:75 include/Editor_cls.php:325 include/PersonPopup.php:172 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:116 views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:358 views/list.php:40 views/list.php:851 views/list.php:1038 views/list.php:1054 views/relations.php:172 views/relations.php:300
 msgid "*"
 msgstr "*"
 
-#: app/Model/FamilyModel.php:268 views/family_pdf.php:65 views/family_pdf.php:131 views/family_rtf.php:102 views/help.php:26
+#: app/Model/FamilyModel.php:277 views/family_pdf.php:65 views/family_pdf.php:131 views/family_rtf.php:102 views/help.php:26
 msgid "Descendant report"
 msgstr "Relazione dei discendenti"
 
-#: app/Model/FamilyModel.php:280 views/descendant_chart.php:141
+#: app/Model/FamilyModel.php:289 views/descendant_chart.php:141
 msgid "Descendant chart"
 msgstr "Grafico dei discendenti"
 
-#: app/Model/FamilyModel.php:290 include/PersonPopup.php:126
+#: app/Model/FamilyModel.php:299 include/PersonPopup.php:126
 msgid "DNA Charts"
 msgstr "Mappa DNA"
 
-#: app/Model/FamilyModel.php:296 views/help.php:30 views/outline_report_pdf.php:84 views/outline_report_pdf.php:101
+#: app/Model/FamilyModel.php:305 views/help.php:30 views/outline_report_pdf.php:84 views/outline_report_pdf.php:101
 msgid "Outline report"
 msgstr "Schema di Relazione"
 
@@ -6321,43 +6529,43 @@ msgstr "Selezionare un Albero Genealogico"
 msgid "Latest update:"
 msgstr "Ultimo aggiornamento:"
 
-#: app/Model/TreeIndexModel.php:318
+#: app/Model/TreeIndexModel.php:319
 msgid "Owner family tree:"
 msgstr "Proprietà dell'Albero Genealogico: "
 
-#: app/Model/TreeIndexModel.php:353 app/Model/TreeIndexModel.php:355 views/stats_surnames.php:78 views/stats_surnames.php:81
+#: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356 views/stats_surnames.php:78 views/stats_surnames.php:81
 msgid "Surname"
 msgstr "Cognome"
 
-#: app/Model/TreeIndexModel.php:353 app/Model/TreeIndexModel.php:355 views/list_names.php:66 views/list_names.php:69 views/stats_firstnames.php:117 views/stats_firstnames.php:119 views/stats_firstnames.php:121 views/stats_firstnames.php:123 views/stats_surnames.php:79 views/stats_surnames.php:82
+#: app/Model/TreeIndexModel.php:354 app/Model/TreeIndexModel.php:356 views/list_names.php:66 views/list_names.php:69 views/stats_firstnames.php:117 views/stats_firstnames.php:119 views/stats_firstnames.php:121 views/stats_firstnames.php:123 views/stats_surnames.php:79 views/stats_surnames.php:82
 msgid "Total"
 msgstr "Totale"
 
-#: app/Model/TreeIndexModel.php:582 views/list.php:130
+#: app/Model/TreeIndexModel.php:583 views/list.php:130
 msgid "Enter name or part of name"
 msgstr "Inserisci il nome o parte del nome"
 
-#: app/Model/TreeIndexModel.php:584 views/list.php:133
+#: app/Model/TreeIndexModel.php:585 views/list.php:133
 msgid "Enter private name"
 msgstr "Inserisci il nome privato"
 
-#: app/Model/TreeIndexModel.php:598
+#: app/Model/TreeIndexModel.php:599
 msgid "Minimum: 3 characters."
 msgstr "Minimo: 3 caratteri."
 
-#: app/Model/TreeIndexModel.php:617 views/list.php:160 views/list.php:427
+#: app/Model/TreeIndexModel.php:618 views/list.php:160 views/list.php:427
 msgid "All but selected tree"
 msgstr "Tutti tranne l'albero selezionato"
 
-#: app/Model/TreeIndexModel.php:626 views/layout.php:416 views/list.php:170
+#: app/Model/TreeIndexModel.php:627 views/layout.php:428 views/list.php:170
 msgid "Advanced search"
 msgstr "Ricerca avanzata"
 
-#: app/Model/TreeIndexModel.php:922
+#: app/Model/TreeIndexModel.php:923
 msgid "Patronyms"
 msgstr "Patronimico"
 
-#: app/Model/TreeIndexModel.php:1041 app/Model/TreeIndexModel.php:1068 views/anniversary.php:161 views/anniversary.php:332 views/list.php:1117 views/list_places_families.php:242
+#: app/Model/TreeIndexModel.php:1042 app/Model/TreeIndexModel.php:1069 views/anniversary.php:161 views/anniversary.php:332 views/list.php:1117 views/list_places_families.php:242
 msgid " persons are not shown due to privacy settings"
 msgstr " persone non sono visualizzate a causa delle impostazioni di privacy"
 
@@ -6397,27 +6605,27 @@ msgstr "Tutte le persone che morirono qui: "
 msgid "Persons that died here until "
 msgstr "Le persone che morirono qui fino al "
 
-#: include/AncestorBox.php:66 include/AncestorBox.php:68 views/anniversary.php:141 views/anniversary.php:146 views/anniversary.php:311 views/descendant_chart.php:359 views/descendant_chart.php:463
+#: include/AncestorBox.php:66 include/AncestorBox.php:68 views/anniversary.php:141 views/anniversary.php:146 views/anniversary.php:311 views/descendant_chart.php:353 views/descendant_chart.php:457
 msgid " PRIVACY FILTER"
 msgstr " FILTRO PER LA PRIVACY"
 
 # Baptise
-#: include/AncestorBox.php:80 include/Editor_cls.php:328 include/PersonPopup.php:174 views/descendant_chart.php:369 views/list.php:50 views/list.php:859 views/list.php:1035 views/list.php:1051 views/relations.php:169 views/relations.php:297
+#: include/AncestorBox.php:80 include/Editor_cls.php:328 include/PersonPopup.php:174 views/descendant_chart.php:363 views/list.php:50 views/list.php:859 views/list.php:1035 views/list.php:1051 views/relations.php:169 views/relations.php:297
 msgid "~"
 msgstr "~"
 
 # Death sign
-#: include/AncestorBox.php:86 include/Editor_cls.php:334 include/PersonPopup.php:178 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:76 views/descendant_chart.php:375 views/list.php:66 views/list.php:892 views/list.php:1070 views/list.php:1086
+#: include/AncestorBox.php:86 include/Editor_cls.php:334 include/PersonPopup.php:178 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:76 views/descendant_chart.php:369 views/list.php:66 views/list.php:892 views/list.php:1070 views/list.php:1086
 msgid "&#134;"
 msgstr "&#134;"
 
 # Buried
-#: include/AncestorBox.php:91 include/Editor_cls.php:340 include/PersonPopup.php:180 views/descendant_chart.php:380 views/list.php:74 views/list.php:900 views/list.php:1067 views/list.php:1083
+#: include/AncestorBox.php:91 include/Editor_cls.php:340 include/PersonPopup.php:180 views/descendant_chart.php:374 views/list.php:74 views/list.php:900 views/list.php:1067 views/list.php:1083
 msgid "[]"
 msgstr "[]"
 
 # Married
-#: include/AncestorBox.php:106 include/AncestorBox.php:122 include/AncestorBox.php:123 include/AncestorBox.php:157 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:262 views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:392 views/list.php:998 views/list_places_families.php:54 views/list_places_families.php:313 views/list_places_families.php:370 views/list_places_families.php:455 views/list_places_families.php:472
+#: include/AncestorBox.php:106 include/AncestorBox.php:122 include/AncestorBox.php:123 include/AncestorBox.php:157 views/ancestor_sheet.php:84 views/ancestor_sheet_pdf.php:262 views/ancestor_sheet_pdf.php:384 views/descendant_chart.php:386 views/list.php:998 views/list_places_families.php:54 views/list_places_families.php:313 views/list_places_families.php:370 views/list_places_families.php:455 views/list_places_families.php:472
 msgid "X"
 msgstr "X"
 
@@ -6855,19 +7063,23 @@ msgstr "ad esempio Prof., Dr."
 msgid "e.g. Lord of Amsterdam"
 msgstr "ad esempio Conte di Cuccagna"
 
-#: include/EditorEvent.php:1232
+#: include/EditorEvent.php:1246
 msgid "Upload new image"
 msgstr "Carica nuova immagine"
 
-#: include/EditorEvent.php:1241
+#: include/EditorEvent.php:1256
+msgid "Do not resize (not recommended)"
+msgstr "Non modificare le dimensioni (sconsigliato)"
+
+#: include/EditorEvent.php:1262
 msgid "Main media folder"
 msgstr "Cartella multimediale principale"
 
-#: include/EditorEvent.php:1250
+#: include/EditorEvent.php:1271
 msgid "Category"
 msgstr "Categoria"
 
-#: include/EditorEvent.php:1252
+#: include/EditorEvent.php:1273
 msgid "Directory"
 msgstr "Cartella"
 
@@ -7356,7 +7568,7 @@ msgstr "Scheda gruppo di famiglia"
 msgid "Timeline"
 msgstr "Cronologia degli Eventi"
 
-#: include/PersonPopup.php:114 views/help.php:100 views/layout.php:649
+#: include/PersonPopup.php:114 views/help.php:100 views/layout.php:662
 msgid "Relationship calculator"
 msgstr "Calcolo della Parentela"
 
@@ -7364,11 +7576,11 @@ msgstr "Calcolo della Parentela"
 msgid "Hourglass chart"
 msgstr "Grafico a clessidra"
 
-#: include/PersonPopup.php:143 views/layout.php:697
+#: include/PersonPopup.php:143 views/layout.php:710
 msgid "Admin"
 msgstr "Amministratore"
 
-#: include/SelectTree.php:27 views/layout.php:344 views/maps.php:37
+#: include/SelectTree.php:27 views/layout.php:356 views/maps.php:37
 msgid "Select a family tree:"
 msgstr "Seleziona un Albero Genealogico:"
 
@@ -7404,27 +7616,27 @@ msgstr "Non sei autorizzato a vedere questa pagina."
 msgid "Archive"
 msgstr "Archivio"
 
-#: include/ShowSources.php:83 include/ShowSources.php:197 include/ShowSources.php:337
+#: include/ShowSources.php:78 include/ShowSources.php:193 include/ShowSources.php:278
 msgid "Sources for person"
 msgstr "Fonti per la persona"
 
-#: include/ShowSources.php:85 include/ShowSources.php:220 include/ShowSources.php:358
+#: include/ShowSources.php:80 include/ShowSources.php:216 include/ShowSources.php:299
 msgid "Sources for family"
 msgstr "Fonti per la Famiglia"
 
-#: include/ShowSources.php:90 include/ShowSources.php:230 include/ShowSources.php:361
+#: include/ShowSources.php:85 include/ShowSources.php:226 include/ShowSources.php:302
 msgid "Source for family"
 msgstr "Fonte per la famiglia"
 
-#: include/ShowSources.php:125 include/ShowSources.php:233 include/ShowSources.php:317
+#: include/ShowSources.php:121 include/ShowSources.php:229 include/ShowSources.php:258
 msgid "sources"
 msgstr "fonti"
 
-#: include/ShowSources.php:272 include/tfpdf/tFPDFextend.php:1005 views/source.php:350
+#: include/ShowSources.php:401 include/tfpdf/tFPDFextend.php:1013 views/source.php:350
 msgid "role"
 msgstr "ruolo"
 
-#: include/ShowSources.php:282 include/ShowSources.php:291 include/tfpdf/tFPDFextend.php:1018 include/tfpdf/tFPDFextend.php:1031 views/source.php:354
+#: include/ShowSources.php:411 include/ShowSources.php:420 include/tfpdf/tFPDFextend.php:1026 include/tfpdf/tFPDFextend.php:1039 views/source.php:354
 msgid "page"
 msgstr "pagina"
 
@@ -7557,7 +7769,7 @@ msgstr "testimone di matrimonio"
 msgid "marriage witness (religious)"
 msgstr "testimone di matrimonio (religioso)"
 
-#: include/tfpdf/tFPDFextend.php:1193
+#: include/tfpdf/tFPDFextend.php:1205
 #, php-format
 msgid "PDF Created with %s on"
 msgstr "PDF Creato con%s il"
@@ -7682,7 +7894,7 @@ msgstr "Tu"
 msgid "No history yet"
 msgstr "Nessuna cronologia ancora"
 
-#: views/cookies.php:1 views/layout.php:893
+#: views/cookies.php:1 views/layout.php:906
 #, php-format
 msgid "%s cookie information"
 msgstr "%s Informazioni sui cookies"
@@ -7697,11 +7909,11 @@ msgstr "%s utilizza alcuni cookie in modo tale che le impostazioni effettuate po
 msgid "<ul><li>You chose a theme (skin) that is different from the default. The theme you chose will be used next time you visit the %s site.</li><li>You used the star to mark a family as \"favourite\". This family will appear on your favourite list on future visits as well.</li><li>In the photo album you set the number of photos to be displayed at a different number than the default. This number will be used next time you visit.</li></ul></p><p>If you do not want %s to create these cookies, you can just refrain from changing the default values for the above features.</p>"
 msgstr "<ul><li>Hai scelto un tema (skin) diverso da quello predefinito. Il tema che hai scelto verrà utilizzato la prossima volta che visiti il sito %s.</li><li>Hai usato la stella per contrassegnare una famiglia come \"preferita\". Questa famiglia apparirà sul tuo elenco preferito anche nelle visite future. </li><li>Nell'album fotografico puoi impostare il numero di foto da visualizzare con un numero diverso da quello predefinito. Questo numero verrà utilizzato nella tua prossima visita.</li></ul></p><p> Se non desideri che %s crei questi cookie, puoi semplicemente astenervi dal modificare i valori predefiniti per le funzionalità di cui sopra.</p>"
 
-#: views/descendant_chart.php:121 views/hourglass.php:365
+#: views/descendant_chart.php:121 views/hourglass.php:363
 msgid "Right click on the image below and save it as a .png file to your computer.<br>You can then print it over multiple pages with dedicated third-party programs, such as the free: "
 msgstr "Fai clic destro sull'immagine qui sotto e salvarla come file .png sul tuo computer. <br> Puoi quindi stamparlo su più pagine con programmi di terze parti dedicati, come ad esempio il gratuito: "
 
-#: views/descendant_chart.php:122 views/hourglass.php:365
+#: views/descendant_chart.php:122 views/hourglass.php:363
 msgid "If you have a plotter you can use its software to print the image on one large sheet."
 msgstr "Se si dispone di un plotter, è possibile utilizzare il relativo software per stampare l'immagine su un unico foglio di grandi dimensioni."
 
@@ -7753,7 +7965,7 @@ msgstr "Generazioni"
 msgid "Zoom level:"
 msgstr "Livello di zoom:"
 
-#: views/descendant_chart.php:395 views/list.php:996 views/list_places_families.php:368
+#: views/descendant_chart.php:389 views/list.php:996 views/list_places_families.php:368
 msgid "&amp;"
 msgstr "&amp;"
 
@@ -7961,7 +8173,7 @@ msgstr "Se aggiungi questo feed (come viene chiamato) al tuo lettore RSS, sarai 
 msgid "Menu items"
 msgstr "Voci del menu‎"
 
-#: views/help.php:64 views/help.php:146 views/layout.php:574
+#: views/help.php:64 views/help.php:146 views/layout.php:587
 msgid "Family tree index"
 msgstr "Indice degli Alberi genealogici"
 
@@ -7985,7 +8197,7 @@ msgstr "‎(visualizzato solo se attivato dal proprietario del sito)‎"
 msgid "Here you can search by place of birth, baptism, by address, place of death or burial. You can search with the options: \"contains\", \"equals\" and \"starts with\". Here too, you can choose between expanded or concise view. The results will be sorted alphabetically by place name."
 msgstr "Qui è possibile cercare per luogo di nascita, battesimo, per indirizzo, luogo di morte o sepoltura. È possibile cercare con le opzioni: \"contiene\", \"uguale a\" e \"inizia con\". Anche qui, è possibile scegliere tra vista espansa o concisa. I risultati verranno ordinati alfabeticamente in base al nome del luogo."
 
-#: views/help.php:81 views/layout.php:593
+#: views/help.php:81 views/layout.php:606
 msgid "Photobook"
 msgstr "Album di foto"
 
@@ -7993,7 +8205,7 @@ msgstr "Album di foto"
 msgid "Here you will see a display of all photos in the database.<br>Click on a photo for an enlarged version or click on the name to move to the family page of that person."
 msgstr "Qui vedrai una visualizzazione di tutte le foto nel database.‎1<br>Clicca su una foto per una versione ingrandita o fai clic sul nome per passare alla pagina della famiglia di quella persona."
 
-#: views/help.php:86 views/help.php:90 views/help.php:95 views/help.php:100 views/help.php:105 views/help.php:109 views/help.php:114 views/layout.php:637
+#: views/help.php:86 views/help.php:90 views/help.php:95 views/help.php:100 views/help.php:105 views/help.php:109 views/help.php:114 views/layout.php:650
 msgid "Tools"
 msgstr "Strumenti"
 
@@ -8001,7 +8213,7 @@ msgstr "Strumenti"
 msgid "Here you will find a list of all sources used in the genealogical research."
 msgstr "Qui troverete un elenco di tutte le fonti utilizzate nella ricerca genealogica."
 
-#: views/help.php:90 views/layout.php:641
+#: views/help.php:90 views/layout.php:654
 msgid "Anniversary list"
 msgstr "Lista degli anniversari"
 
@@ -8021,7 +8233,7 @@ msgstr "Con il calcolatore di relazioni puoi stabilire rapporti di sangue e/o co
 msgid "This will display a world map relating to the people present in the database, with ability to map by births or deaths."
 msgstr "Questo mostrerà una mappa relativa alle persone presenti nel database, con la possibilità di mappare per nascite o morti."
 
-#: views/help.php:109 views/layout.php:661
+#: views/help.php:109 views/layout.php:674
 msgid "Contact"
 msgstr "Contatti"
 
@@ -8045,7 +8257,7 @@ msgstr "‎Bandiere per la Lingua‎"
 msgid "On the menu bar, to the right of the menu buttons, you will notice several national flags, that allow you to change the display language."
 msgstr "Sulla barra dei menu, a destra dei pulsanti del menu, si noterà diverse bandiere nazionali, che consentono di cambiare la lingua di visualizzazione."
 
-#: views/help.php:129 views/help.php:136 views/layout.php:693 views/user_settings.php:15
+#: views/help.php:129 views/help.php:136 views/layout.php:706 views/user_settings.php:15
 msgid "User settings"
 msgstr "Impostazioni utente"
 
@@ -8082,44 +8294,44 @@ msgstr "Nei campi di ricerca puoi cercare per nome e/o cognome. Puoi anche scegl
 msgid "Recently changed persons and new persons"
 msgstr "‎Persone modificate di recente e nuove persone‎"
 
-#: views/layout.php:401 views/list.php:152
+#: views/layout.php:413 views/list.php:152
 msgid "Minimum:"
 msgstr "Minimo:"
 
-#: views/layout.php:401 views/list.php:152
+#: views/layout.php:413 views/list.php:152
 msgid "characters"
 msgstr "set dei caratteri"
 
-#: views/layout.php:437
+#: views/layout.php:449
 msgid "Favourites list:"
 msgstr "Lista dei preferiti:"
 
-#: views/layout.php:552
+#: views/layout.php:565
 msgid "Information"
 msgstr "Informazioni"
 
-#: views/layout.php:562
+#: views/layout.php:575
 msgid "Chat"
 msgstr "Chat"
 
-#: views/layout.php:588
+#: views/layout.php:601
 msgid "Places (by persons)"
 msgstr "Luoghi (per persone)"
 
-#: views/layout.php:589
+#: views/layout.php:602
 msgid "Places (by families)"
 msgstr "Luoghi (per famiglie)"
 
-#: views/layout.php:682
+#: views/layout.php:695
 msgid "Register"
 msgstr "Registrarsi"
 
-#: views/layout.php:875
+#: views/layout.php:888
 #, php-format
 msgid "This website is created using %s, a freeware genealogical  program"
 msgstr "Questo sito Web è stato creato utilizzando %s, un programma genealogico gratuito"
 
-#: views/layout.php:881
+#: views/layout.php:894
 #, php-format
 msgid "European law: %s cookie information"
 msgstr "Legislazione Europea: Informazioni sui cookies di %s"
@@ -8980,6 +9192,33 @@ msgstr "Selezionare un tema"
 #: views/user_settings.php:119 views/user_settings.php:122
 msgid "Standard-colours"
 msgstr "Colori standard"
+
+#~ msgid "Show only not used places"
+#~ msgstr "Show only not used places"
+
+#~ msgid "min"
+#~ msgstr "min"
+
+#~ msgid "s"
+#~ msgstr "s"
+
+#~ msgid "Shared addresses and source records that mention this place name"
+#~ msgstr "Shared addresses and source records that mention this place name"
+
+#~ msgid "more"
+#~ msgstr "more"
+
+#~ msgid "Rename places"
+#~ msgstr "Rename places"
+
+#~ msgid "Select location"
+#~ msgstr "Select location"
+
+#~ msgid "Change location"
+#~ msgstr "Change location"
+
+#~ msgid "godfather"
+#~ msgstr "godfather"
 
 #~ msgid "source text"
 #~ msgstr "source text"
