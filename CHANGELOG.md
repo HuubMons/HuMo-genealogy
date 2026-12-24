@@ -1,6 +1,6 @@
 # Changelog
 
-## Next version
+## Version 7.2
 
 ### NEW
 
@@ -14,6 +14,7 @@
 - Improved links to PDF pages.
 - Admin: moved page "World map" from Control to Editor menu.
 - New option "Do not resize" added to image upload settings. (#48)
+- Clean up Places editor translation strings, using placeholders instead of sentence fragments.
 
 ### BUGS
 
@@ -30,4 +31,3 @@
 - Fix repeated source details in PDF export when a source is used more than once (#130).
 - Fix foster parents shown as ancestors after Brother's Keeper GEDCOM import (#162).
 - Fix empty maximum visitors setting limiting the website permanently (#140).
-- Clean up Places editor translation strings, using placeholders instead of sentence fragments.
