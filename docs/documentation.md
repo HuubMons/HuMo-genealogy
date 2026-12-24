@@ -37,5 +37,6 @@ title: Documentation
 
 ## Trouble shooting
 - [Trouble shooting](trouble_shooting.md) Solve problems.
+- [Bots and server load](bots.md) What to do about bots overloading your website.
 ## Version history
 - [Version history](version_history.md) All versions since 2005.
