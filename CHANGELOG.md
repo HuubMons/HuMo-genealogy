@@ -7,6 +7,7 @@
 ### IMPROVED
 
 - Outline report: nicer layout with generation blocks.
+- Graphical descendant chart: larger boxes so text fits, spouse name in bold.
 
 ### BUGS
 
