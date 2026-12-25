@@ -116,8 +116,11 @@ $groupDb = $groupresult->fetch(PDO::FETCH_OBJ);
 
         <tr>
             <td><?= __('Administrator'); ?></td>
-            <!-- Administrator and guest group: don't change admin rights for administrator -->
-            <td><input type="checkbox" name="group_admin" class="form-check-input" <?= $groupDb->group_admin != 'n' ? 'checked' : ''; ?> <?= $groupDb->group_id == '1' || $groupDb->group_id == '3' ? 'disabled' : ''; ?>></td>
+            <td>
+                <label><input type="radio" name="group_admin" value="n" class="form-check-input" <?= $groupDb->group_admin == 'n' ? 'checked' : ''; ?> <?= $groupDb->group_id == '1' || $groupDb->group_id == '3' ? 'disabled' : ''; ?>> <?= __('Standard'); ?></label>
+                <label class="ms-3"><input type="radio" name="group_admin" value="e" class="form-check-input" <?= $groupDb->group_admin == 'e' ? 'checked' : ''; ?> <?= $groupDb->group_id == '1' || $groupDb->group_id == '3' ? 'disabled' : ''; ?>> <?= __('Editor'); ?></label>
+                <label class="ms-3"><input type="radio" name="group_admin" value="j" class="form-check-input" <?= $groupDb->group_admin == 'j' ? 'checked' : ''; ?> <?= $groupDb->group_id == '1' || $groupDb->group_id == '3' ? 'disabled' : ''; ?>> <?= __('Administrator'); ?></label>
+            </td>
         </tr>
 
         <tr>
@@ -699,7 +702,7 @@ If possible, try to filter with that'); ?></i>
     ?>
 
     <h2><?= __('Hide or show family trees per user group.'); ?></h2>
-    <?= __('Editor') . ': ' . __('If an .htpasswd file is used: add username in .htpasswd file.'); ?><br>
+    <?= __('Editor') . ': ' . __('Editor users log in with username and password and can only use the editor pages.'); ?><br>
     <?= __('These settings can also be set per user!'); ?>
 
     <table class="table">

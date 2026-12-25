@@ -706,7 +706,7 @@ if ($page == 'family') {
                                 <li><a class="dropdown-item <?= $page === 'settings' ? 'active' : ''; ?>" href="<?= $menu_path_user_settings; ?>"><?= __('User settings'); ?></a></li>
 
                                 <!-- Admin pages -->
-                                <?php if ($user['group_edit_trees'] || $user['group_admin'] == 'j') {; ?>
+                                <?php if ($user['group_edit_trees'] || $user['group_admin'] == 'j' || $user['group_admin'] == 'e') {; ?>
                                     <li><a class="dropdown-item" href="<?= $menu_path_admin; ?>" target="_blank"><?= __('Admin'); ?></a></li>
                                 <?php } ?>
 

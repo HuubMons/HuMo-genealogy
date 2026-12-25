@@ -38,16 +38,14 @@ Load_default_textdomain();
 
 // Start of the namesearch part
 if (isset($_GET['max'])) {
-    $map_max = $_GET['max'];
+    $map_max = (int)$_GET['max'];
 } else {
     // Logically we can never get here because this file is always called with this parameter
     $map_max = date('Y'); //this year
 }
 
 if (isset($_GET['thisplace'])) {
-    $thisplace = urldecode($_GET['thisplace']);     // should be done automatically but it doesn't hurt
-    $thisplace = str_replace("\'", "'", $thisplace);  // in some settings the \ is passed on with the ' while in others not
-    $thisplace = str_replace("'", "''", $thisplace);     // for MySQL single quote has to be written as 2 single quotes: '' in the mysql query
+    $thisplace = urldecode($_GET['thisplace']);
 } else {
     // Logically we can never get here because this file is always called with this parameter
     $thisplace = "NONFOUND";
@@ -67,9 +65,8 @@ function mapbirthplace($place)
         $temparray = explode("@", $_GET['namestring']);
         $namestring = " (";
         foreach ($temparray as $value) {
-            //echo $value.'<br>';
-            //$namestring .=  "pers_lastname = '".$value."' OR ";
-            $namestring .= "CONCAT(pers_lastname,'_',LOWER(SUBSTRING_INDEX(pers_prefix,'_',1))) = '" . $value . "' OR ";
+            $namestring .= "CONCAT(pers_lastname,'_',LOWER(SUBSTRING_INDEX(pers_prefix,'_',1))) = ? OR ";
+            $GLOBALS['name_params'][] = $value;
         }
         $namestring = substr($namestring, 0, -3) . ") AND "; //echo $namestring;
     } else {
@@ -82,7 +79,8 @@ function mapbirthplace($place)
         $desc_arr = $_SESSION['desc_array'];
         $idstring = ' (';
         foreach ($desc_arr as $value) {
-            $idstring .= " pers_gedcomnumber = '" . $value . "' OR ";
+            $idstring .= " pers_gedcomnumber = ? OR ";
+            $GLOBALS['id_params'][] = $value;
         }
         $idstring = substr($idstring, 0, -3) . ') AND ';
     }
@@ -93,13 +91,15 @@ function mapbirthplace($place)
         $anc_arr = $_SESSION['anc_array'];
         $anc_idstring = ' (';
         foreach ($anc_arr as $value) {
-            $anc_idstring .= " pers_gedcomnumber = '" . $value . "' OR ";
+            $anc_idstring .= " pers_gedcomnumber = ? OR ";
+            $GLOBALS['anc_params'][] = $value;
         }
         $anc_idstring = substr($anc_idstring, 0, -3) . ') AND ';
     }
 
     if ($anc_idstring != '') {
         $idstring = $anc_idstring;
+        $GLOBALS['id_params'] = $GLOBALS['anc_params'] ?? [];
     }
 
     $min = 1;
@@ -115,11 +115,14 @@ function mapbirthplace($place)
                     FROM humo_persons p
                     INNER JOIN humo_events e ON e.person_id = p.pers_id
                     INNER JOIN humo_location l ON e.place_id = l.location_id
-                    WHERE p.pers_tree_id = '" . $tree_id . "'
+                    WHERE p.pers_tree_id = ?
                     AND " . $idstring . $namestring . "
-                    (e.event_kind = 'birth' AND l.location_location = '" . $place . "')
+                    (e.event_kind = 'birth' AND l.location_location = ?)
                     ORDER BY wholename";
-                $maplist = $dbh->query($sql);
+                $maplist = $dbh->prepare($sql);
+                $params = array_merge([$tree_id], $GLOBALS['id_params'] ?? [], $GLOBALS['name_params'] ?? [], [$place]);
+                if (strpos($sql, 'date_year < ?') !== false) { $params[] = $map_max; $params[] = $min; }
+                $maplist->execute($params);
             } else {
                 // *** Slider is used ***
             ?>
@@ -128,15 +131,18 @@ function mapbirthplace($place)
                 // TODO use date_year
                 $sql = "SELECT p.*, CONCAT(p.pers_lastname, p.pers_firstname) AS wholename, e.date_year AS pers_birth_date
                     FROM humo_persons p
-                    INNER JOIN humo_events e ON e.event_gedcomnumber = p.pers_gedcomnumber
+                    INNER JOIN humo_events e ON e.person_id = p.pers_id
                     INNER JOIN humo_location l ON e.place_id = l.location_id
-                    WHERE p.pers_tree_id = '" . $tree_id . "'
+                    WHERE p.pers_tree_id = ?
                     AND " . $idstring . $namestring . "
-                    (e.event_kind = 'birth' AND l.location_location = '" . $place . "')
-                    AND (e.date_year < " . $map_max . " AND e.date_year > " . $min . ")
+                    (e.event_kind = 'birth' AND l.location_location = ?)
+                    AND (e.date_year < ? AND e.date_year > ?)
                     ORDER BY wholename";
 
-                $maplist = $dbh->query($sql);
+                $maplist = $dbh->prepare($sql);
+                $params = array_merge([$tree_id], $GLOBALS['id_params'] ?? [], $GLOBALS['name_params'] ?? [], [$place]);
+                if (strpos($sql, 'date_year < ?') !== false) { $params[] = $map_max; $params[] = $min; }
+                $maplist->execute($params);
             }
         } elseif ($_SESSION['type_death'] == 1) {
             if (isset($_GET['all'])) {
@@ -145,26 +151,32 @@ function mapbirthplace($place)
 
                 $sql = "SELECT p.*, CONCAT(p.pers_lastname, p.pers_firstname) AS wholename
                     FROM humo_persons p
-                    INNER JOIN humo_events e ON e.event_gedcomnumber = p.pers_gedcomnumber
+                    INNER JOIN humo_events e ON e.person_id = p.pers_id
                     INNER JOIN humo_location l ON e.place_id = l.location_id
-                    WHERE p.pers_tree_id = '" . $tree_id . "'
+                    WHERE p.pers_tree_id = ?
                     AND " . $idstring . $namestring . "
-                    (e.event_kind = 'death' AND l.location_location = '" . $place . "')
+                    (e.event_kind = 'death' AND l.location_location = ?)
                     ORDER BY wholename";
-                $maplist = $dbh->query($sql);
+                $maplist = $dbh->prepare($sql);
+                $params = array_merge([$tree_id], $GLOBALS['id_params'] ?? [], $GLOBALS['name_params'] ?? [], [$place]);
+                if (strpos($sql, 'date_year < ?') !== false) { $params[] = $map_max; $params[] = $min; }
+                $maplist->execute($params);
             } else {
                 // *** Slider is used ***
                 echo '<b><u>' . __('Persons that died here until ') . $map_max . ':</u></b><br>';
 
                 $sql = "SELECT p.*, CONCAT(p.pers_lastname, p.pers_firstname) AS wholename, e.date_year AS pers_death_date
                     FROM humo_persons p
-                    INNER JOIN humo_events e ON e.event_gedcomnumber = p.pers_gedcomnumber
+                    INNER JOIN humo_events e ON e.person_id = p.pers_id
                     INNER JOIN humo_location l ON e.place_id = l.location_id
-                    WHERE p.pers_tree_id = '" . $tree_id . "' AND " . $idstring . $namestring . "
-                    (e.event_kind = 'death' AND l.location_location = '" . $place . "')
-                    AND (e.date_year < " . $map_max . " AND e.date_year > " . $min . ")
+                    WHERE p.pers_tree_id = ? AND " . $idstring . $namestring . "
+                    (e.event_kind = 'death' AND l.location_location = ?)
+                    AND (e.date_year < ? AND e.date_year > ?)
                     ORDER BY wholename";
-                $maplist = $dbh->query($sql);
+                $maplist = $dbh->prepare($sql);
+                $params = array_merge([$tree_id], $GLOBALS['id_params'] ?? [], $GLOBALS['name_params'] ?? [], [$place]);
+                if (strpos($sql, 'date_year < ?') !== false) { $params[] = $map_max; $params[] = $min; }
+                $maplist->execute($params);
             }
         }
         //echo 'TEST: '.$sql;

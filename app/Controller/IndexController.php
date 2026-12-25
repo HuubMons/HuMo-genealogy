@@ -119,6 +119,12 @@ class IndexController
             $sendVisitorLimitMail('Website temporarily limited due to too many active users');
         }
 
+        // *** An admin always sees the full website, also when the
+        //     website is limited because of too many visitors. ***
+        if (!empty($user['group_admin']) && $user['group_admin'] == 'j') {
+            $index['website_limited'] = 'n';
+        }
+
         // *** Check for temporarily closed website status ***
         $close_website = false;
 

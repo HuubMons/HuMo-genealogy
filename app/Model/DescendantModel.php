@@ -649,8 +649,8 @@ class DescendantModel extends FamilyModel
             // if vertical
             if ($size == 50) {
                 // full size box with name and details
-                $this->hsize = 150;
-                $this->vsize = 75;
+                $this->hsize = 170;
+                $this->vsize = 110;
                 $this->vdist = 80;
             } elseif ($size == 45) {
                 // smaller box with name + popup
@@ -744,11 +744,11 @@ class DescendantModel extends FamilyModel
             // horizontal
             if ($size == 50) {
                 // full size box with name and details
-                $this->hsize = 150;
+                $this->hsize = 170;
                 if ($this->hourglass === true) {
-                    $this->hsize = 170;
+                    $this->hsize = 190;
                 }
-                $this->vsize = 75;
+                $this->vsize = 110;
                 $this->hdist = 60;
                 if ($this->hourglass === true) {
                     $this->hdist = 30;

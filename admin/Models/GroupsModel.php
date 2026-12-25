@@ -55,8 +55,14 @@ class GroupsModel extends AdminBaseModel
             }
 
             $group_admin = 'n';
-            if (isset($_POST["group_admin"]) || $this->group_id == 1) {
+            if (isset($_POST["group_admin"]) && in_array($_POST["group_admin"], ['n', 'e', 'j'], true)) {
+                $group_admin = $_POST["group_admin"];
+            }
+            if ($this->group_id == 1) {
                 $group_admin = 'j';
+            }
+            if ($this->group_id == 3) {
+                $group_admin = 'n';
             }
             //$group_editor='n';
             //if (isset($_POST["group_editor"])){

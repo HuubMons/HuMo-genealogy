@@ -402,7 +402,7 @@ for ($w = 0; $w < count($genarray); $w++) {
                                         // *** Don't show 'to: ' for relations.
                                         $replacement_text .= ' ';
                                     }
-                                    $replacement_text .= '<i>' . $htmlEscaper->escHtmlDecoded($genarray[$w]["sps"]) . '</i>';
+                                    $replacement_text .= '<strong>' . $htmlEscaper->escHtmlDecoded($genarray[$w]["sps"]) . '</strong>';
                                 }
                                 //}
                             }
