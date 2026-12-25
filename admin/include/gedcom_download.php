@@ -1,17 +1,22 @@
 <?php
-// *** Safety line ***
-//if (!defined('ADMIN_PAGE')){
-//  exit;
-//}
 
-//echo '<H1 align=center>'.__('GEDCOM file export').'</H1>';
+// *** Only download a GEDCOM file (.ged) from the gedcom folder. ***
+//     The file name comes from POST, so do not trust the path:
+//     use only the file name itself and check the extension.
+$file_name = basename($_POST['file_name'] ?? '');
+$extension = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
 
-if (isset($_POST['file_name']) && file_exists('../' . $_POST['file_name'])) {
-    //$file = "http://example.com/go.exe"; 
-    header("Content-Description: File Transfer");
-    header("Content-Type: application/octet-stream");
-    //header("Content-Disposition: attachment; filename=\"$myFile\"");
-    //header("Content-Disposition: attachment; filename=\"gedcom.ged\"");
-    header("Content-Disposition: attachment; filename=\"" . $_POST['file_name_short'] . "\"");
-    readfile('../' . $_POST['file_name']);
+if ($file_name !== '' && $extension === 'ged') {
+    // *** Same folders as GedcomExportModel::get_path() ***
+    $folders = ['../gedcom_files/', '../../gedcom-bestanden/', '../../../gedcom-bestanden/'];
+    foreach ($folders as $folder) {
+        $file = $folder . $file_name;
+        if (is_file($file)) {
+            header("Content-Description: File Transfer");
+            header("Content-Type: application/octet-stream");
+            header("Content-Disposition: attachment; filename=\"" . $file_name . "\"");
+            readfile($file);
+            break;
+        }
+    }
 }
