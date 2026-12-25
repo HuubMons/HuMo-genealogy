@@ -392,11 +392,10 @@ div.ancestorName {
     font-family: "Arial";
     position: absolute;
     border: 1px solid #AAA;
-    padding: 6px 8px;
-    line-height: 15px;
+    padding-left: 2px;
+    line-height: 12px;
     border-radius: 10px;
     box-shadow: 3px 3px 6px #bbb;
-    box-sizing: border-box;
 }
 
 /* Background color in graphical reports for man and woman */
