@@ -5,6 +5,39 @@ title: Version history
 
 # Version history
 
+## Version 7.2.1 (25-12-2026)
+
+### INSTALL
+
+- We advise to use PHP version 8.0 - 8.4 (we tested in PHP version 8.4.27).
+- Use the automatically update method in HuMo-genealogy or go to download page, for manual update: https://github.com/HuubMons/HuMo-genealogy
+- Install or update HuMo-genealogy:
+* If your website is important, please test an update in a seperate environment (using a seperate database).
+* First backup your database.
+1) Go to admin page.
+2) Install new HuMo-genealogy version.
+3) Click the link "Main menu". A message will be shown if there is a database update.
+
+### LANGUAGES
+
+- Updated language files from: https://www.transifex.com/organization/humo-gen Thanks to all translators!
+
+### NEW
+
+- User groups: Standard, Editor or Administrator option. Editor users log in with username and password, htaccess login is removed.
+
+### IMPROVED
+
+- Outline report: nicer layout with generation blocks.
+- Graphical descendant chart: larger boxes so text fits, spouse name in bold.
+
+### BUGS
+
+- Do not trust visitor IP headers that can be faked (HTTP_CLIENT_IP, HTTP_X_FORWARDED_FOR); use Cloudflare header or remote address.
+- Admin always sees the full website, also when the website is limited because of too many visitors (#164).
+- GEDCOM download: only .ged files from the gedcom folder can be downloaded, no other files.
+- Security fixes, thanks to @Snyatxerr for reporting.
+
 ## Version 7.2 (24-12-2026)
 
 ### INSTALL
