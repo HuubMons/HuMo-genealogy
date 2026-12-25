@@ -686,16 +686,22 @@ td.extended_woman {
 /* Items for outline report */
 .outline-tree {
     list-style: none;
-    padding-left: 2em;
+    padding-left: 1.5em;
+    border-left: 3px solid #dee2e6;
+    margin-left: 0.5em;
 }
 
 .generation {
-    margin-bottom: 0.5em;
+    margin-bottom: 0.75em;
+    padding: 0.5em 0.75em;
+    background: #f8f9fa;
+    border-radius: 0 0.5em 0.5em 0;
 }
 
 .generation-number {
     font-weight: bold;
     font-size: 120%;
+    margin-right: 0.5em;
 }
 
 /* End of items outline report */

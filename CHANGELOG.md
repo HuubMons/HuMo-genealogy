@@ -6,6 +6,8 @@
 
 ### IMPROVED
 
+- Outline report: nicer layout with generation blocks.
+
 ### BUGS
 
 - Do not trust visitor IP headers that can be faked (HTTP_CLIENT_IP, HTTP_X_FORWARDED_FOR); use Cloudflare header or remote address.
