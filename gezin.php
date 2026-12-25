@@ -34,7 +34,13 @@
     }
     ?>
 
+    <?php
+    $url = 'family.php?database=' . urlencode($database) . '&id=' . urlencode($id);
+    if ($main_person != '') {
+        $url .= '&main_person=' . urlencode($main_person);
+    }
+    ?>
     <script>
-        window.location = "family.php?database=<?= $database; ?>&id=<?= $id; ?><?= $main_person != '' ? '&main_person=' . $main_person : ''; ?>";
+        window.location = <?= json_encode($url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     </script>
 </head>

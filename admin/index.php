@@ -207,7 +207,7 @@ if (isset($_POST["username"]) && isset($_POST["password"])) {
             }
         }
 
-        if ($groepDb->group_admin != 'j' && $group_edit_trees == '') {
+        if ($groepDb->group_admin != 'j' && $groepDb->group_admin != 'e' && $group_edit_trees == '') {
             // *** User is not an administrator or editor ***
             echo __('Access to admin pages is not allowed.');
             exit;
@@ -270,41 +270,7 @@ if (isset($_POST["username"]) && isset($_POST["password"])) {
 $group_administrator = '';
 $group_edit_trees = '';
 if (isset($database_check) && $database_check) {
-    // TODO: htaccess login will be removed in a future version.
-    if (isset($_SERVER["PHP_AUTH_USER"])) {
-        // *** Logged in using .htacess ***
-
-        // *** Standard group permissions ***
-        $group_administrator = 'j';
-        $group_edit_trees = '';
-
-        // *** If .htaccess is used, check usergroup for admin rights ***
-        $query = "SELECT * FROM humo_users LEFT JOIN humo_groups
-            ON humo_users.user_group_id = humo_groups.group_id
-            WHERE humo_users.user_name = :username";
-        $stmt = $dbh->prepare($query);
-        $stmt->bindValue(':username', $_SERVER["PHP_AUTH_USER"], PDO::PARAM_STR);
-        $stmt->execute();
-        $result = $stmt;
-        if ($result->rowCount() > 0) {
-            $resultDb = $result->fetch(PDO::FETCH_OBJ);
-            $group_administrator = $resultDb->group_admin;
-
-            // *** Check if user is a editor, GROUP SETTINGS ***
-            $group_edit_trees = '';
-            if (isset($resultDb->group_edit_trees)) {
-                $group_edit_trees = $resultDb->group_edit_trees;
-            }
-            // *** Edit family trees [USER SETTING] ***
-            if (isset($resultDb->user_edit_trees) && $resultDb->user_edit_trees) {
-                if ($group_edit_trees) {
-                    $group_edit_trees .= ';' . $resultDb->user_edit_trees;
-                } else {
-                    $group_edit_trees = $resultDb->user_edit_trees;
-                }
-            }
-        }
-    } elseif ($page === 'update') {
+    if ($page === 'update') {
         // *** No log in, update procedure (group table will be changed) ***
     } else {
         // *** Logged in using PHP-MySQL ***
@@ -329,14 +295,13 @@ if (isset($database_check) && $database_check) {
 
                     // *** Check if user is an administrator ***
                     $group_administrator = $groepDb->group_admin;
-                    if ($group_administrator != 'j') {
+                    if ($group_administrator != 'j' && $group_administrator != 'e') {
                         $page = 'login';
                     }
 
                     // *** Edit family trees [GROUP SETTING] ***
                     if (isset($groepDb->group_edit_trees)) {
                         $group_edit_trees = $groepDb->group_edit_trees;
-                        $page = '';
                     }
                     // *** Edit family trees [USER SETTING] ***
                     $user_result2 = $dbh->prepare("SELECT * FROM humo_users WHERE user_id = :user_id");
@@ -658,6 +623,14 @@ if ($popup == false) {
         <?php
         // *** Show menu ***
         include_once(__DIR__ . '/views/menu.php');
+
+        // *** Editors may only use editor pages, administrators may use all pages ***
+        if ($group_administrator != 'j' && $page != 'login' && $page != 'update' && $page != '') {
+            $editor_pages = ['index', 'editor', 'editor_sources', 'edit_sources', 'edit_repositories', 'edit_addresses', 'edit_places', 'editor_person_select', 'editor_relation_select', 'editor_media_select', 'editor_user_settings'];
+            if (!in_array($page, $editor_pages, true)) {
+                $page = 'login';
+            }
+        }
 
         if ($popup == false) {
         ?>

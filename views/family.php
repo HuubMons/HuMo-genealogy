@@ -187,16 +187,16 @@ else {
                         }
 
                         $update_sql = "INSERT INTO humo_stat_date SET
-                            stat_easy_id='" . $stat_easy_id . "',
-                            stat_ip_address='" . $index['visitor_ip'] . "',
-                            stat_user_agent='" . $stat_user_agent . "',
-                            stat_tree_id='" . $familyDb->fam_tree_id . "',
-                            stat_gedcom_fam='" . $familyDb->fam_gedcomnumber . "',
-                            stat_gedcom_man='" . $familyDb->partner1_gedcomnumber . "',
-                            stat_gedcom_woman='" . $familyDb->partner2_gedcomnumber . "',
-                            stat_date_stat='" . date("Y-m-d H:i") . "',
-                            stat_date_linux='" . time() . "'";
-                        $dbh->query($update_sql);
+                            stat_easy_id=?,
+                            stat_ip_address=?,
+                            stat_user_agent=?,
+                            stat_tree_id=?,
+                            stat_gedcom_fam=?,
+                            stat_gedcom_man=?,
+                            stat_gedcom_woman=?,
+                            stat_date_stat=?,
+                            stat_date_linux=?";
+                        $dbh->prepare($update_sql)->execute([$stat_easy_id, $index['visitor_ip'], $stat_user_agent, $familyDb->fam_tree_id, $familyDb->fam_gedcomnumber, $familyDb->partner1_gedcomnumber, $familyDb->partner2_gedcomnumber, date("Y-m-d H:i"), time()]);
 
                         // *** June 2023: get country code for statistics ***
                         // *** Check if country code is known for this IP address ***

@@ -175,9 +175,10 @@ class MapsModel extends BaseModel
         if (isset($_GET['anc_persged'])) {
             $chosenperson = $_GET['anc_persged'];
             //also check privacy
-            $myresult = $this->dbh->query("SELECT pers_lastname, pers_firstname, pers_prefix FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_gedcomnumber='" . $chosenperson . "'");
+            $myresult = $this->dbh->prepare("SELECT pers_lastname, pers_firstname, pers_prefix FROM humo_persons WHERE pers_tree_id=? AND pers_gedcomnumber=?");
+            $myresult->execute([$this->tree_id, $chosenperson]);
             $myresultDb = $myresult->fetch(PDO::FETCH_OBJ);
-            $chosenname = $myresultDb->pers_firstname . ' ' . strtolower(str_replace('_', '', $myresultDb->pers_prefix)) . ' ' . $myresultDb->pers_lastname;
+            $chosenname = $myresultDb ? $myresultDb->pers_firstname . ' ' . strtolower(str_replace('_', '', $myresultDb->pers_prefix)) . ' ' . $myresultDb->pers_lastname : '';
             $anc_array = $ancestors->get_ancestors($this->db_functions, $chosenperson);
             $_SESSION['anc_array'] = $anc_array; // for use in namesearch.php
         } else {
@@ -204,12 +205,12 @@ class MapsModel extends BaseModel
         $personName = new PersonName();
 
         $namesearch_string = '';
+        $namesearch_params = [];
         if ($maps['family_names'] != '') {
             $namesearch_string = ' AND (';
             foreach ($maps['family_names'] as $value) {
-                //$namesearch_string .= " pers_lastname = '".$value."' OR ";
-                //$namesearch_string .= " totalname = '".$value."' OR ";
-                $namesearch_string .= "CONCAT(pers_lastname,'_',LOWER(SUBSTRING_INDEX(pers_prefix,'_',1))) = '" . $value . "' OR ";
+                $namesearch_string .= "CONCAT(pers_lastname,'_',LOWER(SUBSTRING_INDEX(pers_prefix,'_',1))) = ? OR ";
+                $namesearch_params[] = $value;
             }
             $namesearch_string = substr($namesearch_string, 0, -3) . ")"; // take off last "OR "
         }
@@ -222,7 +223,7 @@ class MapsModel extends BaseModel
                 WHERE location_lat IS NOT NULL AND pers_tree_id='" . $this->tree_id . "'");
             */
 
-            $person_results = $this->dbh->query(
+            $person_results = $this->dbh->prepare(
                 "SELECT 
                     humo_location.*, 
                     humo_persons.*, 
@@ -238,9 +239,10 @@ class MapsModel extends BaseModel
                 LEFT JOIN humo_location l_birth
                     ON l_birth.location_id = humo_events.place_id
                 WHERE humo_location.location_lat IS NOT NULL
-                    AND humo_persons.pers_tree_id='" . $this->tree_id . "' " . $namesearch_string . "
+                    AND humo_persons.pers_tree_id=? " . $namesearch_string . "
                 ORDER BY humo_location.location_location"
             );
+            $person_results->execute(array_merge([$this->tree_id], $namesearch_params));
         } elseif ($maps['display_death']) {
             /*
             $person_results = $this->dbh->query("SELECT * FROM humo_location LEFT JOIN humo_persons
@@ -249,7 +251,7 @@ class MapsModel extends BaseModel
                 WHERE location_lat IS NOT NULL AND pers_tree_id='" . $this->tree_id . "'");
             */
 
-            $person_results = $this->dbh->query(
+            $person_results = $this->dbh->prepare(
                 "SELECT 
                     humo_location.*, 
                     humo_persons.*, 
@@ -265,9 +267,10 @@ class MapsModel extends BaseModel
                 LEFT JOIN humo_location l_death
                     ON l_death.location_id = humo_events.place_id
                 WHERE humo_location.location_lat IS NOT NULL
-                    AND humo_persons.pers_tree_id='" . $this->tree_id . "' " . $namesearch_string . "
+                    AND humo_persons.pers_tree_id=? " . $namesearch_string . "
                 ORDER BY humo_location.location_location"
             );
+            $person_results->execute(array_merge([$this->tree_id], $namesearch_params));
         }
 
         while ($personDb = $person_results->fetch(PDO::FETCH_OBJ)) {
@@ -510,18 +513,18 @@ class MapsModel extends BaseModel
             }
         } else {
             $namesearch_string = '';
+            $namesearch_params = [];
             if ($maps['family_names'] != '') {
                 $namesearch_string = ' AND (';
                 foreach ($maps['family_names'] as $value) {
-                    //$namesearch_string .= " pers_lastname = '".$value."' OR ";
-                    //$namesearch_string .= " totalname = '".$value."' OR ";
-                    $namesearch_string .= "CONCAT(pers_lastname,'_',LOWER(SUBSTRING_INDEX(pers_prefix,'_',1))) = '" . $value . "' OR ";
+                    $namesearch_string .= "CONCAT(pers_lastname,'_',LOWER(SUBSTRING_INDEX(pers_prefix,'_',1))) = ? OR ";
+                    $namesearch_params[] = $value;
                 }
                 $namesearch_string = substr($namesearch_string, 0, -3) . ")"; // take off last "OR "
             }
 
             if ($_SESSION['type_birth'] == 1) {
-                $person_results = $this->dbh->query(
+                $person_results = $this->dbh->prepare(
                     "SELECT 
                         l_birth.location_location AS pers_birth_place,
                         l_bapt.location_location AS pers_bapt_place,
@@ -540,9 +543,10 @@ class MapsModel extends BaseModel
                         ON l_birth.location_id = e_birth.place_id
                     LEFT JOIN humo_location l_bapt
                         ON l_bapt.location_id = e_bapt.place_id
-                    WHERE p.pers_tree_id='" . $this->tree_id . "'
+                    WHERE p.pers_tree_id=?
                         AND (l_birth.location_location !='' OR (l_birth.location_location ='' AND l_bapt.location_location !='')) " . $namesearch_string
                 );
+                $person_results->execute(array_merge([$this->tree_id], $namesearch_params));
             } elseif ($_SESSION['type_death'] == 1) {
                 /*
                 $person_results = $this->dbh->query("SELECT pers_death_place, pers_death_date, pers_buried_place, pers_buried_date
@@ -550,7 +554,7 @@ class MapsModel extends BaseModel
                     AND (pers_death_place !='' OR (pers_death_place ='' AND pers_buried_place !='')) " . $namesearch_string);
                 */
 
-                $person_results = $this->dbh->query(
+                $person_results = $this->dbh->prepare(
                     "SELECT 
                         l_death.location_location AS pers_death_place,
                         l_burial.location_location AS pers_buried_place,
@@ -569,9 +573,10 @@ class MapsModel extends BaseModel
                         ON l_death.location_id = e_death.place_id
                     LEFT JOIN humo_location l_burial
                         ON l_burial.location_id = e_burial.place_id
-                    WHERE p.pers_tree_id='" . $this->tree_id . "'
+                    WHERE p.pers_tree_id=?
                         AND (l_death.location_location !='' OR (l_death.location_location ='' AND l_burial.location_location !='')) " . $namesearch_string
                 );
+                $person_results->execute(array_merge([$this->tree_id], $namesearch_params));
             }
 
             while ($personDb = $person_results->fetch(PDO::FETCH_OBJ)) {

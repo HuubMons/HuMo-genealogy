@@ -67,7 +67,7 @@ class IndexModel
                             $group_edit_trees = $resultDb->user_edit_trees;
                         }
                     }
-                    if ($groepDb->group_admin != 'j' && $group_edit_trees == '') {
+                    if ($groepDb->group_admin != 'j' && $groepDb->group_admin != 'e' && $group_edit_trees == '') {
                         // *** User is not an administrator or editor ***
                         //echo __('Access to admin pages is not allowed.');
                         //exit;

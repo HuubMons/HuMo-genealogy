@@ -48,10 +48,11 @@ if (isset($_GET['page']) && $_GET['page'] == 'show_media_file' && isset($_GET['m
     }
 
     $qry = "SELECT * FROM humo_events
-        WHERE event_tree_id='" . $tree_id . "' 
-        AND (event_connect_kind='person' OR event_connect_kind='family') 
-        AND event_connect_id NOT LIKE '' AND event_event='" . $original_media_filename . "'";
-    $media_qry = $dbh->query($qry);
+        WHERE event_tree_id=?
+        AND (event_connect_kind='person' OR event_connect_kind='family')
+        AND event_connect_id NOT LIKE '' AND event_event=?";
+    $media_qry = $dbh->prepare($qry);
+    $media_qry->execute([$tree_id, $original_media_filename]);
     $media_qryDb = $media_qry->fetch(PDO::FETCH_OBJ);
 
     $file_allowed = false;
@@ -81,7 +82,8 @@ if (isset($_GET['page']) && $_GET['page'] == 'show_media_file' && isset($_GET['m
             $file_allowed = false;
         }
     } elseif (isset($_SESSION['group_id_admin'])) {
-        $groepsql = $dbh->query("SELECT * FROM humo_groups WHERE group_id='" . $_SESSION['group_id_admin'] . "'");
+        $groepsql = $dbh->prepare("SELECT * FROM humo_groups WHERE group_id=?");
+        $groepsql->execute([$_SESSION['group_id_admin']]);
         $groepDb = $groepsql->fetch(PDO::FETCH_OBJ);
         if ($groepDb->group_admin === 'j') {
             $file_allowed = true;
@@ -97,7 +99,7 @@ if (isset($_GET['page']) && $_GET['page'] == 'show_media_file' && isset($_GET['m
             // We check what content type is file to put header
             $content_type_header = mime_content_type($media_dir . $media_filename);
             header('Content-Type: ' . $content_type_header);
-            header('Content-Disposition: inline; filename="' . $media_filename . '"');
+            header('Content-Disposition: inline; filename="' . basename($media_filename) . '"');
             header('Cache-Control: private, max-age=3600');
             header('Pragma:');
             header('Expires: ' . gmdate('D, d M Y H:i:s \G\M\T', time() + (3600))); // 3600s cache
