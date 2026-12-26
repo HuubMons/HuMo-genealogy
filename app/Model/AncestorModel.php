@@ -42,10 +42,10 @@ class AncestorModel extends FamilyModel
     {
         $partner1 = $familyDb->partner1_gedcomnumber;
         $partner2 = $familyDb->partner2_gedcomnumber;
-        if ($partner1 && !$partner2 && $this->db_functions->(get_person($partner1)->pers_sexe ?? '') == 'F') {
+        if ($partner1 && !$partner2 && ($this->db_functions->get_person($partner1)->pers_sexe ?? '') == 'F') {
             return ['', $partner1];
         }
-        if ($partner2 && !$partner1 && $this->db_functions->(get_person($partner2)->pers_sexe ?? '') == 'M') {
+        if ($partner2 && !$partner1 && ($this->db_functions->get_person($partner2)->pers_sexe ?? '') == 'M') {
             return [$partner2, ''];
         }
         return [$partner1, $partner2];
