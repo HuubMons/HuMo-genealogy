@@ -30,7 +30,7 @@ class geoPlugin
 {
 
     //the geoPlugin server
-    var $host = 'http://www.geoplugin.net/php.gp?ip={IP}&base_currency={CURRENCY}&lang={LANG}';
+    var $host = 'https://www.geoplugin.net/php.gp?ip={IP}&base_currency={CURRENCY}&lang={LANG}';
 
     //the default base currency
     var $currency = 'USD';
@@ -91,7 +91,7 @@ class geoPlugin
         $response = $this->fetch($host);
         //echo $response;
 
-        $data = unserialize($response);
+        $data = unserialize($response, ['allowed_classes' => false]);
 
         //set the geoPlugin vars
         $this->ip = $ip;
@@ -168,11 +168,11 @@ class geoPlugin
             return array(array());
         }
 
-        $host = "http://www.geoplugin.net/extras/nearby.gp?lat=" . $this->latitude . "&long=" . $this->longitude . "&radius={$radius}";
+        $host = "https://www.geoplugin.net/extras/nearby.gp?lat=" . $this->latitude . "&long=" . $this->longitude . "&radius={$radius}";
 
         if (is_numeric($limit))
             $host .= "&limit={$limit}";
 
-        return unserialize($this->fetch($host));
+        return unserialize($this->fetch($host), ['allowed_classes' => false]);
     }
 }
