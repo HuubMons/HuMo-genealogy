@@ -4,7 +4,7 @@
 
 ### NEW
 
-- Ancestor chart: choose number of generations (3 to 8), thanks to Joe Speetjens (#183).
+- Ancestor chart: choose number of generations (3 to 8), thanks to Joe (#183).
 
 ### IMPROVED
 

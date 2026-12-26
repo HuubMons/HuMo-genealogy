@@ -43,9 +43,9 @@ class AncestorModel extends FamilyModel
     {
         // person 01
         $personDb = $this->db_functions->get_person($pers_gedcomnumber);
-        $data["gedcomnumber"][1] = $personDb->pers_gedcomnumber;
-        $parent_relation_id[1] = $personDb->parent_relation_id;
-        $data["sexe"][1] = $personDb->pers_sexe;
+        $data["gedcomnumber"][1] = $personDb->pers_gedcomnumber ?? '';
+        $parent_relation_id[1] = $personDb->parent_relation_id ?? '';
+        $data["sexe"][1] = $personDb->pers_sexe ?? '';
         $parent_array[2] = '';
         $parent_array[3] = '';
 
@@ -70,9 +70,9 @@ class AncestorModel extends FamilyModel
             $data["sexe"][$counter] = '';
             if ($parent_array[$counter]) {
                 $personDb = $this->db_functions->get_person($parent_array[$counter]);
-                $data["gedcomnumber"][$counter] = $personDb->pers_gedcomnumber;
-                $parent_relation_id[$counter] = $personDb->parent_relation_id;
-                $data["sexe"][$counter] = $personDb->pers_sexe;
+                $data["gedcomnumber"][$counter] = $personDb->pers_gedcomnumber ?? '';
+                $parent_relation_id[$counter] = $personDb->parent_relation_id ?? '';
+                $data["sexe"][$counter] = $personDb->pers_sexe ?? '';
             }
 
             $Mcounter = $counter * 2;
