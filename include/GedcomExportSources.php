@@ -55,8 +55,8 @@ class GedcomExportSources extends GedcomExportFunctions
         $source_array = array();
 
         // Find all sources referred to by persons (I233) or families (F233)
-        $qry = $this->dbh->query("SELECT connect_connect_id, connect_source_id FROM humo_connections
-            WHERE connect_tree_id='" . $this->tree_id . "' AND connect_source_id != ''");
+        $qry = $this->dbh->prepare("SELECT connect_connect_id, connect_source_id FROM humo_connections
+            WHERE connect_tree_id=? AND connect_source_id != ''");
         while ($qryDb = $qry->fetch(PDO::FETCH_OBJ)) {
             if (in_array($qryDb->connect_connect_id, $persids) || in_array($qryDb->connect_connect_id, $famsids)) {
                 $source_array[] = $qryDb->connect_source_id;
@@ -64,8 +64,8 @@ class GedcomExportSources extends GedcomExportFunctions
         }
 
         // Find sources referred to by addresses via multi-step procedure
-        $address_connect_qry = $this->dbh->query("SELECT connect_connect_id, connect_item_id
-            FROM humo_connections WHERE connect_tree_id='" . $this->tree_id . "' AND connect_sub_kind LIKE '%_address'");
+        $address_connect_qry = $this->dbh->prepare("SELECT connect_connect_id, connect_item_id
+            FROM humo_connections WHERE connect_tree_id=? AND connect_sub_kind LIKE '%_address'");
         $resi_array = array();
         while ($address_connect_qryDb = $address_connect_qry->fetch(PDO::FETCH_OBJ)) {
             if (in_array($address_connect_qryDb->connect_connect_id, $persids) || in_array($address_connect_qryDb->connect_connect_id, $famsids)) {
@@ -74,8 +74,8 @@ class GedcomExportSources extends GedcomExportFunctions
         }
 
         // Get address IDs from the previously found R numbers
-        $address_address_qry = $this->dbh->query("SELECT address_gedcomnr, address_id FROM humo_addresses
-            WHERE address_tree_id='" . $this->tree_id . "' AND address_gedcomnr !='' ");
+        $address_address_qry = $this->dbh->prepare("SELECT address_gedcomnr, address_id FROM humo_addresses
+            WHERE address_tree_id=? AND address_gedcomnr !='' ");
         $resi_id_array = array();
         while ($address_address_qryDb = $address_address_qry->fetch(PDO::FETCH_OBJ)) {
             if (in_array($address_address_qryDb->address_gedcomnr, $resi_array)) {
@@ -84,8 +84,8 @@ class GedcomExportSources extends GedcomExportFunctions
         }
 
         // Find sources associated with address connections
-        $address_connect2_qry = $this->dbh->query("SELECT connect_connect_id, connect_source_id
-            FROM humo_connections WHERE connect_tree_id='" . $this->tree_id . "' AND connect_sub_kind = 'address_source'");
+        $address_connect2_qry = $this->dbh->prepare("SELECT connect_connect_id, connect_source_id
+            FROM humo_connections WHERE connect_tree_id=? AND connect_sub_kind = 'address_source'");
         while ($address_connect2_qry_qryDb = $address_connect2_qry->fetch(PDO::FETCH_OBJ)) {
             if (in_array($address_connect2_qry_qryDb->connect_connect_id, $resi_id_array)) {
                 $source_array[] = $address_connect2_qry_qryDb->connect_source_id;
@@ -93,8 +93,8 @@ class GedcomExportSources extends GedcomExportFunctions
         }
 
         // Find direct address sources
-        $addressqry = $this->dbh->query("SELECT address_id, address_connect_sub_kind, address_connect_id
-            FROM humo_addresses WHERE address_tree_id='" . $this->tree_id . "'");
+        $addressqry = $this->dbh->prepare("SELECT address_id, address_connect_sub_kind, address_connect_id
+            FROM humo_addresses WHERE address_tree_id=?");
         $source_address_array = array();
         while ($addressqryDb = $addressqry->fetch(PDO::FETCH_OBJ)) {
             if ($addressqryDb->address_connect_sub_kind == 'person' && in_array($addressqryDb->address_connect_id, $persids)) {
@@ -105,8 +105,8 @@ class GedcomExportSources extends GedcomExportFunctions
             }
         }
 
-        $addresssourceqry = $this->dbh->query("SELECT connect_source_id, connect_connect_id
-            FROM humo_connections WHERE connect_tree_id='" . $this->tree_id . "' AND connect_sub_kind LIKE 'address_%'");
+        $addresssourceqry = $this->dbh->prepare("SELECT connect_source_id, connect_connect_id
+            FROM humo_connections WHERE connect_tree_id=? AND connect_sub_kind LIKE 'address_%'");
         while ($addresssourceqryDb = $addresssourceqry->fetch(PDO::FETCH_OBJ)) {
             if (in_array($addresssourceqryDb->connect_connect_id, $source_address_array)) {
                 $source_array[] = $addresssourceqryDb->connect_source_id;
@@ -114,7 +114,8 @@ class GedcomExportSources extends GedcomExportFunctions
         }
 
         // Find sources referred to by events
-        $eventqry = $this->dbh->query("SELECT event_id, event_connect_kind, event_connect_id FROM humo_events");
+        $eventqry = $this->dbh->prepare("SELECT event_id, event_connect_kind, event_connect_id FROM humo_events WHERE event_tree_id=?");
+        $eventqry->execute([$this->tree_id]);
         $source_event_array = array();
         while ($eventqryDb = $eventqry->fetch(PDO::FETCH_OBJ)) {
             if (
@@ -131,8 +132,8 @@ class GedcomExportSources extends GedcomExportFunctions
             }
         }
 
-        $eventsourceqry = $this->dbh->query("SELECT connect_source_id, connect_connect_id
-            FROM humo_connections WHERE connect_tree_id='" . $this->tree_id . "' AND connect_sub_kind LIKE 'event_%'");
+        $eventsourceqry = $this->dbh->prepare("SELECT connect_source_id, connect_connect_id
+            FROM humo_connections WHERE connect_tree_id=? AND connect_sub_kind LIKE 'event_%'");
         while ($eventsourceqryDb = $eventsourceqry->fetch(PDO::FETCH_OBJ)) {
             if (in_array($eventsourceqryDb->connect_connect_id, $source_event_array)) {
                 $source_array[] = $eventsourceqryDb->connect_source_id;
@@ -149,7 +150,8 @@ class GedcomExportSources extends GedcomExportFunctions
 
     private function exportSourceRecords($fh, $export, $gedcom_texts, $source_array): void
     {
-        $source_qry = $this->dbh->query("SELECT * FROM humo_sources WHERE source_tree_id='" . $this->tree_id . "'");
+        $source_qry = $this->dbh->prepare("SELECT * FROM humo_sources WHERE source_tree_id=?");
+        $source_qry->execute([$this->tree_id]);
         while ($sourceDb = $source_qry->fetch(PDO::FETCH_OBJ)) {
             if ($export["part_tree"] == 'part' && !in_array($sourceDb->source_gedcomnr, $source_array)) {
                 continue;
@@ -257,7 +259,8 @@ class GedcomExportSources extends GedcomExportFunctions
 
     private function exportRepositories($fh): void
     {
-        $repo_qry = $this->dbh->query("SELECT * FROM humo_repositories WHERE repo_tree_id='" . $this->tree_id . "' ORDER BY repo_name, repo_place");
+        $repo_qry = $this->dbh->prepare("SELECT * FROM humo_repositories WHERE repo_tree_id=? ORDER BY repo_name, repo_place");
+        $repo_qry->execute([$this->tree_id]);
         while ($repoDb = $repo_qry->fetch(PDO::FETCH_OBJ)) {
             $this->buffer = '0 @' . $repoDb->repo_gedcomnr . "@ REPO\r\n";
 
