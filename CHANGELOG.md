@@ -4,6 +4,8 @@
 
 ### NEW
 
+- Ancestor chart: choose number of generations (3 to 8), thanks to Joe Speetjens (#183).
+
 ### IMPROVED
 
 - Fanchart image: no serialize/unserialize for PNG data.
