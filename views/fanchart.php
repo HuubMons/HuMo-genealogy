@@ -239,9 +239,10 @@ function print_fan_chart($data, $fanw = 840, $fandeg = 270): void
     // *** Border colour ***
     $rgb = '';
     if (empty($rgb)) {
-        $rgb = "#6E6E6E";
+        $rgb = "#FFFFFF";
     }
     $grey = ImageColorAllocate($image, hexdec(substr($rgb, 1, 2)), hexdec(substr($rgb, 3, 2)), hexdec(substr($rgb, 5, 2)));
+    ImageSetThickness($image, 3);
 
     // *** Text colour ***
     $rgb = '';
@@ -253,7 +254,7 @@ function print_fan_chart($data, $fanw = 840, $fandeg = 270): void
     // *** Background colour ***
     $rgb = '';
     if (empty($rgb)) {
-        $rgb = "#EEEEEE";
+        $rgb = "#F8F9FA";
     }
     $bgcolor = ImageColorAllocate($image, hexdec(substr($rgb, 1, 2)), hexdec(substr($rgb, 3, 2)), hexdec(substr($rgb, 5, 2)));
 

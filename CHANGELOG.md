@@ -6,6 +6,7 @@
 
 ### IMPROVED
 
+- Fanchart: white borders between cells.
 - Ancestor sheet: rounded person boxes with spacing.
 - User groups: "Role" label for Standard, Editor or Administrator option.
 
