@@ -155,7 +155,8 @@ class EditorEvent
         if ($event_kind == 'picture' || $event_kind == 'marriage_picture') {
             $picture_array = array();
             // *** Picture list for selecting pictures ***
-            $familyTreeQry = $this->dbh->query("SELECT * FROM humo_trees WHERE tree_id='" . $tree_id . "'");
+            $familyTreeQry = $this->dbh->prepare("SELECT * FROM humo_trees WHERE tree_id=?");
+        $familyTreeQry->execute([$tree_id]);
             $familyTree = $familyTreeQry->fetch(PDO::FETCH_OBJ);
             $tree_pict_path = $familyTree->tree_pict_path;
             if (substr($tree_pict_path, 0, 1) === '|') {
@@ -221,9 +222,9 @@ class EditorEvent
             $qry = "SELECT e.*, l.location_location AS event_place
                 FROM humo_events e
                 LEFT JOIN humo_location l ON e.place_id = l.location_id
-                WHERE e.event_tree_id='" . $tree_id . "'
+                WHERE e.event_tree_id=?
                 AND e.event_connect_kind='person'
-                AND e.event_connect_id='" . $event_connect_id . "'
+                AND e.event_connect_id=?
                 AND e.event_kind NOT IN ('name','NPFX','NSFX','nobility','title','lordship','birth_declaration','ASSO',
                     'death_declaration','profession','religion','picture','witness', 'birth', 'baptism', 'death', 'burial')
                 " . $hebtext . "
@@ -236,47 +237,47 @@ class EditorEvent
             $qry = "SELECT e.*, l.location_location AS event_place
                 FROM humo_events e
                 LEFT JOIN humo_location l ON e.place_id = l.location_id
-                WHERE e.event_tree_id='" . $tree_id . "' 
+                WHERE e.event_tree_id=? 
                 AND e.event_connect_kind='person' 
-                AND e.event_connect_id='" . $event_connect_id . "' 
+                AND e.event_connect_id=? 
                 AND e.event_kind='name' " . $hebclause . "
                 ORDER BY e.event_order";
         } elseif ($event_kind == 'NPFX') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='person' AND event_connect_id='" . $event_connect_id . "' AND event_kind='NPFX' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='person' AND event_connect_id=? AND event_kind='NPFX' ORDER BY event_order";
         } elseif ($event_kind == 'NSFX') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='person' AND event_connect_id='" . $event_connect_id . "' AND event_kind='NSFX' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='person' AND event_connect_id=? AND event_kind='NSFX' ORDER BY event_order";
         } elseif ($event_kind == 'nobility') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='person' AND event_connect_id='" . $event_connect_id . "' AND event_kind='nobility' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='person' AND event_connect_id=? AND event_kind='nobility' ORDER BY event_order";
         } elseif ($event_kind == 'title') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='person' AND event_connect_id='" . $event_connect_id . "' AND event_kind='title' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='person' AND event_connect_id=? AND event_kind='title' ORDER BY event_order";
         } elseif ($event_kind == 'lordship') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='person' AND event_connect_id='" . $event_connect_id . "' AND event_kind='lordship' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='person' AND event_connect_id=? AND event_kind='lordship' ORDER BY event_order";
         } elseif ($event_kind == 'ASSO' && $event_connect_kind == 'CHR') {
             // ADDED oct. 2024
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='CHR' AND event_connect_id='" . $event_connect_id . "' AND event_kind='ASSO' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='CHR' AND event_connect_id=? AND event_kind='ASSO' ORDER BY event_order";
         } elseif ($event_connect_kind == 'birth_declaration') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='birth_declaration' AND event_connect_id='" . $event_connect_id . "' AND event_kind='ASSO' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='birth_declaration' AND event_connect_id=? AND event_kind='ASSO' ORDER BY event_order";
         } elseif ($event_kind == 'ASSO' && $event_connect_kind == 'BURI') {
             // ADDED oct. 2024
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='BURI' AND event_connect_id='" . $event_connect_id . "' AND event_kind='ASSO' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='BURI' AND event_connect_id=? AND event_kind='ASSO' ORDER BY event_order";
         } elseif ($event_connect_kind == 'death_declaration') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='death_declaration' AND event_connect_id='" . $event_connect_id . "' AND event_kind='ASSO' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='death_declaration' AND event_connect_id=? AND event_kind='ASSO' ORDER BY event_order";
         } elseif ($event_kind == 'profession') {
             $qry = "SELECT e.*, l.location_location AS event_place
                 FROM humo_events e
                 LEFT JOIN humo_location l ON e.place_id = l.location_id
-                WHERE e.event_tree_id='" . $tree_id . "' 
+                WHERE e.event_tree_id=? 
                 AND e.event_connect_kind='person' 
-                AND e.event_connect_id='" . $event_connect_id . "' 
+                AND e.event_connect_id=? 
                 AND e.event_kind='profession' 
                 ORDER BY e.event_order";
         } elseif ($event_kind == 'religion') {
             $qry = "SELECT e.*, l.location_location AS event_place
                 FROM humo_events e
                 LEFT JOIN humo_location l ON e.place_id = l.location_id
-                WHERE e.event_tree_id='" . $tree_id . "' 
+                WHERE e.event_tree_id=? 
                 AND e.event_connect_kind='person' 
-                AND e.event_connect_id='" . $event_connect_id . "' 
+                AND e.event_connect_id=? 
                 AND e.event_kind='religion' 
                 ORDER BY e.event_order";
         } elseif ($event_kind == 'picture') {
@@ -286,37 +287,42 @@ class EditorEvent
                 $search_picture = $_POST['searchpic'];
             }
             if ($search_picture != "") {
-                $searchpic = " AND event_event LIKE '%" . $search_picture . "%' ";
+                $searchpic = " AND event_event LIKE ? ";
             }
 
             $qry = "SELECT e.*, l.location_location AS event_place
                 FROM humo_events e
                 LEFT JOIN humo_location l ON e.place_id = l.location_id
-                WHERE e.event_tree_id='" . $tree_id . "' 
+                WHERE e.event_tree_id=? 
                 AND e.event_connect_kind='person' 
-                AND e.event_connect_id='" . $event_connect_id . "' 
+                AND e.event_connect_id=? 
                 AND e.event_kind='picture' " . $searchpic . " 
                 ORDER BY e.event_order";
         } elseif ($event_kind == 'family') {
             $qry = "SELECT e.*, l.location_location AS event_place
                 FROM humo_events e
                 LEFT JOIN humo_location l ON e.place_id = l.location_id
-                WHERE e.event_tree_id='" . $tree_id . "' 
+                WHERE e.event_tree_id=? 
                 AND e.event_connect_kind='family' 
-                AND e.event_connect_id='" . $event_connect_id . "'
+                AND e.event_connect_id=?
                 AND e.event_kind NOT IN ('ASSO', 'picture', 'relation', 'marriage_notice', 'marriage', 'marr_church_notice', 'marr_church', 'divorce')
                 ORDER BY e.event_kind, e.event_order";
         } elseif ($event_connect_kind == 'MARR' && $event_kind == 'ASSO') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='MARR' AND event_connect_id='" . $event_connect_id . "' AND event_kind='ASSO' ORDER BY event_kind, event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='MARR' AND event_connect_id=? AND event_kind='ASSO' ORDER BY event_kind, event_order";
         } elseif ($event_connect_kind == 'MARR_REL' && $event_kind == 'ASSO') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='MARR_REL' AND event_connect_id='" . $event_connect_id . "' AND event_kind='ASSO' ORDER BY event_kind, event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='MARR_REL' AND event_connect_id=? AND event_kind='ASSO' ORDER BY event_kind, event_order";
         } elseif ($event_kind == 'marriage_picture') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='family' AND event_connect_id='" . $event_connect_id . "' AND event_kind='picture' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='family' AND event_connect_id=? AND event_kind='picture' ORDER BY event_order";
         } elseif ($event_kind == 'source_picture') {
-            $qry = "SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "' AND event_connect_kind='source' AND event_connect_id='" . $event_connect_id . "' AND event_kind='picture' ORDER BY event_order";
+            $qry = "SELECT * FROM humo_events WHERE event_tree_id=? AND event_connect_kind='source' AND event_connect_id=? AND event_kind='picture' ORDER BY event_order";
         }
 
-        $data_list_qry = $this->dbh->query($qry);
+        $data_list_qry = $this->dbh->prepare($qry);
+        $qry_params = [$tree_id, $event_connect_id];
+        if (!empty($search_picture)) {
+            $qry_params[] = '%' . $search_picture . '%';
+        }
+        $data_list_qry->execute($qry_params);
 
         $show_event_add = false;
         $count = $data_list_qry->rowCount();
@@ -347,23 +353,25 @@ class EditorEvent
                     // *** Search for all external connected objects by a person or a family ***
                     if ($event_connect_kind == 'person') {
                         $connect_qry = "SELECT * FROM humo_connections
-                            WHERE connect_tree_id='" . $tree_id . "'
-                            AND connect_sub_kind='pers_object' AND connect_connect_id='" . $event_connect_id . "'
+                            WHERE connect_tree_id=?
+                            AND connect_sub_kind='pers_object' AND connect_connect_id=?
                             ORDER BY connect_order";
                     } elseif ($event_connect_kind == 'family') {
                         $connect_qry = "SELECT * FROM humo_connections
-                            WHERE connect_tree_id='" . $tree_id . "'
-                            AND connect_sub_kind='fam_object' AND connect_connect_id='" . $event_connect_id . "'
+                            WHERE connect_tree_id=?
+                            AND connect_sub_kind='fam_object' AND connect_connect_id=?
                             ORDER BY connect_order";
                     }
                     if ($event_connect_kind == 'person' || $event_connect_kind == 'family') {
                         $event_order = 1;
 
-                        $connect_sql = $this->dbh->query($connect_qry);
+                        $connect_sql = $this->dbh->prepare($connect_qry);
+                        $connect_sql->execute([$tree_id, $event_connect_id]);
                         while ($connectDb = $connect_sql->fetch(PDO::FETCH_OBJ)) {
-                            $picture_qry = $this->dbh->query("SELECT * FROM humo_events WHERE event_tree_id='" . $tree_id . "'
-                                AND event_gedcomnr='" . $connectDb->connect_source_id . "' AND event_kind='object'
+                            $picture_qry = $this->dbh->prepare("SELECT * FROM humo_events WHERE event_tree_id=?
+                                AND event_gedcomnr=? AND event_kind='object'
                                 ORDER BY event_order");
+                            $picture_qry->execute([$tree_id, $connectDb->connect_source_id]);
                             while ($pictureDb = $picture_qry->fetch(PDO::FETCH_OBJ)) {
                                 // *** Check if humo_events was allready updated... => THEN OBJECT IS USED MULTIPLE TIMES ***
                                 // *** Maybe this isn't used, but just in case created this insert script ***
@@ -413,8 +421,9 @@ class EditorEvent
                                     ]);
                                     $event_order++;
                                     // *** Remove connection ***
-                                    $sql = "DELETE FROM humo_connections WHERE connect_id='" . $connectDb->connect_id . "'";
-                                    $this->dbh->query($sql);
+                                    $sql = "DELETE FROM humo_connections WHERE connect_id=?";
+                                    $stmt = $this->dbh->prepare($sql);
+                                    $stmt->execute([$connectDb->connect_id]);
                                 }
                             }
                         }
@@ -428,7 +437,8 @@ class EditorEvent
 
         // *** Show events ***
         if (!isset($_GET['add_person'])) {
-            $data_list_qry = $this->dbh->query($qry);
+            $data_list_qry = $this->dbh->prepare($qry);
+            $data_list_qry->execute($qry_params);
             $count_event = $data_list_qry->rowCount();
             if ($count_event > 0) {
             ?>

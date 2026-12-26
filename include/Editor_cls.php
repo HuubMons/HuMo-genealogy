@@ -290,8 +290,9 @@ class Editor_cls
         if ($find_text != '') {
             $text = $find_text;
             if (substr($find_text, 0, 1) === '@') {
-                $search_text = $dbh->query("SELECT * FROM humo_texts
-                    WHERE text_tree_id='" . $tree_id . "' AND text_gedcomnr='" . substr($find_text, 1, -1) . "'");
+                $search_text = $dbh->prepare("SELECT * FROM humo_texts
+                    WHERE text_tree_id=? AND text_gedcomnr=?");
+                $search_text->execute([$tree_id, substr($find_text, 1, -1)]);
                 $search_textDb = $search_text->fetch(PDO::FETCH_OBJ);
 
                 if (isset($search_textDb->text_text)) {

@@ -7,6 +7,7 @@
 ### IMPROVED
 
 - Fanchart image: no serialize/unserialize for PNG data.
+- DbFunctions, Editor and EditorEvent: prepared statements.
 - GEDCOM export: spinner instead of progress bar, prepared statements in GedcomExport.
 - Fanchart: white borders between cells.
 - Ancestor sheet: rounded person boxes with spacing.
