@@ -3698,7 +3698,7 @@ msgstr "Groepsnaam"
 
 #: admin/views/groups.php:118 admin/views/install.php:109
 msgid "Administrator"
-msgstr "Beheer (administrator)"
+msgstr "Administrator"
 
 #: admin/views/groups.php:124
 msgid "Save statistics data"
@@ -11399,3 +11399,6 @@ msgstr "Standaard-kleuren"
 #~ msgstr ""
 #~ "Stuur een e-mail naar de beheerder wanneer het maximale aantal bezoekers is "
 #~ "bereikt."
+
+msgid "Role"
+msgstr "Rol"

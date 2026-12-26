@@ -1,5 +1,12 @@
 <?php
 
+// *** Only logged in administrator or editor may download a GEDCOM file ***
+session_start();
+if (!isset($_SESSION['user_id_admin'])) {
+    http_response_code(403);
+    exit;
+}
+
 // *** Only download a GEDCOM file (.ged) from the gedcom folder. ***
 //     The file name comes from POST, so do not trust the path:
 //     use only the file name itself and check the extension.

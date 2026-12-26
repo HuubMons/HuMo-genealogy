@@ -1,9 +1,15 @@
 # Changelog
 
-## Version 7.2.1
+## Version 7.2.2
 
 ### NEW
 
 ### IMPROVED
 
+- User groups: "Role" label for Standard, Editor or Administrator option.
+
 ### BUGS
+
+- Fresh installation fixed: installation page is reachable, no database update screen and no warnings.
+- GEDCOM download: only for logged-in administrator or editor.
+- Visitor IP: Cloudflare header is only trusted when the request really comes from Cloudflare.
