@@ -4,6 +4,7 @@
 
 ### NEW
 
+- Ancestor reports: lone mother shown in mother position, thanks to Joe (#184).
 - Ancestor chart: choose number of generations (3 to 8), thanks to Joe (#183).
 
 ### IMPROVED
