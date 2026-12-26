@@ -535,14 +535,16 @@ class ShowMedia
                     $dirtest = $catDb->photocat_prefix;
                     if (is_dir($tree_pict_path . '/' . substr($dirtest, 0, 2))) {
                         // there is a subfolder of this prefix
-                        $name = $dbh->query("SELECT * FROM humo_photocat WHERE photocat_prefix='" . $catDb->photocat_prefix . "' AND photocat_language = '" . $selected_language . "'");
+                        $name = $dbh->prepare("SELECT * FROM humo_photocat WHERE photocat_prefix=? AND photocat_language=?");
+                        $name->execute([$catDb->photocat_prefix, $selected_language]);
                         if ($name->rowCount()) {
                             // there is a name for this language
                             $nameDb = $name->fetch(PDO::FETCH_OBJ);
                             $catname = $nameDb->photocat_name;
                         } else {
                             // maybe a default is set
-                            $name = $dbh->query("SELECT * FROM humo_photocat WHERE photocat_prefix='" . $catDb->photocat_prefix . "' AND photocat_language = 'default'");
+                            $name = $dbh->prepare("SELECT * FROM humo_photocat WHERE photocat_prefix=? AND photocat_language='default'");
+                            $name->execute([$catDb->photocat_prefix]);
                             if ($name->rowCount()) {
                                 // there is a default name for this category
                                 $nameDb = $name->fetch(PDO::FETCH_OBJ);
