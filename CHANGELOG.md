@@ -13,3 +13,4 @@
 - Fresh installation fixed: installation page is reachable, no database update screen and no warnings.
 - GEDCOM download: only for logged-in administrator or editor.
 - Visitor IP: Cloudflare header is only trusted when the request really comes from Cloudflare.
+- Source connections: prepared statement in SourceModel.
