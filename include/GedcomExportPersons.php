@@ -57,8 +57,8 @@ class GedcomExportPersons extends GedcomExportFunctions
     public function exportPersons($fh, $export, $gedcom_texts): void
     {
         // *** To reduce use of memory, first read pers_id only ***
-        $persons_qry = "SELECT pers_id FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "'";
-        $persons_result = $this->dbh->query($persons_qry);
+        $persons_result = $this->dbh->prepare("SELECT pers_id FROM humo_persons WHERE pers_tree_id=?");
+        $persons_result->execute([$this->tree_id]);
 
         while ($persons = $persons_result->fetch(PDO::FETCH_OBJ)) {
             // *** Now read all person items ***

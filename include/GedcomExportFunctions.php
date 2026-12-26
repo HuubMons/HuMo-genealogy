@@ -168,8 +168,8 @@ abstract class GedcomExportFunctions
         // 4 LONG W81.66687
         $text = $number . ' PLAC ' . $place . "\r\n";
         if (isset($_POST['gedcom_geocode']) && $_POST['gedcom_geocode'] == 'yes') {
-            $geo_location_sql = "SELECT * FROM humo_location WHERE location_lat IS NOT NULL AND location_location='" . addslashes($place) . "'";
-            $geo_location_qry = $this->dbh->query($geo_location_sql);
+            $geo_location_qry = $this->dbh->prepare("SELECT * FROM humo_location WHERE location_lat IS NOT NULL AND location_location=?");
+            $geo_location_qry->execute([$place]);
             $geo_locationDb = $geo_location_qry->fetch(PDO::FETCH_OBJ);
             if ($geo_locationDb) {
                 $text .= ($number + 1) . ' MAP' . "\r\n";
@@ -273,13 +273,13 @@ abstract class GedcomExportFunctions
     public function sources_export($connect_kind, $connect_sub_kind, $connect_connect_id, $start_number): void
     {
         // *** Search for all connected sources ***
-        $connect_qry = "SELECT * FROM humo_connections LEFT JOIN humo_sources ON source_gedcomnr=connect_source_id
-            WHERE connect_tree_id='" . $this->tree_id . "' AND source_tree_id='" . $this->tree_id . "'
-            AND connect_kind='" . $connect_kind . "'
-            AND connect_sub_kind='" . $connect_sub_kind . "'
-            AND connect_connect_id='" . $connect_connect_id . "'
-            ORDER BY connect_order";
-        $connect_sql = $this->dbh->query($connect_qry);
+        $connect_sql = $this->dbh->prepare("SELECT * FROM humo_connections LEFT JOIN humo_sources ON source_gedcomnr=connect_source_id
+            WHERE connect_tree_id=? AND source_tree_id=?
+            AND connect_kind=?
+            AND connect_sub_kind=?
+            AND connect_connect_id=?
+            ORDER BY connect_order");
+        $connect_sql->execute([$this->tree_id, $this->tree_id, $connect_kind, $connect_sub_kind, $connect_connect_id]);
         while ($connectDb = $connect_sql->fetch(PDO::FETCH_OBJ)) {
             // *** Source contains title, can be connected to multiple items ***
             // 0 @S2@ SOUR
