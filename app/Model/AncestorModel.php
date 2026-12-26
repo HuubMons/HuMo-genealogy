@@ -37,6 +37,20 @@ class AncestorModel extends FamilyModel
         return $main_person;
     }
 
+    // *** Parents as [father, mother]. A lone mother can be stored as first partner, so check her sex ***
+    private function father_mother($familyDb): array
+    {
+        $partner1 = $familyDb->partner1_gedcomnumber;
+        $partner2 = $familyDb->partner2_gedcomnumber;
+        if ($partner1 && !$partner2 && $this->db_functions->get_person($partner1)->pers_sexe == 'F') {
+            return ['', $partner1];
+        }
+        if ($partner2 && !$partner1 && $this->db_functions->get_person($partner2)->pers_sexe == 'M') {
+            return [$partner2, ''];
+        }
+        return [$partner1, $partner2];
+    }
+
     // TODO: use general get_ancestor function.
     // The following is used for ancestor chart, ancestor sheet and ancestor sheet PDF (ASPDF)
     public function get_ancestors2($pers_gedcomnumber, int $generations = 6): array
@@ -51,8 +65,7 @@ class AncestorModel extends FamilyModel
 
         if ($parent_relation_id[1]) {
             $parentDb = $this->db_functions->get_family_with_id($parent_relation_id[1]);
-            $parent_array[2] = $parentDb->partner1_gedcomnumber;
-            $parent_array[3] = $parentDb->partner2_gedcomnumber;
+            [$parent_array[2], $parent_array[3]] = $this->father_mother($parentDb);
             $data["marr_date"][2] = $parentDb->fam_marr_date;
             $data["marr_place"][2] = $parentDb->fam_marr_place;
         }
@@ -83,8 +96,7 @@ class AncestorModel extends FamilyModel
             $data["marr_place"][$Mcounter] = '';
             if ($parent_relation_id[$counter]) {
                 $parentDb = $this->db_functions->get_family_with_id($parent_relation_id[$counter]);
-                $parent_array[$Mcounter] = $parentDb->partner1_gedcomnumber;
-                $parent_array[$Fcounter] = $parentDb->partner2_gedcomnumber;
+                [$parent_array[$Mcounter], $parent_array[$Fcounter]] = $this->father_mother($parentDb);
                 $data["marr_date"][$Mcounter] = $parentDb->fam_marr_date;
                 $data["marr_place"][$Mcounter] = $parentDb->fam_marr_place;
             }
