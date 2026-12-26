@@ -14,3 +14,4 @@
 - GEDCOM download: only for logged-in administrator or editor.
 - Visitor IP: Cloudflare header is only trusted when the request really comes from Cloudflare.
 - Source connections: prepared statement in SourceModel.
+- Source page: names with quotes are shown correctly, no HTML codes in text.
