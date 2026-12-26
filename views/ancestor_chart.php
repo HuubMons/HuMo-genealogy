@@ -15,110 +15,157 @@ $ancestorBox = new \Genealogy\Include\AncestorBox();
 // *** Check if person gedcomnumber is valid ***
 $db_functions->check_person($data["main_person"]);
 
-//Width of the chart. For 6 generations 1000px is right.
-//If we ever make the anc chart have optionally more generations, the width and length will have to be generated as in report_descendant
-//$divlen = 1000;
+$generations = $data["generations"];
 
-$top = 50;
+// *** The last column needs 30px per box, so the height doubles for each generation above 6 ***
+$chart_height = max(960, 30 * 2 ** ($generations - 1));
+$chart_top = 120;
 
-$column1_left = 10;
-$column1_top = $top + 520;
+// *** First three columns overlap horizontally, the next columns are 220px apart ***
+$column_left = [1 => 10, 2 => 58, 3 => 120];
+for ($generation = 4; $generation <= $generations; $generation++) {
+    $column_left[$generation] = 120 + 220 * ($generation - 3);
+}
 
-$column2_left = 50;
-$column2_top = $top + 320;
-
-$column3_left = 80;
-$column3_top = $top + 199;
-
-$column4_left = 300;
-$column4_top = $top - 290;
-
-$column5_left = 520;
-$column5_top = $top - 110;
-
-$column6_left = 740;
-$column6_top = $top - 20;
+// *** Vertical center of each box. Ancestor number 1 = main person, 2n = father of n, 2n+1 = mother of n ***
+$center = [];
+for ($generation = 1; $generation <= $generations; $generation++) {
+    $first = 2 ** ($generation - 1);
+    for ($i = $first; $i < 2 * $first; $i++) {
+        $center[$i] = $chart_top + (int) (($i - $first + 0.5) * $chart_height / $first);
+    }
+}
 
 include __DIR__ . '/partial/ancestor_header.php';
+
+// *** Link to the ancestor chart of a person, ready to add more parameters ***
+$chart_link = function (string $gedcomnumber) use ($uri_path, $tree_id, $humo_option): string {
+    if ($humo_option['url_rewrite'] == 'j') {
+        return $uri_path . 'ancestor_chart/' . $tree_id . '/' . rawurlencode($gedcomnumber) . '?';
+    }
+    return $uri_path . 'index.php?page=ancestor_chart&tree_id=' . $tree_id . '&id=' . rawurlencode($gedcomnumber) . '&';
+};
+$path_generations = $chart_link((string) $data["main_person"]);
 ?>
 
-<div class="container-xl" style="height: 1000px; width:1000px;">
-    <!-- First column name -->
-    <!-- No _ character allowed in name of CSS class because of javascript -->
-    <div class="ancestorName <?= $data["sexe"][1] == 'M' ? 'box_man' : 'box_woman'; ?>" align="left" style="top: <?= $column1_top; ?>px; left: <?= $column1_left; ?>px; height: 80px; width:200px;">
-        <?= $ancestorBox->ancestorBox('1', 'large'); ?>
-    </div>
+<style>
+    /* Picture left, text beside it. The box grows if the text needs more room */
+    div.ancestorPhotoBox {
+        display: flex;
+        align-items: flex-start;
+    }
 
-    <!-- Second column split -->
-    <div class="ancestor_split" style="top: <?= $column2_top; ?>px; left: <?= $column2_left; ?>px; height: 199px"></div>
-    <div class="ancestor_split" style="top: <?= ($column2_top + 281); ?>px; left: <?= $column2_left; ?>px; height: 199px"></div>
-    <!-- Second column names -->
-    <?php for ($i = 1; $i < 3; $i++) { ?>
-        <div class="ancestorName <?= $data["sexe"][$i + 1] == 'M' ? 'box_man' : 'box_woman'; ?>" style="top: <?= (($column2_top - 520) + ($i * 480)); ?>px; left: <?= ($column2_left + 8); ?>px; height: 80px; width:200px;">
-            <?= $ancestorBox->ancestorBox($i + 1, 'large'); ?>
-        </div>
-    <?php } ?>
+    div.ancestorPhotoBox>img {
+        float: none !important;
+        flex: 0 0 auto;
+        max-width: 56px !important;
+        margin: 4px 4px 4px 2px !important;
+    }
 
-    <!-- Third column split -->
-    <div class="ancestor_split" style="top: <?= $column3_top; ?>px; left: <?= ($column3_left + 32); ?>px; height: 80px;"></div>
-    <div class="ancestor_split" style="top: <?= ($column3_top + 162); ?>px; left: <?= ($column3_left + 32); ?>px; height: 80px;"></div>
-    <div class="ancestor_split" style="top: <?= ($column3_top + 480); ?>px; left: <?= ($column3_left + 32); ?>px; height: 80px;"></div>
-    <div class="ancestor_split" style="top: <?= ($column3_top + 642); ?>px; left: <?= ($column3_left + 32); ?>px; height: 80px;"></div>
-    <!-- Third column names -->
-    <?php for ($i = 1; $i < 5; $i++) { ?>
-        <div class="ancestorName <?= $data["sexe"][$i + 3] == 'M' ? 'box_man' : 'box_woman'; ?>" style="top: <?= (($column3_top - 279) + ($i * 240)); ?>px; left: <?= ($column3_left + 40); ?>px; height: 80px; width:200px;">
-            <?= $ancestorBox->ancestorBox($i + 3, 'large'); ?>
-        </div>
+    div.ancestorPhotoBox>.dropdown {
+        flex: 1;
+        min-width: 0;
+    }
+
+    div.ancestorPhotoBox>.dropdown>button {
+        white-space: normal;
+        line-height: 12px;
+    }
+
+    /* Room for the link to more ancestors */
+    div.ancestorMore {
+        padding-right: 24px;
+    }
+
+    div.ancestorMore>a.ancestorMoreLink {
+        position: absolute;
+        right: 3px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 10px;
+        line-height: 14px;
+        text-decoration: none;
+    }
+
+    /* Small boxes have one line: shorten long names, the pop-up shows the full name */
+    div.ancestorSmallBox>.dropdown>button {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        line-height: 14px;
+    }
+</style>
+
+<div class="d-print-none mb-2">
+    <?= __('Choose number of generations to display'); ?>:
+    <select size="1" name="generations" aria-label="<?= __('Select number of generations to display'); ?>" class="form-select form-select-sm" onChange="window.location=this.value;" style="display:inline; width: 100px;">
+        <?php for ($i = 3; $i <= 8; $i++) { ?>
+            <option <?= $i == $generations ? 'selected' : ''; ?> value="<?= $HtmlEscaper->escHtml($path_generations . 'generations=' . $i); ?>"><?= $i; ?></option>
+        <?php } ?>
+    </select>
+</div>
+
+<div class="container-xl" style="position: relative; height: <?= $chart_height + $chart_top + 20; ?>px; width: <?= max(1000, $column_left[$generations] + 220); ?>px; max-width: none;">
     <?php
+    // *** Connector lines are drawn first, so the boxes are on top of them ***
+    for ($i = 1; $i < 2 ** ($generations - 1); $i++) {
+        $generation = (int) floor(log($i, 2)) + 1;
+        $left = $column_left[$generation + 1] - 8;
+        $father = !empty($data["gedcomnumber"][2 * $i]);
+        $mother = !empty($data["gedcomnumber"][2 * $i + 1]);
+
+        if ($father) {
+            echo '<div class="ancestor_split" style="top: ' . $center[2 * $i] . 'px; left: ' . $left . 'px; height: ' . ($center[$i] - $center[2 * $i]) . 'px; border-bottom: 0;"></div>';
+        }
+        if ($mother) {
+            echo '<div class="ancestor_split" style="top: ' . $center[$i] . 'px; left: ' . $left . 'px; height: ' . ($center[2 * $i + 1] - $center[$i]) . 'px; border-top: 0;"></div>';
+        }
+        if ($generation >= 3 && ($father || $mother)) {
+            echo '<div class="ancestor_line" style="top: ' . $center[$i] . 'px; left: ' . ($left - 12) . 'px; width: 12px; height: 0; border-bottom: 0;"></div>';
+        }
     }
 
-    // *** Fourth column line ***
-    for ($i = 1; $i < 3; $i++) {
-        echo '<div class="ancestor_line" style="top: ' . ($column4_top + ($i * 485)) . 'px; left: ' . ($column4_left + 24) . 'px; height: 240px;"></div>';
-    }
-    // *** Fourth column split ***
-    for ($i = 1; $i < 5; $i++) {
-        echo '<div class="ancestor_split" style="top: ' . (($column4_top + 185) + ($i * 240)) . 'px; left: ' . ($column4_left + 32) . 'px; height: 120px;"></div>';
-    }
-    // *** Fourth column names ***
-    for ($i = 1; $i < 9; $i++) {
-    ?>
-        <div class="ancestorName <?= $data["sexe"][$i + 7] == 'M' ? 'box_man' : 'box_woman'; ?>" style="top: <?= (($column4_top + 265) + ($i * 120)); ?>px; left: <?= ($column4_left + 40); ?>px; height: 80px; width:200px;">
-            <?= $ancestorBox->ancestorBox($i + 7, 'large'); ?>
-        </div>
-    <?php
-    }
+    // *** Names ***
+    for ($i = 1; $i < 2 ** $generations; $i++) {
+        if (empty($data["gedcomnumber"][$i])) {
+            continue;
+        }
+        $generation = (int) floor(log($i, 2)) + 1;
+        if ($generation <= 4) {
+            $appearance = 'large';
+            $height = 80;
+        } elseif ($generation == $generations && $generations >= 6) {
+            $appearance = 'small';
+            $height = 16;
+        } else {
+            $appearance = 'medium';
+            $height = 50;
+        }
 
-    // *** Fifth column line ***
-    for ($i = 1; $i < 5; $i++) {
-        echo '<div class="ancestor_line" style="top: ' . ($column5_top + ($i * 240)) . 'px; left: ' . ($column5_left + 24) . 'px; height: 120px;"></div>';
-    }
-    // *** Fifth column split ***
-    for ($i = 1; $i < 9; $i++) {
-        echo '<div class="ancestor_split" style="top: ' . (($column5_top + 90) + ($i * 120)) . 'px; left: ' . ($column5_left + 32) . 'px; height: 60px;"></div>';
-    }
-    // *** Fifth column names ***
-    for ($i = 1; $i < 17; $i++) {
-    ?>
-        <div class="ancestorName <?= $data["sexe"][$i + 15] == 'M' ? 'box_man' : 'box_woman'; ?>" style="top: <?= (($column5_top + 125) + ($i * 60)); ?>px; left: <?= ($column5_left + 40); ?>px; height: 50px; width:200px;">
-            <?= $ancestorBox->ancestorBox($i + 15, 'medium'); ?>
-        </div>
-    <?php
-    }
+        // *** Last column: show a link if this person has parents ***
+        $more_link = '';
+        if ($generation == $generations) {
+            $personDb = $db_functions->get_person($data["gedcomnumber"][$i]);
+            if ($personDb->parent_relation_gedcomnumber) {
+                $more_link = $chart_link($data["gedcomnumber"][$i]) . 'generations=' . $generations;
+            }
+        }
 
-    // *** Last column line ***
-    for ($i = 1; $i < 9; $i++) {
-        echo '<div class="ancestor_line" style="top: ' . ($column6_top + ($i * 120)) . 'px; left: ' . ($column6_left + 24) . 'px; height: 60px;"></div>';
-    }
-    // *** Last column split ***
-    for ($i = 1; $i < 17; $i++) {
-        echo '<div class="ancestor_split" style="top: ' . (($column6_top + 45) + ($i * 60)) . 'px; left: ' . ($column6_left + 32) . 'px; height: 30px;"></div>';
-    }
-    // *** Last column names ***
-    for ($i = 1; $i < 33; $i++) {
+        $box_class = $data["sexe"][$i] == 'M' ? 'box_man' : 'box_woman';
+        $box_class .= $appearance == 'large' ? ' ancestorPhotoBox' : '';
+        $box_class .= $appearance == 'small' ? ' ancestorSmallBox' : '';
+        $box_class .= $more_link ? ' ancestorMore' : '';
+
+        // *** Large boxes may grow, other boxes have a fixed height ***
+        $height_style = ($appearance == 'large' ? 'min-height: ' : 'height: ') . $height . 'px';
     ?>
-        <div class="ancestorName <?= $data["sexe"][$i + 31] == 'M' ? 'box_man' : 'box_woman'; ?>" style="top: <?= (($column6_top + 66) + ($i * 30)); ?>px; left: <?= ($column6_left + 40); ?>px; height:16px; width:200px;">
-            <?= $ancestorBox->ancestorBox($i + 31, 'small'); ?>
+        <div class="ancestorName <?= $box_class; ?>" style="top: <?= $center[$i] - intdiv($height, 2); ?>px; left: <?= $column_left[$generation]; ?>px; <?= $height_style; ?>; width:200px;">
+            <?= $ancestorBox->ancestorBox($i, $appearance); ?>
+            <?php if ($more_link) { ?>
+                <a class="ancestorMoreLink" href="<?= $HtmlEscaper->escHtml($more_link); ?>" title="<?= __('Ancestor chart'); ?>" aria-label="<?= __('Ancestor chart'); ?>" rel="nofollow">&gt;&gt;&gt;</a>
+            <?php } ?>
         </div>
     <?php } ?>
 </div>

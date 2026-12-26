@@ -56,11 +56,6 @@ class AncestorBox
             // *** Replace pop-up icon by a text box ***
             $replacement_text = '<span class="anc_box_name' . $ancestor_sheet . '">' . $name2 . '</span>';
 
-            // >>>>> link to show rest of ancestor chart
-            if ($box_appearance == 'small' && isset($personDb->pers_gedcomnumber) && $personDb->parent_relation_gedcomnumber) {
-                $replacement_text .= ' &gt;&gt;&gt;' . $directionMarkers->dirmark1;
-            }
-
             if ($pers_privacy) {
                 if ($box_appearance != 'ancestor_sheet_marr') {
                     $replacement_text .= '<br>' . __(' PRIVACY FILTER'); //Tekst privacy weergeven

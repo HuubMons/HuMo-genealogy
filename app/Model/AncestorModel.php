@@ -39,7 +39,7 @@ class AncestorModel extends FamilyModel
 
     // TODO: use general get_ancestor function.
     // The following is used for ancestor chart, ancestor sheet and ancestor sheet PDF (ASPDF)
-    public function get_ancestors2($pers_gedcomnumber): array
+    public function get_ancestors2($pers_gedcomnumber, int $generations = 6): array
     {
         // person 01
         $personDb = $this->db_functions->get_person($pers_gedcomnumber);
@@ -58,7 +58,7 @@ class AncestorModel extends FamilyModel
         }
 
         // Loop to find person data
-        $count_max = 64;
+        $count_max = 2 ** $generations;
         // *** hourglass report ***
         if (isset($hourglass) && $hourglass === true) {
             $count_max = pow(2, $data["chosengenanc"]);
