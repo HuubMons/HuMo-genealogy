@@ -625,7 +625,7 @@ if ($popup == false) {
         include_once(__DIR__ . '/views/menu.php');
 
         // *** Editors may only use editor pages, administrators may use all pages ***
-        if ($group_administrator != 'j' && $page != 'login' && $page != 'update' && $page != '') {
+        if ($group_administrator == 'e' && $page != 'login' && $page != 'update' && $page != '') {
             $editor_pages = ['index', 'editor', 'editor_sources', 'edit_sources', 'edit_repositories', 'edit_addresses', 'edit_places', 'editor_person_select', 'editor_relation_select', 'editor_media_select', 'editor_user_settings'];
             if (!in_array($page, $editor_pages, true)) {
                 $page = 'login';

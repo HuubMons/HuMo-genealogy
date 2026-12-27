@@ -54,7 +54,8 @@ class IndexModel
 
                     // *** August 2023: Also login for admin pages ***
                     // *** Edit family trees [GROUP SETTING] ***
-                    $groepsql = $dbh->query("SELECT * FROM humo_groups WHERE group_id='" . $resultDb->user_group_id . "'");
+                    $groepsql = $dbh->prepare("SELECT * FROM humo_groups WHERE group_id=?");
+                    $groepsql->execute([$resultDb->user_group_id]);
                     $groepDb = $groepsql->fetch(PDO::FETCH_OBJ);
                     if (isset($groepDb->group_edit_trees)) {
                         $group_edit_trees = $groepDb->group_edit_trees;

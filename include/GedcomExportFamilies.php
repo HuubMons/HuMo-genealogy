@@ -43,7 +43,8 @@ class GedcomExportFamilies extends GedcomExportFunctions
     public function exportFamilies($fh, $export, $gedcom_texts): void
     {
         // *** To reduce use of memory, first read fam_id only ***
-        $families_qry = $this->dbh->query("SELECT fam_id FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "'");
+        $families_qry = $this->dbh->prepare("SELECT fam_id FROM humo_families WHERE fam_tree_id=?");
+        $families_qry->execute([$this->tree_id]);
 
         while ($families = $families_qry->fetch(PDO::FETCH_OBJ)) {
             // *** Now read all family items ***

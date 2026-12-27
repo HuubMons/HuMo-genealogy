@@ -174,7 +174,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                             $url = $personLink->get_person_link($personDb);
 
                             echo __('Source for:');
-                            echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                            echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                             if ($event_Db->event_event) {
                                 echo ' [' . $HtmlEscaper->escHtml((string) $event_Db->event_event) . ']';
                             }
@@ -195,7 +195,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                         $url = $personLink->get_person_link($personDb);
 
                         echo __('Source by address (person):');
-                        echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                        echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                     } else {
                         $personDb = $db_functions->get_person($connectDb->connect_connect_id);
 
@@ -203,7 +203,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                         $url = $personLink->get_person_link($personDb);
                         $privacy = $personPrivacy->get_privacy($personDb);
                         $name = $personName->get_person_name($personDb, $privacy);
-                        echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                        echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                     }
                 }
 
@@ -249,7 +249,7 @@ if (!isset($data["sourceDb"]->source_id)) {
 
                                 $privacy = $personPrivacy->get_privacy($personDb);
                                 $name = $personName->get_person_name($personDb, $privacy);
-                                echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                                echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                             }
 
                             if ($familyDb->partner2_id) {
@@ -258,7 +258,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                                 $url = $personLink->get_person_link($personDb);
                                 $privacy = $personPrivacy->get_privacy($personDb);
                                 $name = $personName->get_person_name($personDb, $privacy);
-                                echo ' &amp; <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                                echo ' &amp; <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                             }
 
                             if ($event_Db->event_event) {
@@ -283,7 +283,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                             $url = $personLink->get_person_link($personDb);
                             $privacy = $personPrivacy->get_privacy($personDb);
                             $name = $personName->get_person_name($personDb, $privacy);
-                            echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                            echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                         }
 
                         if ($familyDb->partner2_id) {
@@ -292,7 +292,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                             $url = $personLink->get_person_link($personDb);
                             $privacy = $personPrivacy->get_privacy($personDb);
                             $name = $personName->get_person_name($personDb, $privacy);
-                            echo ' &amp; <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                            echo ' &amp; <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                         }
                     } else {
                         $familyDb = $db_functions->get_family($connectDb->connect_connect_id);
@@ -303,7 +303,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                             $url = $personLink->get_person_link($personDb);
                             $privacy = $personPrivacy->get_privacy($personDb);
                             $name = $personName->get_person_name($personDb, $privacy);
-                            echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                            echo ' <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                         }
 
                         if ($familyDb->partner2_id) {
@@ -312,7 +312,7 @@ if (!isset($data["sourceDb"]->source_id)) {
                             $url = $personLink->get_person_link($personDb);
                             $privacy = $personPrivacy->get_privacy($personDb);
                             $name = $personName->get_person_name($personDb, $privacy);
-                            echo ' &amp; <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtml((string) $name["standard_name"]) . '</a>';
+                            echo ' &amp; <a href="' . $HtmlEscaper->escHtml((string) $url) . '">' . $HtmlEscaper->escHtmlDecoded((string) $name["standard_name"]) . '</a>';
                         }
                     }
                 }

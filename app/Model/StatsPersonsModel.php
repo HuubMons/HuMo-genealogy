@@ -71,7 +71,8 @@ class StatsPersonsModel extends BaseModel
         $livingcalc = new CalculateDates;
 
         // TODO: only get persons including a birth, bapt, death or buried date.
-        $persqr = $this->dbh->query("SELECT pers_id FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "'");
+        $persqr = $this->dbh->prepare("SELECT pers_id FROM humo_persons WHERE pers_tree_id=?");
+        $persqr->execute([$this->tree_id]);
         while ($persstat2Db = $persqr->fetch(PDO::FETCH_OBJ)) {
             $persstatDb = $this->db_functions->get_person_with_id($persstat2Db->pers_id);
             if ($persstatDb->pers_sexe == "M") {

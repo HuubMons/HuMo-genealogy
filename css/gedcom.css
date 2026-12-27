@@ -582,6 +582,22 @@ table.ancestor_sheet td.ancestor_devider {
     padding-bottom: 1px;
 }
 
+/* *** Ancestor sheet: rounded person boxes with spacing *** */
+table.ancestor_sheet {
+    border-collapse: separate;
+    border-spacing: 6px;
+}
+
+table.ancestor_sheet td.box_ancestor_sheet {
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+table.ancestor_sheet td.ancestor_devider {
+    border: none;
+    background: transparent;
+}
+
 .onlyprint {
     display: none;
 }

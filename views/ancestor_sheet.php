@@ -46,7 +46,7 @@ $safeName = $HtmlEscaper->escHtml($name["name"]);
 </h4>
 
 <div class="table-responsive">
-    <table class="table table-bordered table-sm text-center align-middle">
+    <table class="table table-sm text-center align-middle ancestor_sheet">
         <?php
         $gen = check_gen(16, 32);
         if ($gen == 1) {

@@ -168,8 +168,12 @@ class DbFunctions
                 // *** Update to new method including salt ***
                 if ($user) {
                     $hashed_password = password_hash($user_password, PASSWORD_DEFAULT);
-                    $sql = "UPDATE humo_users SET user_password_salted='" . $hashed_password . "', user_password='' WHERE user_id=" . $user->user_id;
-                    $this->dbh->query($sql);
+                    $sql = "UPDATE humo_users SET user_password_salted=:hashed_password, user_password='' WHERE user_id=:user_id";
+                    $stmt = $this->dbh->prepare($sql);
+                    $stmt->execute([
+                        ':hashed_password' => $hashed_password,
+                        ':user_id' => $user->user_id
+                    ]);
                 }
             } catch (PDOException $e) {
                 echo $e->getMessage() . "<br/>";
@@ -187,8 +191,8 @@ class DbFunctions
     {
         $user_name = '';
         if ($user_id && is_numeric($user_id)) {
-            $user_qry = "SELECT user_name FROM humo_users WHERE user_id='" . $user_id . "'";
-            $user_result = $this->dbh->query($user_qry);
+            $user_result = $this->dbh->prepare("SELECT user_name FROM humo_users WHERE user_id=?");
+            $user_result->execute([$user_id]);
             $userDb = $user_result->fetch(PDO::FETCH_OBJ);
             if ($userDb) {
                 $user_name = $userDb->user_name;

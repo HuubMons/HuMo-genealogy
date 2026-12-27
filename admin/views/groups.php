@@ -115,7 +115,7 @@ $groupDb = $groupresult->fetch(PDO::FETCH_OBJ);
         </tr>
 
         <tr>
-            <td><?= __('Administrator'); ?></td>
+            <td><?= __('Role'); ?></td>
             <td>
                 <label><input type="radio" name="group_admin" value="n" class="form-check-input" <?= $groupDb->group_admin == 'n' ? 'checked' : ''; ?> <?= $groupDb->group_id == '1' || $groupDb->group_id == '3' ? 'disabled' : ''; ?>> <?= __('Standard'); ?></label>
                 <label class="ms-3"><input type="radio" name="group_admin" value="e" class="form-check-input" <?= $groupDb->group_admin == 'e' ? 'checked' : ''; ?> <?= $groupDb->group_id == '1' || $groupDb->group_id == '3' ? 'disabled' : ''; ?>> <?= __('Editor'); ?></label>

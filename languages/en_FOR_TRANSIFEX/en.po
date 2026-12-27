@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HuMo-gen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 08:54+0100\n"
-"PO-Revision-Date: 2026-12-21 08:56+0100\n"
+"POT-Creation-Date: 2026-12-26 08:42+0100\n"
+"PO-Revision-Date: 2026-12-26 08:42+0100\n"
 "Last-Translator: Huub Mons\n"
 "Language-Team: English (http://www.transifex.com/projects/p/humo-gen/"
 "language/en/)\n"
@@ -198,7 +198,7 @@ msgstr "Sex"
 #: admin/Models/AdminSourcesModel.php:57 admin/Models/AdminSourcesModel.php:63
 #: admin/views/editor_person.php:713 admin/views/editor_relation.php:1397
 #: app/Model/TreeIndexModel.php:982 app/Model/TreeIndexModel.php:984
-#: googlemaps/namesearch.php:195 include/PersonData.php:266
+#: googlemaps/namesearch.php:207 include/PersonData.php:266
 #: include/PersonData.php:267 include/PersonData.php:269
 #: include/PersonData.php:270 views/ancestor_sheet.php:84
 #: views/ancestor_sheet_pdf.php:384 views/anniversary.php:105
@@ -210,7 +210,7 @@ msgstr "born"
 #: admin/Models/AdminSourcesModel.php:69 admin/views/editor_person.php:1083
 #: admin/views/editor_relation.php:1430 app/Model/TimelineModel.php:81
 #: app/Model/TreeIndexModel.php:991 app/Model/TreeIndexModel.php:993
-#: googlemaps/namesearch.php:198 include/PersonData.php:431
+#: googlemaps/namesearch.php:210 include/PersonData.php:431
 #: include/PersonData.php:432 include/PersonData.php:434
 #: include/PersonData.php:435 views/family.php:1045 views/list.php:247
 #: views/list.php:255 views/list.php:605
@@ -220,7 +220,7 @@ msgstr "baptised"
 #: admin/Models/AdminSourcesModel.php:75 admin/Models/AdminSourcesModel.php:81
 #: admin/views/editor_person.php:1170 admin/views/editor_relation.php:1449
 #: app/Model/TreeIndexModel.php:1000 app/Model/TreeIndexModel.php:1002
-#: googlemaps/namesearch.php:204 include/PersonData.php:584
+#: googlemaps/namesearch.php:216 include/PersonData.php:584
 #: include/PersonData.php:585 include/PersonData.php:587
 #: include/PersonData.php:588 views/ancestor_sheet.php:84
 #: views/ancestor_sheet_pdf.php:384 views/anniversary.php:107
@@ -231,7 +231,7 @@ msgstr "died"
 
 #: admin/Models/AdminSourcesModel.php:87 admin/views/editor_person.php:1474
 #: admin/views/editor_relation.php:1468 app/Model/TimelineModel.php:107
-#: googlemaps/namesearch.php:207 include/PersonData.php:755 views/list.php:267
+#: googlemaps/namesearch.php:219 include/PersonData.php:755 views/list.php:267
 #: views/list.php:275 views/list.php:606
 msgid "buried"
 msgstr "buried"
@@ -347,7 +347,7 @@ msgstr ""
 #: admin/views/editor_user_settings.php:91 admin/views/gedcom_export.php:378
 #: admin/views/gedcom_export.php:388 admin/views/gedcom_export.php:399
 #: admin/views/gedcom_export.php:438 admin/views/gedcom_import.php:84
-#: admin/views/groups.php:57 admin/views/groups.php:621
+#: admin/views/groups.php:57 admin/views/groups.php:624
 #: admin/views/index_admin.php:381 admin/views/index_admin.php:382
 #: admin/views/install.php:167 admin/views/maps_locations.php:126
 #: admin/views/notes.php:88 admin/views/settings.php:150
@@ -378,7 +378,7 @@ msgstr "Yes"
 #: admin/views/editor_user_settings.php:92 admin/views/gedcom_export.php:379
 #: admin/views/gedcom_export.php:389 admin/views/gedcom_export.php:400
 #: admin/views/gedcom_export.php:437 admin/views/gedcom_import.php:85
-#: admin/views/groups.php:58 admin/views/groups.php:622
+#: admin/views/groups.php:58 admin/views/groups.php:625
 #: admin/views/index_admin.php:381 admin/views/index_admin.php:382
 #: admin/views/install.php:168 admin/views/maps_locations.php:127
 #: admin/views/notes.php:89 admin/views/settings.php:151
@@ -589,32 +589,32 @@ msgstr "Debug information:"
 msgid "Access to admin pages is not allowed."
 msgstr "Access to admin pages is not allowed."
 
-#: admin/index.php:399 admin/views/index_admin.php:10 admin/views/menu.php:38
+#: admin/index.php:364 admin/views/index_admin.php:10 admin/views/menu.php:38
 msgid "Administration"
 msgstr "Administration"
 
-#: admin/index.php:555
+#: admin/index.php:520
 msgid "Sidebar"
 msgstr "Sidebar"
 
-#: admin/index.php:567 admin/views/install.php:8 admin/views/install.php:166
+#: admin/index.php:532 admin/views/install.php:8 admin/views/install.php:166
 #: admin/views/install.php:170 admin/views/menu.php:54
 msgid "Install"
 msgstr "Install"
 
-#: admin/index.php:569 admin/views/extensions.php:8 admin/views/menu.php:55
+#: admin/index.php:534 admin/views/extensions.php:8 admin/views/menu.php:55
 msgid "Extensions"
 msgstr "Extensions"
 
-#: admin/index.php:571 admin/views/extensions.php:13
+#: admin/index.php:536 admin/views/extensions.php:13
 msgid "Show/ hide languages"
 msgstr "Show/ hide languages"
 
-#: admin/index.php:572 admin/views/extensions.php:44
+#: admin/index.php:537 admin/views/extensions.php:44
 msgid "Show/ hide theme's"
 msgstr "Show/ hide theme's"
 
-#: admin/index.php:575 admin/update/install_update.php:78
+#: admin/index.php:540 admin/update/install_update.php:78
 #: admin/views/gedcom_export.php:310 admin/views/maps.php:36
 #: admin/views/maps_settings.php:16 admin/views/menu.php:56
 #: admin/views/settings_admin.php:8 admin/views/settings_admin.php:40
@@ -623,132 +623,132 @@ msgstr "Show/ hide theme's"
 msgid "Settings"
 msgstr "Settings"
 
-#: admin/index.php:577 admin/index.php:579 admin/views/menu.php:57
+#: admin/index.php:542 admin/index.php:544 admin/views/menu.php:57
 #: admin/views/settings_admin.php:45
 msgid "Homepage"
 msgstr "Homepage"
 
-#: admin/index.php:580
+#: admin/index.php:545
 msgid "Homepage favourites"
 msgstr "Homepage favourites"
 
-#: admin/index.php:581 admin/views/settings_homepage.php:355
+#: admin/index.php:546 admin/views/settings_homepage.php:355
 msgid "Slideshow on the homepage"
 msgstr "Slideshow on the homepage"
 
-#: admin/index.php:585 admin/views/menu.php:58
+#: admin/index.php:550 admin/views/menu.php:58
 #: admin/views/settings_admin.php:50
 msgid "Special settings"
 msgstr "Special settings"
 
-#: admin/index.php:587 admin/views/settings_special.php:9
+#: admin/index.php:552 admin/views/settings_special.php:9
 msgid "Jewish settings"
 msgstr "Jewish settings"
 
-#: admin/index.php:588 admin/views/settings_special.php:59
+#: admin/index.php:553 admin/views/settings_special.php:59
 #: admin/views/settings_special.php:62
 msgid "Sitemap"
 msgstr "Sitemap"
 
-#: admin/index.php:591 admin/views/edit_cms_pages.php:8 admin/views/menu.php:59
+#: admin/index.php:556 admin/views/edit_cms_pages.php:8 admin/views/menu.php:59
 #: admin/views/settings_homepage.php:101 admin/views/settings_homepage.php:236
 msgid "CMS Own pages"
 msgstr "CMS Own pages"
 
-#: admin/index.php:592 admin/views/language_editor.php:160
+#: admin/index.php:557 admin/views/language_editor.php:160
 #: admin/views/menu.php:60
 msgid "Language editor"
 msgstr "Language editor"
 
-#: admin/index.php:593 admin/views/menu.php:61 admin/views/prefix_editor.php:19
+#: admin/index.php:558 admin/views/menu.php:61 admin/views/prefix_editor.php:19
 msgid "Prefix editor"
 msgstr "Prefix editor"
 
-#: admin/index.php:598 admin/views/index_admin.php:528 admin/views/menu.php:67
+#: admin/index.php:563 admin/views/index_admin.php:528 admin/views/menu.php:67
 #: admin/views/menu.php:70
 msgid "Family trees"
 msgstr "Family trees"
 
-#: admin/index.php:600 admin/views/groups.php:222 admin/views/menu.php:71
+#: admin/index.php:565 admin/views/groups.php:225 admin/views/menu.php:71
 #: admin/views/tree_data.php:46
 msgid "Pictures/ create thumbnails"
 msgstr "Pictures/ create thumbnails"
 
-#: admin/index.php:602 admin/views/gedcom_import.php:213
+#: admin/index.php:567 admin/views/gedcom_import.php:213
 #: admin/views/index_admin.php:383 admin/views/thumbs.php:24
 msgid "Picture settings"
 msgstr "Picture settings"
 
-#: admin/index.php:603 admin/views/thumbs.php:27 admin/views/thumbs.php:129
+#: admin/index.php:568 admin/views/thumbs.php:27 admin/views/thumbs.php:129
 #: admin/views/thumbs.php:134
 msgid "Create thumbnails"
 msgstr "Create thumbnails"
 
-#: admin/index.php:604 admin/views/thumbs.php:33
+#: admin/index.php:569 admin/views/thumbs.php:33
 msgid "Photo album categories"
 msgstr "Photo album categories"
 
-#: admin/index.php:607 admin/views/menu.php:72 admin/views/notes.php:13
+#: admin/index.php:572 admin/views/menu.php:72 admin/views/notes.php:13
 msgid "Notes"
 msgstr "Notes"
 
-#: admin/index.php:609 admin/views/menu.php:73 admin/views/tree_check.php:16
+#: admin/index.php:574 admin/views/menu.php:73 admin/views/tree_check.php:16
 #: admin/views/tree_check.php:31
 msgid "Family tree data check"
 msgstr "Family tree data check"
 
-#: admin/index.php:611 admin/views/tree_check.php:34
+#: admin/index.php:576 admin/views/tree_check.php:34
 #: admin/views/tree_check.php:49 admin/views/tree_check_consistency.php:39
 msgid "Check consistency of dates"
 msgstr "Check consistency of dates"
 
-#: admin/index.php:612 admin/views/tree_check.php:37
+#: admin/index.php:577 admin/views/tree_check.php:37
 msgid "Find invalid dates"
 msgstr "Find invalid dates"
 
-#: admin/index.php:613 admin/views/tree_check.php:40
+#: admin/index.php:578 admin/views/tree_check.php:40
 #: admin/views/tree_check.php:62
 msgid "Check database integrity"
 msgstr "Check database integrity"
 
-#: admin/index.php:616 admin/views/menu.php:74 admin/views/tree_check.php:43
+#: admin/index.php:581 admin/views/menu.php:74 admin/views/tree_check.php:43
 msgid "View latest changes"
 msgstr "View latest changes"
 
-#: admin/index.php:618 admin/views/cal_date.php:60
-#: admin/views/editor_person.php:663 admin/views/groups.php:428
+#: admin/index.php:583 admin/views/cal_date.php:60
+#: admin/views/editor_person.php:663 admin/views/groups.php:431
 #: admin/views/menu.php:75
 msgid "Calculated birth date"
 msgstr "Calculated birth date"
 
-#: admin/index.php:620 admin/views/editor.php:1082
-#: admin/views/editor_person.php:652 admin/views/groups.php:420
+#: admin/index.php:585 admin/views/editor.php:1082
+#: admin/views/editor_person.php:652 admin/views/groups.php:423
 #: app/Model/ChatGenealogyApiModel.php:469
 msgid "Privacy filter"
 msgstr "Privacy filter"
 
-#: admin/index.php:623 admin/views/menu.php:76
+#: admin/index.php:588 admin/views/menu.php:76
 msgid "Gedcom export"
 msgstr "Gedcom export"
 
-#: admin/index.php:624 admin/views/backup.php:32
+#: admin/index.php:589 admin/views/backup.php:32
 #: admin/views/index_admin.php:365 admin/views/index_admin.php:369
 #: admin/views/menu.php:77
 msgid "Database backup"
 msgstr "Database backup"
 
-#: admin/index.php:625 admin/views/admin_statistics.php:8
+#: admin/index.php:590 admin/views/admin_statistics.php:8
 #: admin/views/menu.php:78 admin/views/users.php:54 views/help.php:95
 #: views/layout.php:658
 msgid "Statistics"
 msgstr "Statistics"
 
-#: admin/index.php:631 admin/views/menu.php:88
+#: admin/index.php:596 admin/views/menu.php:88
 msgid "Persons and families"
 msgstr "Persons and families"
 
-#: admin/index.php:632 admin/views/edit_source.php:67
-#: admin/views/groups.php:337 admin/views/menu.php:89
+#: admin/index.php:597 admin/views/edit_source.php:67
+#: admin/views/groups.php:340 admin/views/menu.php:89
 #: app/Controller/SourcesController.php:31 include/ShowSourcesFootnotes.php:26
 #: include/TreeMerge.php:802 views/ancestor_report_pdf.php:283
 #: views/family_pdf.php:545 views/help.php:86 views/layout.php:616
@@ -756,46 +756,46 @@ msgstr "Persons and families"
 msgid "Sources"
 msgstr "Sources"
 
-#: admin/index.php:633 admin/views/edit_repository.php:25
+#: admin/index.php:598 admin/views/edit_repository.php:25
 #: admin/views/menu.php:90
 msgid "Repositories"
 msgstr "Repositories"
 
-#: admin/index.php:634 admin/views/edit_address.php:22
+#: admin/index.php:599 admin/views/edit_address.php:22
 #: admin/views/gedcom_export.php:408 admin/views/menu.php:91
 msgid "Shared addresses"
 msgstr "Shared addresses"
 
-#: admin/index.php:635 admin/views/edit_rename_place.php:25
+#: admin/index.php:600 admin/views/edit_rename_place.php:25
 #: admin/views/menu.php:92 admin/views/tree_check_changes.php:57
 #: views/help.php:76 views/list.php:602 views/list_places_families.php:210
 msgid "Places"
 msgstr "Places"
 
-#: admin/index.php:636 admin/views/maps.php:30 admin/views/menu.php:95
+#: admin/index.php:601 admin/views/maps.php:30 admin/views/menu.php:95
 #: views/help.php:105 views/layout.php:667
 msgid "World map"
 msgstr "World map"
 
-#: admin/index.php:642 admin/views/menu.php:103 admin/views/menu.php:106
+#: admin/index.php:607 admin/views/menu.php:103 admin/views/menu.php:106
 #: admin/views/users.php:11
 msgid "Users"
 msgstr "Users"
 
-#: admin/index.php:643 admin/views/groups.php:41 admin/views/menu.php:107
+#: admin/index.php:608 admin/views/groups.php:41 admin/views/menu.php:107
 #: admin/views/thumbs.php:178
 msgid "User groups"
 msgstr "User groups"
 
-#: admin/index.php:645 admin/views/log.php:28 admin/views/menu.php:108
+#: admin/index.php:610 admin/views/log.php:28 admin/views/menu.php:108
 msgid "Log"
 msgstr "Log"
 
-#: admin/index.php:648 admin/views/index_admin.php:457 admin/views/log.php:32
+#: admin/index.php:613 admin/views/index_admin.php:457 admin/views/log.php:32
 msgid "Logfile users"
 msgstr "Logfile users"
 
-#: admin/index.php:649 admin/views/log.php:35
+#: admin/index.php:614 admin/views/log.php:35
 msgid "IP Blacklist"
 msgstr "IP Blacklist"
 
@@ -1595,8 +1595,8 @@ msgstr "Close"
 #: admin/views/editor_relation.php:610 admin/views/editor_relation.php:760
 #: admin/views/editor_relation.php:837 admin/views/editor_relation.php:912
 #: admin/views/editor_relation.php:1026 admin/views/editor_relation.php:1066
-#: admin/views/editor_sources.php:252 admin/views/groups.php:580
-#: admin/views/groups.php:597 admin/views/partial/editor_addresses.php:222
+#: admin/views/editor_sources.php:252 admin/views/groups.php:583
+#: admin/views/groups.php:600 admin/views/partial/editor_addresses.php:222
 #: admin/views/settings_homepage.php:99 admin/views/settings_homepage.php:149
 #: admin/views/settings_homepage.php:234 include/EditorEvent.php:1146
 #: include/ProcessText.php:143 views/addresses.php:43 views/family.php:1231
@@ -1657,7 +1657,7 @@ msgstr ""
 msgid "Pages"
 msgstr "Pages"
 
-#: admin/views/edit_cms_pages.php:16 admin/views/groups.php:129
+#: admin/views/edit_cms_pages.php:16 admin/views/groups.php:132
 msgid "Menu"
 msgstr "Menu"
 
@@ -1757,11 +1757,11 @@ msgstr "CMS Settings"
 
 #: admin/views/edit_cms_pages.php:312 admin/views/editor_user_settings.php:74
 #: admin/views/extensions.php:39 admin/views/extensions.php:57
-#: admin/views/groups.php:106 admin/views/groups.php:130
-#: admin/views/groups.php:216 admin/views/groups.php:338
-#: admin/views/groups.php:373 admin/views/groups.php:421
-#: admin/views/groups.php:659 admin/views/groups.php:710
-#: admin/views/groups.php:800 admin/views/log.php:98
+#: admin/views/groups.php:106 admin/views/groups.php:133
+#: admin/views/groups.php:219 admin/views/groups.php:341
+#: admin/views/groups.php:376 admin/views/groups.php:424
+#: admin/views/groups.php:662 admin/views/groups.php:713
+#: admin/views/groups.php:803 admin/views/log.php:98
 #: admin/views/maps_settings.php:73 admin/views/settings.php:36
 #: admin/views/settings.php:197 admin/views/settings.php:280
 #: admin/views/settings.php:342 admin/views/settings.php:463
@@ -1822,19 +1822,16 @@ msgstr "Set per language"
 
 #: admin/views/edit_rename_place.php:30 admin/views/edit_rename_place.php:104
 #, php-format
-#| msgid "places"
 msgid "%d places"
 msgstr "%d places"
 
 #: admin/views/edit_rename_place.php:33
 #, php-format
-#| msgid "with coordinates"
 msgid "%d with coordinates"
 msgstr "%d with coordinates"
 
 #: admin/views/edit_rename_place.php:36
 #, php-format
-#| msgid "without coordinates"
 msgid "%d without coordinates"
 msgstr "%d without coordinates"
 
@@ -1844,19 +1841,16 @@ msgstr "Only not used"
 
 #: admin/views/edit_rename_place.php:39
 #, php-format
-#| msgid "not used"
 msgid "%d not used"
 msgstr "%d not used"
 
 #: admin/views/edit_rename_place.php:51
 #, php-format
-#| msgid "%d of %d locations geocoded successfully."
 msgid "%1$d of %2$d locations geocoded successfully."
 msgstr "%1$d of %2$d locations geocoded successfully."
 
 #: admin/views/edit_rename_place.php:58
 #, php-format
-#| msgid "Not found:"
 msgid "Not found: %s"
 msgstr "Not found: %s"
 
@@ -1878,25 +1872,21 @@ msgstr "Filter places…"
 
 #: admin/views/edit_rename_place.php:113
 #, php-format
-#| msgid "events"
 msgid "%d events"
 msgstr "%d events"
 
 #: admin/views/edit_rename_place.php:114
 #, php-format
-#| msgid "addresses"
 msgid "%d addresses"
 msgstr "%d addresses"
 
 #: admin/views/edit_rename_place.php:115
 #, php-format
-#| msgid "sources"
 msgid "%d sources"
 msgstr "%d sources"
 
 #: admin/views/edit_rename_place.php:116
 #, php-format
-#| msgid "connections"
 msgid "%d connections"
 msgstr "%d connections"
 
@@ -1982,7 +1972,6 @@ msgid "Events"
 msgstr "Events"
 
 #: admin/views/edit_rename_place.php:318 admin/views/edit_rename_place.php:380
-#| msgid "Other uses = shared addresses and source records."
 msgid "Other uses (shared addresses and source records)"
 msgstr "Other uses (shared addresses and source records)"
 
@@ -1992,7 +1981,6 @@ msgstr "Other uses"
 
 #: admin/views/edit_rename_place.php:372
 #, php-format
-#| msgid "Show all"
 msgid "Show all %d"
 msgstr "Show all %d"
 
@@ -2011,9 +1999,6 @@ msgstr "Cancel"
 
 #: admin/views/edit_rename_place.php:462
 #, php-format
-#| msgid ""
-#| "This will look up coordinates for %d locations one by one (1 per second). "
-#| "Estimated time: %s. Continue?"
 msgid ""
 "This will look up coordinates for %1$d locations one by one (1 per second). "
 "Estimated time: %2$s. Continue?"
@@ -3116,7 +3101,7 @@ msgstr ""
 "These are settings PER USER, it's also possible to set these setting PER "
 "USER GROUP."
 
-#: admin/views/editor_user_settings.php:72 admin/views/groups.php:708
+#: admin/views/editor_user_settings.php:72 admin/views/groups.php:711
 #: admin/views/maps_locations.php:115 admin/views/notes.php:20
 #: admin/views/trees.php:38 views/help.php:68 views/help.php:72
 #: views/help.php:76 views/help.php:81 views/layout.php:584 views/list.php:423
@@ -3124,11 +3109,11 @@ msgstr ""
 msgid "Family tree"
 msgstr "Family tree"
 
-#: admin/views/editor_user_settings.php:73 admin/views/groups.php:709
+#: admin/views/editor_user_settings.php:73 admin/views/groups.php:712
 msgid "Show tree?"
 msgstr "Show tree?"
 
-#: admin/views/editor_user_settings.php:74 admin/views/groups.php:710
+#: admin/views/editor_user_settings.php:74 admin/views/groups.php:713
 msgid "Edit tree?"
 msgstr "Edit tree?"
 
@@ -3705,39 +3690,53 @@ msgstr "REMOVE GROUP"
 msgid "Group name"
 msgstr "Group name"
 
-#: admin/views/groups.php:118 admin/views/install.php:109
+#: admin/views/groups.php:118
+msgid "Role"
+msgstr "Role"
+
+#: admin/views/groups.php:120 admin/views/tree_data.php:54
+msgid "Standard"
+msgstr "Standard"
+
+#: admin/views/groups.php:121 admin/views/groups.php:705
+#: admin/views/index_admin.php:567 admin/views/menu.php:85
+#: include/PersonPopup.php:144
+msgid "Editor"
+msgstr "Editor"
+
+#: admin/views/groups.php:122 admin/views/install.php:109
 msgid "Administrator"
 msgstr "Administrator"
 
-#: admin/views/groups.php:124
+#: admin/views/groups.php:127
 msgid "Save statistics data"
 msgstr "Save statistics data"
 
-#: admin/views/groups.php:134
+#: admin/views/groups.php:137
 msgid "Birthday RSS in main menu"
 msgstr "Birthday RSS in main menu"
 
-#: admin/views/groups.php:139
+#: admin/views/groups.php:142
 msgid "INFORMATION menu: show \"CMS\" pages"
 msgstr "INFORMATION menu: show \"CMS\" pages"
 
-#: admin/views/groups.php:144
+#: admin/views/groups.php:147
 msgid "Chat menu: show \"Chat Genealogy\" page"
 msgstr "Chat menu: show \"Chat Genealogy\" page"
 
-#: admin/views/groups.php:149
+#: admin/views/groups.php:152
 msgid "FAMILY TREE menu: show \"Persons\" submenu"
 msgstr "FAMILY TREE menu: show \"Individuals\" submenu"
 
-#: admin/views/groups.php:154
+#: admin/views/groups.php:157
 msgid "FAMILY TREE menu: show \"Names\" submenu"
 msgstr "FAMILY TREE menu: show \"Names\" submenu"
 
-#: admin/views/groups.php:159
+#: admin/views/groups.php:162
 msgid "FAMILY TREE menu: show \"Places\" submenu"
 msgstr "FAMILY TREE menu: show \"Places\" submenu"
 
-#: admin/views/groups.php:164
+#: admin/views/groups.php:167
 msgid ""
 "FAMILY TREE menu: show \"Addresses\" submenu (only shown if there really are "
 "addresses)"
@@ -3745,23 +3744,23 @@ msgstr ""
 "FAMILY TREE menu: show \"Addresses\" submenu (only shown if there really are "
 "addresses)"
 
-#: admin/views/groups.php:169
+#: admin/views/groups.php:172
 msgid "FAMILY TREE menu: show \"Photobook\" submenu"
 msgstr "FAMILY TREE menu: show \"Photobook\" submenu"
 
-#: admin/views/groups.php:174
+#: admin/views/groups.php:177
 msgid "TOOLS menu: show \"Anniversary\" (birthday list) submenu"
 msgstr "TOOLS menu: show \"Anniversary\" (birthday list) submenu"
 
-#: admin/views/groups.php:179
+#: admin/views/groups.php:182
 msgid "TOOLS menu: show \"Statistics\" submenu"
 msgstr "TOOLS menu: show \"Statistics\" submenu"
 
-#: admin/views/groups.php:184
+#: admin/views/groups.php:187
 msgid "TOOLS menu: show \"Relationship Calculator\" submenu"
 msgstr "TOOLS menu: show \"Relationship Calculator\" submenu"
 
-#: admin/views/groups.php:189
+#: admin/views/groups.php:192
 msgid ""
 "TOOLS menu: show \"Google maps\" submenu (only shown if geolocation database "
 "was created)"
@@ -3769,7 +3768,7 @@ msgstr ""
 "TOOLS menu: show \"Google maps\" submenu (only shown if geolocation database "
 "was created)"
 
-#: admin/views/groups.php:194
+#: admin/views/groups.php:197
 msgid ""
 "TOOLS menu: show \"Contact\" submenu (only shown if tree owner and email "
 "were entered)"
@@ -3777,27 +3776,27 @@ msgstr ""
 "TOOLS menu: show \"Contact\" submenu (only shown if tree owner and email "
 "were entered)"
 
-#: admin/views/groups.php:199
+#: admin/views/groups.php:202
 msgid "TOOLS menu: show \"Latest changes\" submenu"
 msgstr "TOOLS menu: show \"Latest changes\" submenu"
 
-#: admin/views/groups.php:204
+#: admin/views/groups.php:207
 msgid "Show \"Login\" link (can be changed in group \"guest\" only)"
 msgstr "Show \"Login\" link (can be changed in group \"guest\" only)"
 
-#: admin/views/groups.php:210
+#: admin/views/groups.php:213
 msgid "Is allowed to change password"
 msgstr "Is allowed to change password"
 
-#: admin/views/groups.php:215 admin/views/tree_merge_settings.php:21
+#: admin/views/groups.php:218 admin/views/tree_merge_settings.php:21
 msgid "General"
 msgstr "General"
 
-#: admin/views/groups.php:220 views/partial/family_top_line.php:108
+#: admin/views/groups.php:223 views/partial/family_top_line.php:108
 msgid "Show pictures"
 msgstr "Show pictures"
 
-#: admin/views/groups.php:221
+#: admin/views/groups.php:224
 msgid ""
 "(option can only be disabled if option \"Show photobook in submenu\" is "
 "disabled)"
@@ -3805,145 +3804,145 @@ msgstr ""
 "(option can only be disabled if option \"Show photobook in submenu\" is "
 "disabled)"
 
-#: admin/views/groups.php:228
+#: admin/views/groups.php:231
 msgid "Show Gedcom number (from gedcom file)"
 msgstr "Show Gedcom number (from gedcom file)"
 
-#: admin/views/groups.php:233
+#: admin/views/groups.php:236
 msgid "Show residence and address"
 msgstr "Show residence and address"
 
-#: admin/views/groups.php:238
+#: admin/views/groups.php:241
 msgid "Show places with bapt., birth, death and cemetery."
 msgstr "Show places with bapt., birth, death and cemetery."
 
-#: admin/views/groups.php:243
+#: admin/views/groups.php:246
 msgid "Show religion (with bapt. and wedding)"
 msgstr "Show religion (with bapt. and wedding)"
 
-#: admin/views/groups.php:248
+#: admin/views/groups.php:251
 msgid "Show date and place (i.e. with birth, bapt., death, cemetery.)"
 msgstr "Show date and place (i.e. with birth, bapt., death, cemetery.)"
 
-#: admin/views/groups.php:258
+#: admin/views/groups.php:261
 msgid "Show name in indexes"
 msgstr "Show name in indexes"
 
-#: admin/views/groups.php:268
+#: admin/views/groups.php:271
 msgid "Show events"
 msgstr "Show events"
 
-#: admin/views/groups.php:273
+#: admin/views/groups.php:276
 msgid "Show own code"
 msgstr "Show own code"
 
-#: admin/views/groups.php:279
+#: admin/views/groups.php:282
 msgid "Default presentation of family page"
 msgstr "Default presentation of family page"
 
-#: admin/views/groups.php:282 views/partial/family_top_line.php:52
+#: admin/views/groups.php:285 views/partial/family_top_line.php:52
 msgid "Compact view"
 msgstr "Compact view"
 
-#: admin/views/groups.php:283 admin/views/groups.php:284 views/list.php:558
+#: admin/views/groups.php:286 admin/views/groups.php:287 views/list.php:558
 #: views/list_places_families.php:179 views/partial/family_top_line.php:56
 #: views/partial/family_top_line.php:60
 msgid "Expanded view"
 msgstr "Expanded view"
 
-#: admin/views/groups.php:291
+#: admin/views/groups.php:294
 msgid "Default presentation of Google maps in family page"
 msgstr "Default presentation of Google maps in family page"
 
-#: admin/views/groups.php:294
+#: admin/views/groups.php:297
 msgid "Show Google maps"
 msgstr "Show Google maps"
 
-#: admin/views/groups.php:295
+#: admin/views/groups.php:298
 msgid "Hide Google maps"
 msgstr "Hide Google maps"
 
-#: admin/views/groups.php:302
+#: admin/views/groups.php:305
 msgid "Show age of living person"
 msgstr "Show age of living person"
 
-#: admin/views/groups.php:308
+#: admin/views/groups.php:311
 msgid "Show \"PDF Report\" button in family screen and reports"
 msgstr "Show \"PDF Report\" button in family screen and reports"
 
-#: admin/views/groups.php:314
+#: admin/views/groups.php:317
 msgid "Show \"RTF Report\" button in family screen and reports"
 msgstr "Show \"RTF Report\" button in family screen and reports"
 
-#: admin/views/groups.php:320
+#: admin/views/groups.php:323
 msgid "Generate citations (can be used as source)."
 msgstr "Generate citations (can be used as source)."
 
-#: admin/views/groups.php:325
+#: admin/views/groups.php:328
 msgid "User is allowed to add notes/ remarks by a person in the family tree"
 msgstr "User is allowed to add notes/ remarks by a person in the family tree"
 
-#: admin/views/groups.php:325
+#: admin/views/groups.php:328
 msgid "Disabled in group \"Guest\""
 msgstr "Disabled in group \"Guest\""
 
-#: admin/views/groups.php:331
+#: admin/views/groups.php:334
 msgid "User can see notes/ remarks added by other users in the family tree"
 msgstr "User can see notes/ remarks added by other users in the family tree"
 
-#: admin/views/groups.php:343
+#: admin/views/groups.php:346
 msgid "Don't show sources"
 msgstr "Don't show sources"
 
-#: admin/views/groups.php:344
+#: admin/views/groups.php:347
 msgid "Only show source titles"
 msgstr "Only show source titles"
 
-#: admin/views/groups.php:345
+#: admin/views/groups.php:348
 msgid "Show sources and menu sources"
 msgstr "Show sources and menu sources"
 
-#: admin/views/groups.php:356
+#: admin/views/groups.php:359
 msgid "Default presentation of source"
 msgstr "Default presentation of source"
 
-#: admin/views/groups.php:359 views/partial/family_top_line.php:71
+#: admin/views/groups.php:362 views/partial/family_top_line.php:71
 msgid "Show source"
 msgstr "Show source"
 
-#: admin/views/groups.php:360 views/partial/family_top_line.php:75
+#: admin/views/groups.php:363 views/partial/family_top_line.php:75
 msgid "Show source as footnote"
 msgstr "Show source as footnote"
 
-#: admin/views/groups.php:361 views/partial/family_top_line.php:79
+#: admin/views/groups.php:364 views/partial/family_top_line.php:79
 msgid "Hide sources"
 msgstr "Hide sources"
 
-#: admin/views/groups.php:367
+#: admin/views/groups.php:370
 msgid "Show restricted source"
 msgstr "Show restricted source"
 
-#: admin/views/groups.php:372 views/partial/family_top_line.php:119
+#: admin/views/groups.php:375 views/partial/family_top_line.php:119
 msgid "Texts"
 msgstr "Texts"
 
-#: admin/views/groups.php:378
+#: admin/views/groups.php:381
 msgid "Default presentation of text"
 msgstr "Default presentation of text"
 
-#: admin/views/groups.php:381 views/partial/family_top_line.php:122
+#: admin/views/groups.php:384 views/partial/family_top_line.php:122
 msgid "Show texts"
 msgstr "Show texts"
 
-#: admin/views/groups.php:382 views/partial/family_top_line.php:126
+#: admin/views/groups.php:385 views/partial/family_top_line.php:126
 msgid "Show texts in popup screen"
 msgstr "Show texts in popup screen"
 
-#: admin/views/groups.php:383 views/partial/family_top_line.php:130
+#: admin/views/groups.php:386 views/partial/family_top_line.php:130
 msgid "Hide texts"
 msgstr "Hide texts"
 
-#: admin/views/groups.php:389
+#: admin/views/groups.php:392
 msgid ""
 "Show hidden text/ own remarks (text between # characters in text fields, "
 "example: #check birthday#)"
@@ -3951,57 +3950,57 @@ msgstr ""
 "Show hidden text/ own remarks (text between # characters in text fields, "
 "example: #check birthday#)"
 
-#: admin/views/groups.php:404
+#: admin/views/groups.php:407
 msgid "Show text with person"
 msgstr "Show text with person"
 
-#: admin/views/groups.php:410
+#: admin/views/groups.php:413
 msgid "Show text with bapt., birth, death, cemetery"
 msgstr "Show text with bapt., birth, death, cemetery"
 
-#: admin/views/groups.php:415
+#: admin/views/groups.php:418
 msgid "Show text with pre-nuptial etc."
 msgstr "Show text with pre-nuptial etc."
 
-#: admin/views/groups.php:427
+#: admin/views/groups.php:430
 msgid "Use privacy profile"
 msgstr "Use privacy profile"
 
-#: admin/views/groups.php:428
+#: admin/views/groups.php:431
 #, php-format
 msgid "Use %s to calculate privacy filter birthdates."
 msgstr "Use %s to calculate privacy filter birthdates."
 
-#: admin/views/groups.php:429
+#: admin/views/groups.php:432
 #, php-format
 msgid "If needed use: %s per family tree."
 msgstr "If needed use: %s per family tree."
 
-#: admin/views/groups.php:429 admin/views/tree_data.php:51
+#: admin/views/groups.php:432 admin/views/tree_data.php:51
 msgid "Tree privacy"
 msgstr "Tree privacy"
 
-#: admin/views/groups.php:434
+#: admin/views/groups.php:437
 msgid "Set a default privacy profile"
 msgstr "Set a default privacy profile"
 
-#: admin/views/groups.php:437
+#: admin/views/groups.php:440
 msgid "Privacy profile: high (don't show names, hide data)"
 msgstr "Privacy profile: high (don't show names, hide data)"
 
-#: admin/views/groups.php:441
+#: admin/views/groups.php:444
 msgid "Privacy profile: medium (partly show names, hide data)"
 msgstr "Privacy profile: medium (partly show names, hide data)"
 
-#: admin/views/groups.php:445
+#: admin/views/groups.php:448
 msgid "Privacy profile: low (show names, hide data)"
 msgstr "Privacy profile: low (show names, hide data)"
 
-#: admin/views/groups.php:486 admin/views/groups.php:491
+#: admin/views/groups.php:489 admin/views/groups.php:494
 msgid "Activate privacy filter"
 msgstr "Activate privacy filter"
 
-#: admin/views/groups.php:492
+#: admin/views/groups.php:495
 msgid ""
 "TIP: the best privacy filter is your genealogy program<br>\n"
 "If possible, try to filter with that"
@@ -4009,11 +4008,11 @@ msgstr ""
 "TIP: the best privacy filter is your genealogy program<br>\n"
 "If possible, try to filter with that"
 
-#: admin/views/groups.php:500
+#: admin/views/groups.php:503
 msgid "Privacy filter settings"
 msgstr "Privacy filter settings"
 
-#: admin/views/groups.php:506
+#: admin/views/groups.php:509
 #, php-format
 msgid ""
 "%s (alive or deceased), Aldfaer (death sign), Haza-data (filter living "
@@ -4022,45 +4021,45 @@ msgstr ""
 "%s (alive or deceased), Aldfaer (death sign), Haza-data (filter living "
 "persons)"
 
-#: admin/views/groups.php:512
+#: admin/views/groups.php:515
 msgid "Privacy filter, filter persons born in or after this year"
 msgstr "Privacy filter, filter individuals born in or after this year"
 
-#: admin/views/groups.php:519 admin/views/groups.php:536
-#: admin/views/groups.php:563 views/timeline.php:356
+#: admin/views/groups.php:522 admin/views/groups.php:539
+#: admin/views/groups.php:566 views/timeline.php:356
 msgid "Year"
 msgstr "Year"
 
-#: admin/views/groups.php:529
+#: admin/views/groups.php:532
 msgid "Privacy filter, filter persons deceased in or after this year"
 msgstr "Privacy filter, filter individuals deceased in or after this year"
 
-#: admin/views/groups.php:546
+#: admin/views/groups.php:549
 msgid "Also filter data of deceased persons (for filter 2)"
 msgstr "Also filter data of deceased individuals (for filter 2)"
 
-#: admin/views/groups.php:551
+#: admin/views/groups.php:554
 msgid "Privacy filter exceptions"
 msgstr "Privacy filter exceptions"
 
-#: admin/views/groups.php:556
+#: admin/views/groups.php:559
 msgid "DO show privacy data of persons (with the following text in own code)"
 msgstr ""
 "DO show privacy data of individuals (with the following text in own code)"
 
-#: admin/views/groups.php:573
+#: admin/views/groups.php:576
 msgid "HIDE privacy data of persons (with the following text in own code)"
 msgstr "HIDE privacy data of individuals (with the following text in own code)"
 
-#: admin/views/groups.php:590
+#: admin/views/groups.php:593
 msgid "TOTALLY filter persons (with the following text in own code)"
 msgstr "TOTALLY filter individuals (with the following text in own code)"
 
-#: admin/views/groups.php:607
+#: admin/views/groups.php:610
 msgid "Extra privacy filter option"
 msgstr "Extra privacy filter option"
 
-#: admin/views/groups.php:612
+#: admin/views/groups.php:615
 msgid ""
 "Show persons with no date information<br>\n"
 "<i>with these persons the privacy filter cannot calculate if they are alive</"
@@ -4070,15 +4069,15 @@ msgstr ""
 "<i>with these individuals the privacy filter cannot calculate if they are "
 "alive</i>"
 
-#: admin/views/groups.php:618
+#: admin/views/groups.php:621
 msgid "With privacy show names"
 msgstr "With privacy show names"
 
-#: admin/views/groups.php:623
+#: admin/views/groups.php:626
 msgid "Show initials: D. E. Duck"
 msgstr "Show initials: D. E. Duck"
 
-#: admin/views/groups.php:629
+#: admin/views/groups.php:632
 msgid ""
 "Genealogical copy protection<br>\n"
 "<i>family browsing disabled, no family trees</i>"
@@ -4086,40 +4085,39 @@ msgstr ""
 "Genealogical copy protection<br>\n"
 "<i>family browsing disabled, no family trees</i>"
 
-#: admin/views/groups.php:657
+#: admin/views/groups.php:660
 msgid "Save all changes"
 msgstr "Save all changes"
 
-#: admin/views/groups.php:701
+#: admin/views/groups.php:704
 msgid "Hide or show family trees per user group."
 msgstr "Hide or show family trees per user group."
 
-#: admin/views/groups.php:702 admin/views/index_admin.php:567
-#: admin/views/menu.php:85 include/PersonPopup.php:144
-msgid "Editor"
-msgstr "Editor"
+#: admin/views/groups.php:705
+msgid ""
+"Editor users log in with username and password and can only use the editor "
+"pages."
+msgstr ""
+"Editor users log in with username and password and can only use the editor "
+"pages."
 
-#: admin/views/groups.php:702
-msgid "If an .htpasswd file is used: add username in .htpasswd file."
-msgstr "If an .htpasswd file is used: add username in .htpasswd file."
-
-#: admin/views/groups.php:703
+#: admin/views/groups.php:706
 msgid "These settings can also be set per user!"
 msgstr "These settings can also be set per user!"
 
-#: admin/views/groups.php:795
+#: admin/views/groups.php:798
 msgid "Hide or show photo categories per user group."
 msgstr "Hide or show photo categories per user group."
 
-#: admin/views/groups.php:799 admin/views/thumbs.php:793
+#: admin/views/groups.php:802 admin/views/thumbs.php:793
 msgid "Category prefix"
 msgstr "Category prefix"
 
-#: admin/views/groups.php:800
+#: admin/views/groups.php:803
 msgid "Show category?"
 msgstr "Show category?"
 
-#: admin/views/groups.php:842
+#: admin/views/groups.php:845
 msgid "No photo categories available."
 msgstr "No photo categories available."
 
@@ -6856,10 +6854,6 @@ msgstr ""
 "E-mail address will not be shown on the site: an e-mail form will be "
 "generated!"
 
-#: admin/views/tree_data.php:54
-msgid "Standard"
-msgstr "Standard"
-
 #: admin/views/tree_data.php:55
 msgid "FILTER ALL persons"
 msgstr "FILTER ALL individuals"
@@ -7623,7 +7617,7 @@ msgid "Some persons could not be displayed due to privacy settings."
 msgstr "Some persons could not be displayed due to privacy settings."
 
 #: app/Model/ChatGenealogyApiModel.php:256
-#: app/Model/ChatGenealogyApiModel.php:404 app/Model/MapsModel.php:316
+#: app/Model/ChatGenealogyApiModel.php:404 app/Model/MapsModel.php:319
 msgid "Results are limited."
 msgstr "Results are limited."
 
@@ -8276,15 +8270,15 @@ msgstr "User updated his/ her profile"
 msgid "All persons born here: "
 msgstr "All persons born here: "
 
-#: googlemaps/namesearch.php:126
+#: googlemaps/namesearch.php:129
 msgid "Persons born here until "
 msgstr "Persons born here until "
 
-#: googlemaps/namesearch.php:144
+#: googlemaps/namesearch.php:150
 msgid "All persons that died here: "
 msgstr "All persons that died here: "
 
-#: googlemaps/namesearch.php:157
+#: googlemaps/namesearch.php:166
 msgid "Persons that died here until "
 msgstr "Persons that died here until "
 
@@ -11333,6 +11327,9 @@ msgstr "Select a theme"
 #: views/user_settings.php:119 views/user_settings.php:122
 msgid "Standard-colours"
 msgstr "Standard-colours"
+
+#~ msgid "If an .htpasswd file is used: add username in .htpasswd file."
+#~ msgstr "If an .htpasswd file is used: add username in .htpasswd file."
 
 #~ msgid "Show only not used places"
 #~ msgstr "Show only not used places"

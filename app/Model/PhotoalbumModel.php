@@ -74,15 +74,15 @@ class PhotoalbumModel extends BaseModel
 
                         $photoalbum['category_name'][$row['photocat_prefix']] = __('NO NAME');
                         // check if name for this category exists for this language
-                        $qry2 = "SELECT * FROM humo_photocat WHERE photocat_prefix ='" . $row['photocat_prefix'] . "' AND photocat_language ='" . $selected_language . "'";
-                        $result2 = $this->dbh->query($qry2);
+                        $result2 = $this->dbh->prepare("SELECT * FROM humo_photocat WHERE photocat_prefix=? AND photocat_language=?");
+                        $result2->execute([$row['photocat_prefix'], $selected_language]);
                         if ($result2->rowCount() != 0) {
                             $catnameDb = $result2->fetch(PDO::FETCH_OBJ);
                             $photoalbum['category_name'][$row['photocat_prefix']] = $catnameDb->photocat_name;
                         } else {
                             // check if default name exists for this category
-                            $qry3 = "SELECT * FROM humo_photocat WHERE photocat_prefix ='" . $row['photocat_prefix'] . "' AND photocat_language ='default'";
-                            $result3 = $this->dbh->query($qry3);
+                            $result3 = $this->dbh->prepare("SELECT * FROM humo_photocat WHERE photocat_prefix=? AND photocat_language='default'");
+                            $result3->execute([$row['photocat_prefix']]);
                             if ($result3->rowCount() != 0) {
                                 $catnameDb = $result3->fetch(PDO::FETCH_OBJ);
                                 $photoalbum['category_name'][$row['photocat_prefix']] = $catnameDb->photocat_name;
@@ -122,11 +122,11 @@ class PhotoalbumModel extends BaseModel
         $photoalbum['media_files'] = [];
 
         // *** Create an array of all pics with person_id's. Also check for OBJECT (Family Tree Maker GEDCOM file) ***
-        $qry = "SELECT * FROM humo_events
-            WHERE (event_tree_id='" . $this->tree_id . "' AND event_connect_kind='person' AND event_kind='picture' AND event_connect_id NOT LIKE '')
-            OR (event_tree_id='" . $this->tree_id . "' AND event_kind='object')
-            ORDER BY event_event";
-        $picqry = $this->dbh->query($qry);
+        $picqry = $this->dbh->prepare("SELECT * FROM humo_events
+            WHERE (event_tree_id=? AND event_connect_kind='person' AND event_kind='picture' AND event_connect_id NOT LIKE '')
+            OR (event_tree_id=? AND event_kind='object')
+            ORDER BY event_event");
+        $picqry->execute([$this->tree_id, $this->tree_id]);
         while ($picqryDb = $picqry->fetch(PDO::FETCH_OBJ)) {
             $picname = $picqryDb->event_event;
 
@@ -164,12 +164,11 @@ class PhotoalbumModel extends BaseModel
 
             // *** Use search field (search for person) to show pictures ***
             if ($search_media) {
-                $safeTextDb = new SafeTextDb();
-                $quicksearch = str_replace(" ", "%", $safeTextDb->safe_text_db($search_media));
-                $querie = "SELECT pers_firstname, pers_prefix, pers_lastname FROM humo_persons
-                    WHERE pers_tree_id='" . $this->tree_id . "' AND pers_id='" . $picqryDb->person_id . "'
-                    AND CONCAT(pers_firstname,REPLACE(pers_prefix,'_',' '),pers_lastname) LIKE '%$quicksearch%'";
-                $persoon = $this->dbh->query($querie);
+                $quicksearch = str_replace(" ", "%", $search_media);
+                $persoon = $this->dbh->prepare("SELECT pers_firstname, pers_prefix, pers_lastname FROM humo_persons
+                    WHERE pers_tree_id=? AND pers_id=?
+                    AND CONCAT(pers_firstname,REPLACE(pers_prefix,'_',' '),pers_lastname) LIKE ?");
+                $persoon->execute([$this->tree_id, $picqryDb->person_id, '%' . $quicksearch . '%']);
                 $personDb = $persoon->fetch(PDO::FETCH_OBJ);
                 if (!$personDb) {
                     $process_picture = false;
@@ -196,8 +195,9 @@ class PhotoalbumModel extends BaseModel
                     //$picture_text2.=$name["standard_name"];
                 } else {
                     // *** OBJECTS: Family Tree Maker GEDCOM file ***
-                    $connect_qry = $this->dbh->query("SELECT connect_connect_id FROM humo_connections
-                        WHERE connect_tree_id='" . $this->tree_id . "' AND connect_sub_kind='pers_object' AND connect_source_id='" . $picqryDb->event_gedcomnr . "'");
+                    $connect_qry = $this->dbh->prepare("SELECT connect_connect_id FROM humo_connections
+                        WHERE connect_tree_id=? AND connect_sub_kind='pers_object' AND connect_source_id=?");
+                    $connect_qry->execute([$this->tree_id, $picqryDb->event_gedcomnr]);
                     while ($connectDb = $connect_qry->fetch(PDO::FETCH_OBJ)) {
                         $personDb = $this->db_functions->get_person($connectDb->connect_connect_id);
                         $privacy = $personPrivacy->get_privacy($personDb);

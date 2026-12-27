@@ -96,29 +96,45 @@ class GedcomExport extends GedcomExportFunctions
             //echo '<p>'.$this->buffer;
 
             // *** Count records in all tables for Bootstrap progress bar ***
-            $total = $this->dbh->query("SELECT COUNT(*) FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "'");
+            $total = $this->dbh->prepare("SELECT COUNT(*) FROM humo_persons WHERE pers_tree_id=?");
+
+            $total->execute([$this->tree_id]);
             $total = $total->fetch();
             $nr_records = $total[0];
 
-            $count_fam = $this->dbh->query("SELECT COUNT(fam_id) FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "'");
+            $count_fam = $this->dbh->prepare("SELECT COUNT(fam_id) FROM humo_families WHERE fam_tree_id=?");
+
+
+            $count_fam->execute([$this->tree_id]);
             $count_famDb = $count_fam->fetch();
             $nr_records += $count_famDb[0];
 
-            $total = $this->dbh->query("SELECT COUNT(*) FROM humo_sources WHERE source_tree_id='" . $this->tree_id . "'");
+            $total = $this->dbh->prepare("SELECT COUNT(*) FROM humo_sources WHERE source_tree_id=?");
+
+
+            $total->execute([$this->tree_id]);
             $total = $total->fetch();
             $nr_records += $total[0];
 
             if ($gedcom_texts == 'yes') {
-                $total = $this->dbh->query("SELECT COUNT(*) FROM humo_texts WHERE text_tree_id='" . $this->tree_id . "'");
+                $total = $this->dbh->prepare("SELECT COUNT(*) FROM humo_texts WHERE text_tree_id=?");
+
+                $total->execute([$this->tree_id]);
                 $total = $total->fetch();
                 $nr_records += $total[0];
             }
 
-            $total = $this->dbh->query("SELECT COUNT(*) FROM humo_addresses WHERE address_tree_id='" . $this->tree_id . "'");
+            $total = $this->dbh->prepare("SELECT COUNT(*) FROM humo_addresses WHERE address_tree_id=?");
+
+
+            $total->execute([$this->tree_id]);
             $total = $total->fetch();
             $nr_records += $total[0];
 
-            $total = $this->dbh->query("SELECT COUNT(*) FROM humo_repositories WHERE repo_tree_id='" . $this->tree_id . "'");
+            $total = $this->dbh->prepare("SELECT COUNT(*) FROM humo_repositories WHERE repo_tree_id=?");
+
+
+            $total->execute([$this->tree_id]);
             $total = $total->fetch();
             $nr_records += $total[0];
 
@@ -247,7 +263,9 @@ class GedcomExport extends GedcomExportFunctions
                 $export_addresses = false;
             }
             if ($export_addresses) {
-                $address_qry = $this->dbh->query("SELECT * FROM humo_addresses WHERE address_tree_id='" . $this->tree_id . "' AND address_shared='1'");
+                $address_qry = $this->dbh->prepare("SELECT * FROM humo_addresses WHERE address_tree_id=? AND address_shared='1'");
+
+                $address_qry->execute([$this->tree_id]);
                 while ($addressDb = $address_qry->fetch(PDO::FETCH_OBJ)) {
                     $this->buffer = '0 @' . $addressDb->address_gedcomnr . "@ RESI\r\n";
 
@@ -304,15 +322,6 @@ class GedcomExport extends GedcomExportFunctions
                 $this->perc = $this->update_bootstrap_bar();
             }
 
-            // *** Bootstrap bar ***
-?>
-            <script>
-                var bar = document.querySelector(".progress-bar");
-                bar.style.width = 100 + "%";
-                bar.innerText = 100 + "%";
-            </script>
-
-<?php
             fwrite($fh, '0 TRLR');
             fclose($fh);
         }

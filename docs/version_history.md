@@ -5,6 +5,48 @@ title: Version history
 
 # Version history
 
+## Version 7.2.2
+
+### INSTALL
+
+- We advise to use PHP version 8.0 - 8.4 (we tested in PHP version 8.4.27).
+- Use the automatically update method in HuMo-genealogy or go to download page, for manual update: https://github.com/HuubMons/HuMo-genealogy
+- Install or update HuMo-genealogy:
+* If your website is important, please test an update in a seperate environment (using a seperate database).
+* First backup your database.
+1) Go to admin page.
+2) Install new HuMo-genealogy version.
+3) Click the link "Main menu". A message will be shown if there is a database update.
+
+### LANGUAGES
+
+- Updated language files from: https://www.transifex.com/organization/humo-gen Thanks to all translators!
+
+### NEW
+
+- Ancestor reports: lone mother shown in mother position, thanks to Joe (#184).
+- Ancestor chart: choose number of generations (3 to 8), thanks to Joe (#183).
+
+### IMPROVED
+
+- Fanchart image: no serialize/unserialize for PNG data.
+- DbFunctions, Editor, EditorEvent, UserSettings and TreeMerge: prepared statements.
+- Theme switcher: theme names are escaped.
+- CmsPages, Index, ListNames, Photoalbum, StatsPersons and UserSettings models: prepared statements.
+- GEDCOM export: spinner instead of progress bar, prepared statements in GedcomExport.
+- Fanchart: white borders between cells.
+- Ancestor sheet: rounded person boxes with spacing.
+- User groups: "Role" label for Standard, Editor or Administrator option.
+
+### BUGS
+
+- Fresh installation fixed: installation page is reachable, no database update screen and no warnings.
+- GEDCOM download: only for logged-in administrator or editor.
+- Visitor IP: Cloudflare header is only trusted when the request really comes from Cloudflare.
+- GEDCOM export: prepared statements.
+- Source connections: prepared statement in SourceModel.
+- Source page: names with quotes are shown correctly, no HTML codes in text.
+
 ## Version 7.2.1 (25-12-2026)
 
 ### INSTALL

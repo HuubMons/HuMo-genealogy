@@ -55,9 +55,9 @@ if (isset($_POST['submit_button'])) {
     </div>
 -->
 
-    <!-- Bootstrap progress bar -->
-    <div class="progress" style="height:20px">
-        <div class="progress-bar"></div>
+    <!-- Bootstrap spinner: progress bar does not work reliably on all hosts -->
+    <div class="spinner-border" id="export_spinner" role="status">
+        <span class="visually-hidden">Loading...</span>
     </div>
 
     <?= __('GEDCOM file will be exported to gedcom_files/ folder'); ?><br>
@@ -70,6 +70,9 @@ if (isset($tree_id) and isset($_POST['submit_button'])) {
     $gedcomExport = new \Genealogy\Include\GedcomExport($dbh, $db_functions, $humo_option, $tree_id);
     $gedcomExport->exportGedcom($export);
 ?>
+    <script>
+        document.getElementById("export_spinner").style.display = "none";
+    </script>
     <?= __('GEDCOM file is generated'); ?><br>
 
     <form method="POST" action="include/gedcom_download.php?page=export" target="_blank">
