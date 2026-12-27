@@ -14,12 +14,15 @@ class UserSettings
     private function get_user($dbh)
     {
         if (isset($_SESSION["user_name"]) && is_numeric($_SESSION["user_id"])) {
-            $qry = "SELECT * FROM humo_users WHERE user_id='" . $_SESSION["user_id"] . "'";
+            $qry = "SELECT * FROM humo_users WHERE user_id=?";
+            $params = [$_SESSION["user_id"]];
         } else {
             // *** For guest account ("gast" is only used for backward compatibility) ***
             $qry = "SELECT * FROM humo_users WHERE user_name='gast' OR user_name='guest'";
+            $params = [];
         }
-        $userqry = $dbh->query($qry);
+        $userqry = $dbh->prepare($qry);
+        $userqry->execute($params);
         try {
             $userDb = $userqry->fetch(PDO::FETCH_OBJ);
         } catch (PDOException $e) {
@@ -39,7 +42,8 @@ class UserSettings
 
         // *** No user (for example during installation): use guest group ***
         $group_id = $userDb ? $userDb->user_group_id : 3;
-        $groupsql = $dbh->query("SELECT * FROM humo_groups WHERE group_id='" . $group_id . "'");
+        $groupsql = $dbh->prepare("SELECT * FROM humo_groups WHERE group_id=?");
+        $groupsql->execute([$group_id]);
         try {
             $groupDb = $groupsql->fetch(PDO::FETCH_OBJ);
         } catch (PDOException $e) {

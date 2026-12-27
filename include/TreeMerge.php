@@ -493,7 +493,8 @@ class TreeMerge
                         $showtext = "[" . __('Read text') . "]";
                         if (substr($left_item, 0, 2) === "@N") {
                             // not plain text but @N23@ -> look it up in humo_texts
-                            $notes = $this->dbh->query("SELECT text_text FROM humo_texts WHERE text_tree_id='" . $this->trees['tree_id'] . "' AND text_gedcomnr ='" . substr($left_item, 1, -1) . "'");
+                            $notes = $this->dbh->prepare("SELECT text_text FROM humo_texts WHERE text_tree_id=? AND text_gedcomnr=?");
+                            $notes->execute([$this->trees['tree_id'], substr($left_item, 1, -1)]);
                             $notesDb = $notes->fetch(PDO::FETCH_OBJ);
                             $notetext = $notesDb->text_text;
                         } else {
@@ -517,7 +518,8 @@ class TreeMerge
                     $showtext = "[" . __('Read text') . "]";
                     if (substr($right_item, 0, 2) === "@N") {
                         // not plain text but @N23@ -> look it up in humo_texts
-                        $notes = $this->dbh->query("SELECT text_text FROM humo_texts WHERE text_tree_id='" . $this->trees['tree_id'] . "' AND text_gedcomnr ='" . substr($right_item, 1, -1) . "'");
+                        $notes = $this->dbh->prepare("SELECT text_text FROM humo_texts WHERE text_tree_id=? AND text_gedcomnr=?");
+                        $notes->execute([$this->trees['tree_id'], substr($right_item, 1, -1)]);
                         $notesDb = $notes->fetch(PDO::FETCH_OBJ);
                         $notetext = $notesDb->text_text;
                     } else {
@@ -550,10 +552,12 @@ class TreeMerge
     {
         $l_address = $l_picture = $l_profession = $l_source = $l_event = $l_birth_decl_witness = $l_baptism_witness = $l_death_decl_witness = $l_burial_witness = $l_name = $l_nobility = $l_title = $l_lordship = $l_URL = $l_else = array();
         $r_address = $r_picture = $r_profession = $r_source = $r_event = $r_birth_decl_witness = $r_baptism_witness = $r_death_decl_witness = $r_burial_witness = $r_name = $r_nobility = $r_title = $r_lordship = $r_URL = $r_else = array();
-        $left_events = $this->dbh->query("SELECT * FROM humo_events WHERE event_tree_id='" . $this->trees['tree_id'] . "'
-            AND (event_connect_kind='person' OR event_kind='ASSO') AND event_connect_id ='" . $left_ged . "' ORDER BY event_kind ");
-        $right_events = $this->dbh->query("SELECT * FROM humo_events WHERE event_tree_id='" . $this->trees['tree_id'] . "'
-            AND (event_connect_kind='person' OR event_kind='ASSO') AND event_connect_id ='" . $right_ged . "' ORDER BY event_kind ");
+        $left_events = $this->dbh->prepare("SELECT * FROM humo_events WHERE event_tree_id=?
+            AND (event_connect_kind='person' OR event_kind='ASSO') AND event_connect_id=? ORDER BY event_kind");
+        $left_events->execute([$this->trees['tree_id'], $left_ged]);
+        $right_events = $this->dbh->prepare("SELECT * FROM humo_events WHERE event_tree_id=?
+            AND (event_connect_kind='person' OR event_kind='ASSO') AND event_connect_id=? ORDER BY event_kind");
+        $right_events->execute([$this->trees['tree_id'], $right_ged]);
 
         if ($right_events->rowCount() > 0) {
             // no use doing this if right has no events at all...
@@ -704,13 +708,15 @@ class TreeMerge
                             if (substr($value, 0, 2) === '@I') {
                                 // this is a person GEDCOM number, not plain text -> show the name
                                 $value = str_replace('@', '', $value);
-                                $result = $this->dbh->query("SELECT pers_lastname, pers_firstname FROM humo_persons WHERE pers_tree_id='" . $this->trees['tree_id'] . "' AND pers_gedcomnumber = '" . $value . "'");
+                                $result = $this->dbh->prepare("SELECT pers_lastname, pers_firstname FROM humo_persons WHERE pers_tree_id=? AND pers_gedcomnumber=?");
+                                $result->execute([$this->trees['tree_id'], $value]);
                                 $resultDb = $result->fetch(PDO::FETCH_OBJ);
                                 $value = $resultDb->pers_firstname . ' ' . $resultDb->pers_lastname;
                             }
                             if ($this_event == 'picture') {
                                 // show link to pic
-                                $familyTreeQry = $this->dbh->query("SELECT * FROM humo_trees WHERE tree_id='" . $this->trees['tree_id'] . "'");
+                                $familyTreeQry = $this->dbh->prepare("SELECT * FROM humo_trees WHERE tree_id=?");
+                                $familyTreeQry->execute([$this->trees['tree_id']]);
                                 $familyTree = $familyTreeQry->fetch(PDO::FETCH_OBJ);
                                 $tree_pict_path = $familyTree->tree_pict_path;
                                 $dir = '../' . $tree_pict_path;
@@ -743,12 +749,14 @@ class TreeMerge
                             if (substr($value, 0, 2) === '@I') {
                                 // this is a person gedcom number, not plain text
                                 $value = str_replace('@', '', $value);
-                                $result = $this->dbh->query("SELECT pers_lastname, pers_firstname FROM humo_persons WHERE pers_tree_id='" . $this->trees['tree_id'] . "' AND pers_gedcomnumber = '" . $value . "'");
+                                $result = $this->dbh->prepare("SELECT pers_lastname, pers_firstname FROM humo_persons WHERE pers_tree_id=? AND pers_gedcomnumber=?");
+                                $result->execute([$this->trees['tree_id'], $value]);
                                 $resultDb = $result->fetch(PDO::FETCH_OBJ);
                                 $value = $resultDb->pers_firstname . ' ' . $resultDb->pers_lastname;
                             }
                             if ($this_event == 'picture') {
-                                $familyTreeQry = $this->dbh->query("SELECT * FROM humo_trees WHERE tree_id='" . $this->trees['tree_id'] . "'");
+                                $familyTreeQry = $this->dbh->prepare("SELECT * FROM humo_trees WHERE tree_id=?");
+                                $familyTreeQry->execute([$this->trees['tree_id']]);
                                 $familyTree = $familyTreeQry->fetch(PDO::FETCH_OBJ);
                                 $tree_pict_path = $familyTree->tree_pict_path;
                                 $dir = '../' . $tree_pict_path;
@@ -779,12 +787,14 @@ class TreeMerge
     private function show_sources_merge($left_ged, $right_ged)
     {
         // This was disabled!
-        $left_sources = $this->dbh->query("SELECT * FROM humo_connections
-            WHERE connect_tree_id='" . $this->trees['tree_id'] . "' AND connect_connect_id ='" . $left_ged . "'
-            AND LOCATE('source',connect_sub_kind)!=0 ORDER BY connect_sub_kind ");
-        $right_sources = $this->dbh->query("SELECT * FROM humo_connections
-            WHERE connect_tree_id='" . $this->trees['tree_id'] . "' AND connect_connect_id ='" . $right_ged . "'
-            AND LOCATE('source',connect_sub_kind)!=0 ORDER BY connect_sub_kind ");
+        $left_sources = $this->dbh->prepare("SELECT * FROM humo_connections
+            WHERE connect_tree_id=? AND connect_connect_id=?
+            AND LOCATE('source',connect_sub_kind)!=0 ORDER BY connect_sub_kind");
+        $left_sources->execute([$this->trees['tree_id'], $left_ged]);
+        $right_sources = $this->dbh->prepare("SELECT * FROM humo_connections
+            WHERE connect_tree_id=? AND connect_connect_id=?
+            AND LOCATE('source',connect_sub_kind)!=0 ORDER BY connect_sub_kind");
+        $right_sources->execute([$this->trees['tree_id'], $right_ged]);
 
         /* Only processes person_source... Disabled in december 2022.
         $left_sources = $this->dbh->query("SELECT * FROM humo_connections
@@ -806,7 +816,8 @@ class TreeMerge
                     <?php
                     if ($left_sources->rowCount() > 0) {
                         while ($left_sourcesDb = $left_sources->fetch(PDO::FETCH_OBJ)) {
-                            $l_source = $this->dbh->query("SELECT source_title FROM humo_sources WHERE source_tree_id='" . $this->trees['tree_id'] . "' AND source_gedcomnr='" . $left_sourcesDb->connect_source_id . "'");
+                            $l_source = $this->dbh->prepare("SELECT source_title FROM humo_sources WHERE source_tree_id=? AND source_gedcomnr=?");
+                            $l_source->execute([$this->trees['tree_id'], $left_sourcesDb->connect_source_id]);
                             $result = $l_source->fetch(PDO::FETCH_OBJ);
                             if (isset($result->source_title)) {
                                 $title = $result->source_title;
@@ -832,7 +843,8 @@ class TreeMerge
                         if (!$left_sources->rowCount()) {
                             $checked = " checked";
                         }
-                        $r_source = $this->dbh->query("SELECT source_title FROM humo_sources WHERE source_tree_id='" . $this->trees['tree_id'] . "' AND source_gedcomnr='" . $right_sourcesDb->connect_source_id . "'");
+                        $r_source = $this->dbh->prepare("SELECT source_title FROM humo_sources WHERE source_tree_id=? AND source_gedcomnr=?");
+                        $r_source->execute([$this->trees['tree_id'], $right_sourcesDb->connect_source_id]);
                         $result = $r_source->fetch(PDO::FETCH_OBJ);
                         if (isset($result->source_title)) {
                             $title = $result->source_title;
@@ -857,12 +869,14 @@ class TreeMerge
     private function show_addresses_merge($left_ged, $right_ged)
     {
         // This part was disabled!
-        $left_addresses = $this->dbh->query("SELECT * FROM humo_connections
-            WHERE connect_tree_id='" . $this->trees['tree_id'] . "' AND connect_connect_id ='" . $left_ged . "'
-            AND LOCATE('address',connect_sub_kind)!=0 ORDER BY connect_sub_kind ");
-        $right_addresses = $this->dbh->query("SELECT * FROM humo_connections
-            WHERE connect_tree_id='" . $this->trees['tree_id'] . "' AND connect_connect_id ='" . $right_ged . "'
-            AND LOCATE('address',connect_sub_kind)!=0 ORDER BY connect_sub_kind ");
+        $left_addresses = $this->dbh->prepare("SELECT * FROM humo_connections
+            WHERE connect_tree_id=? AND connect_connect_id=?
+            AND LOCATE('address',connect_sub_kind)!=0 ORDER BY connect_sub_kind");
+        $left_addresses->execute([$this->trees['tree_id'], $left_ged]);
+        $right_addresses = $this->dbh->prepare("SELECT * FROM humo_connections
+            WHERE connect_tree_id=? AND connect_connect_id=?
+            AND LOCATE('address',connect_sub_kind)!=0 ORDER BY connect_sub_kind");
+        $right_addresses->execute([$this->trees['tree_id'], $right_ged]);
 
         /* DISABLED in december 2022. Only processes person_address.
         $left_addresses = $this->dbh->query("SELECT * FROM humo_connections
@@ -886,7 +900,8 @@ class TreeMerge
                     <?php
                     if ($left_addresses->rowCount() > 0) {
                         while ($left_addressesDb = $left_addresses->fetch(PDO::FETCH_OBJ)) {
-                            $l_address = $this->dbh->query("SELECT address_address, address_place FROM humo_addresses WHERE address_tree_id='" . $this->trees['tree_id'] . "' AND address_gedcomnr='" . $left_addressesDb->connect_item_id . "'");
+                            $l_address = $this->dbh->prepare("SELECT address_address, address_place FROM humo_addresses WHERE address_tree_id=? AND address_gedcomnr=?");
+                            $l_address->execute([$this->trees['tree_id'], $left_addressesDb->connect_item_id]);
                             $result = $l_address->fetch(PDO::FETCH_OBJ);
                             $title = $result->address_address . ' ' . $result->address_place;
                     ?>
@@ -908,7 +923,8 @@ class TreeMerge
                         if (!$left_addresses->rowCount()) {
                             $checked = " checked";
                         }
-                        $r_address = $this->dbh->query("SELECT address_address, address_place FROM humo_addresses WHERE address_tree_id='" . $this->trees['tree_id'] . "' AND address_gedcomnr='" . $right_addressesDb->connect_item_id . "'");
+                        $r_address = $this->dbh->prepare("SELECT address_address, address_place FROM humo_addresses WHERE address_tree_id=? AND address_gedcomnr=?");
+                        $r_address->execute([$this->trees['tree_id'], $right_addressesDb->connect_item_id]);
 
                         $result = $r_address->fetch(PDO::FETCH_OBJ);
                         $title = $result->address_address . ' ' . $result->address_place;
