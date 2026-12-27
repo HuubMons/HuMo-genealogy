@@ -12,6 +12,7 @@
 - Fanchart image: no serialize/unserialize for PNG data.
 - DbFunctions, Editor, EditorEvent, UserSettings and TreeMerge: prepared statements.
 - Theme switcher: theme names are escaped.
+- CmsPages, Index, ListNames, Photoalbum, StatsPersons and UserSettings models: prepared statements.
 - GEDCOM export: spinner instead of progress bar, prepared statements in GedcomExport.
 - Fanchart: white borders between cells.
 - Ancestor sheet: rounded person boxes with spacing.

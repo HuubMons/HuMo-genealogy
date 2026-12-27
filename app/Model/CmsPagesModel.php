@@ -81,8 +81,8 @@ class CmsPagesModel extends BaseModel
             $session_counter[] = $cms_pagesDb->page_id;
             $_SESSION["opslag_sessieteller"] = $session_counter;
             $itemteller = $cms_pagesDb->page_counter + 1;
-            $sql = "UPDATE humo_cms_pages SET page_counter='" . $itemteller . "' WHERE page_id=" . $cms_pagesDb->page_id . "";
-            $this->dbh->query($sql);
+            $sql = $this->dbh->prepare("UPDATE humo_cms_pages SET page_counter=? WHERE page_id=?");
+            $sql->execute([$itemteller, $cms_pagesDb->page_id]);
         }
 
         return $cms_pagesDb->page_text;

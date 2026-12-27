@@ -10,13 +10,14 @@ class ListNamesModel extends BaseModel
 {
     public function getAlphabetArray(): array
     {
-        $person_qry = "SELECT UPPER(substring(pers_lastname,1,1)) as first_character FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' GROUP BY first_character ORDER BY first_character";
+        $person_qry = "SELECT UPPER(substring(pers_lastname,1,1)) as first_character FROM humo_persons WHERE pers_tree_id=? GROUP BY first_character ORDER BY first_character";
 
         // *** Search pers_prefix for names like: "van Mons" ***
         if ($this->user['group_kindindex'] == "j") {
-            $person_qry = "SELECT UPPER(substring(CONCAT(pers_prefix,pers_lastname),1,1)) as first_character FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' GROUP BY first_character ORDER BY first_character";
+            $person_qry = "SELECT UPPER(substring(CONCAT(pers_prefix,pers_lastname),1,1)) as first_character FROM humo_persons WHERE pers_tree_id=? GROUP BY first_character ORDER BY first_character";
         }
-        $person_result = $this->dbh->query($person_qry);
+        $person_result = $this->dbh->prepare($person_qry);
+        $person_result->execute([$this->tree_id]);
         $alphabet = [];
         while ($personDb = $person_result->fetch(PDO::FETCH_OBJ)) {
             $alphabet[] = $personDb->first_character;
@@ -92,52 +93,56 @@ class ListNamesModel extends BaseModel
             // *** Order names as: van Mons
             // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
             $personqry = "SELECT pers_prefix, pers_lastname, count(pers_lastname) as count_last_names
-                FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND CONCAT(pers_prefix,pers_lastname) LIKE '" . $list_names["last_name"] . "%'
+                FROM humo_persons WHERE pers_tree_id=? AND CONCAT(pers_prefix,pers_lastname) LIKE ?
                 GROUP BY pers_prefix, pers_lastname ORDER BY CONCAT(pers_prefix, pers_lastname)";
 
             // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
             $count_qry = "SELECT pers_lastname, pers_prefix
-                FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND CONCAT(pers_prefix,pers_lastname) LIKE '" . $list_names["last_name"] . "%'
+                FROM humo_persons WHERE pers_tree_id=? AND CONCAT(pers_prefix,pers_lastname) LIKE ?
                 GROUP BY pers_prefix, pers_lastname";
 
             if ($list_names["last_name"] == 'all') {
                 // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
                 $personqry = "SELECT pers_prefix, pers_lastname, count(pers_lastname) as count_last_names
-                    FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' GROUP BY pers_prefix, pers_lastname ORDER BY CONCAT(pers_prefix, pers_lastname)";
+                    FROM humo_persons WHERE pers_tree_id=? GROUP BY pers_prefix, pers_lastname ORDER BY CONCAT(pers_prefix, pers_lastname)";
 
                 // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
-                $count_qry = "SELECT pers_prefix, pers_lastname FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' GROUP BY pers_prefix, pers_lastname";
+                $count_qry = "SELECT pers_prefix, pers_lastname FROM humo_persons WHERE pers_tree_id=? GROUP BY pers_prefix, pers_lastname";
             }
         } else {
             // Order names as: Mons, van
             // *** Select alphabet first_character ***
             // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
             $personqry = "SELECT pers_lastname, pers_prefix, count(pers_lastname) as count_last_names
-                FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_lastname LIKE '" . $list_names["last_name"] . "%'
+                FROM humo_persons WHERE pers_tree_id=? AND pers_lastname LIKE ?
                 GROUP BY pers_lastname, pers_prefix ORDER BY CONCAT(pers_lastname, pers_prefix)";
 
             // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
             $count_qry = "SELECT pers_lastname, pers_prefix
-                FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_lastname LIKE '" . $list_names["last_name"] . "%'
+                FROM humo_persons WHERE pers_tree_id=? AND pers_lastname LIKE ?
                 GROUP BY pers_lastname, pers_prefix";
 
             if ($list_names["last_name"] == 'all') {
                 // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
                 $personqry = "SELECT pers_lastname, pers_prefix, count(pers_lastname) as count_last_names
-                    FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' GROUP BY pers_lastname, pers_prefix ORDER BY CONCAT(pers_lastname, pers_prefix)";
+                    FROM humo_persons WHERE pers_tree_id=? GROUP BY pers_lastname, pers_prefix ORDER BY CONCAT(pers_lastname, pers_prefix)";
 
                 // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
-                $count_qry = "SELECT pers_lastname, pers_prefix FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' GROUP BY pers_lastname, pers_prefix";
+                $count_qry = "SELECT pers_lastname, pers_prefix FROM humo_persons WHERE pers_tree_id=? GROUP BY pers_lastname, pers_prefix";
             }
         }
 
         // *** Add limit to query (results per page) ***
         if ($list_names["max_names"] != '999') {
-            $personqry .= " LIMIT " . $list_names["item"] . "," . $list_names["max_names"];
+            $personqry .= " LIMIT " . (int) $list_names["item"] . "," . (int) $list_names["max_names"];
         }
 
-        //$list_names['show_name'] = [];
-        $person = $this->dbh->query($personqry);
+        $params = [$this->tree_id];
+        if ($list_names["last_name"] != 'all') {
+            $params[] = $list_names["last_name"] . '%';
+        }
+        $person = $this->dbh->prepare($personqry);
+        $person->execute($params);
         while ($personDb = $person->fetch(PDO::FETCH_OBJ)) {
             if ($personDb->pers_lastname == '') {
                 $personDb->pers_lastname = '...';
@@ -179,7 +184,8 @@ class ListNamesModel extends BaseModel
         }
 
         // *** Total number of persons for multiple pages ***
-        $result = $this->dbh->query($count_qry);
+        $result = $this->dbh->prepare($count_qry);
+        $result->execute($params);
         $list_names['count_persons'] = $result->rowCount();
 
         // *** If number of displayed surnames is "ALL" change value into number of surnames ***

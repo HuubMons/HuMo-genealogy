@@ -19,10 +19,10 @@ class UserSettingsModel extends BaseModel
     public function getUser()
     {
         if (isset($_SESSION['user_id']) && is_numeric($_SESSION['user_id'])) {
-            $qry = "SELECT * FROM humo_users LEFT JOIN humo_groups
+            $result = $this->dbh->prepare("SELECT * FROM humo_users LEFT JOIN humo_groups
                 ON humo_users.user_group_id=humo_groups.group_id
-                WHERE humo_users.user_id='" . $_SESSION['user_id'] . "'";
-            $result = $this->dbh->query($qry);
+                WHERE humo_users.user_id=?");
+            $result->execute([$_SESSION['user_id']]);
             if ($result->rowCount() > 0) {
                 $this->userDb = $result->fetch(PDO::FETCH_OBJ);
             }
@@ -67,8 +67,8 @@ class UserSettingsModel extends BaseModel
                     // *** 2FA Authenticator (2fa_code = code from 2FA authenticator) ***
                     if (!isset($_POST['user_2fa_enabled']) && $this->userDb->user_2fa_enabled) {
                         // *** Disable 2FA ***
-                        $sql = "UPDATE humo_users SET user_2fa_enabled='' WHERE user_id=" . $this->userDb->user_id;
-                        $this->dbh->query($sql);
+                        $sql = $this->dbh->prepare("UPDATE humo_users SET user_2fa_enabled='' WHERE user_id=?");
+                        $sql->execute([$this->userDb->user_id]);
                     }
                     if (isset($_POST['user_2fa_enabled']) && !$this->userDb->user_2fa_enabled) {
                         if ($_POST['2fa_code'] && is_numeric($_POST['2fa_code'])) {
@@ -78,8 +78,8 @@ class UserSettingsModel extends BaseModel
                             if (!$checkResult) {
                                 $result_message = __('Wrong 2FA code. Please enter valid 2FA code to enable 2FA authentication.') . '<br>';
                             } else {
-                                $sql = "UPDATE humo_users SET user_2fa_enabled='1' WHERE user_id=" . $this->userDb->user_id;
-                                $this->dbh->query($sql);
+                                $sql = $this->dbh->prepare("UPDATE humo_users SET user_2fa_enabled='1' WHERE user_id=?");
+                                $sql->execute([$this->userDb->user_id]);
                                 $result_message = __('Enabled 2FA authentication.') . '<br>';
                             }
                         } else {
