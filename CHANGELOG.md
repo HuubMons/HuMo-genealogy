@@ -4,4 +4,4 @@
 
 ### IMPROVED
 
-- TreeIndex model: prepared statements.
+- TreeIndex and Maps models: prepared statements.

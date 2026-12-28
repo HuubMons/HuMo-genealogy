@@ -89,8 +89,8 @@ class MapsModel extends BaseModel
         $maps['slider_year'] = date("Y");
 
         // check for stored min value, created with google maps admin menu
-        $query = "SELECT setting_value FROM humo_settings WHERE setting_variable='gslider_" . $tree_prefix_quoted . "' ";
-        $result = $this->dbh->query($query);
+        $result = $this->dbh->prepare("SELECT setting_value FROM humo_settings WHERE setting_variable=?");
+        $result->execute(['gslider_' . $tree_prefix_quoted]);
         if ($result->rowCount() > 0) {
             $sliderDb = $result->fetch(PDO::FETCH_OBJ);
             $maps['slider_min'] = $sliderDb->setting_value;
@@ -381,7 +381,7 @@ class MapsModel extends BaseModel
                     //OR humo_location.location_location = humo_persons.pers_bapt_place
                     //WHERE location_lat IS NOT NULL AND pers_tree_id='" . $this->tree_id . "'");
 
-                    $person_results = $this->dbh->query(
+                    $person_results = $this->dbh->prepare(
                         "SELECT 
                             p.pers_firstname, 
                             e_birth.place_id AS birth_place_id,
@@ -403,10 +403,11 @@ class MapsModel extends BaseModel
                             ON l_birth.location_id = e_birth.place_id
                         LEFT JOIN humo_location l_bapt
                             ON l_bapt.location_id = e_bapt.place_id
-                        WHERE p.pers_tree_id='" . $this->tree_id . "'
-                            AND p.pers_gedcomnumber ='" . $value . "'
+                        WHERE p.pers_tree_id=?
+                            AND p.pers_gedcomnumber=?
                             AND (e_birth.place_id IS NOT NULL OR e_bapt.place_id IS NOT NULL)"
                     );
+                    $person_results->execute([$this->tree_id, $value]);
 
 
                     $personDb = $person_results->fetch(PDO::FETCH_OBJ);
@@ -418,7 +419,7 @@ class MapsModel extends BaseModel
                         AND (pers_death_place !='' OR (pers_death_place ='' AND pers_buried_place !=''))");
                     */
 
-                    $person_results = $this->dbh->query(
+                    $person_results = $this->dbh->prepare(
                         "SELECT 
                             p.pers_firstname, 
                             e_death.place_id AS death_place_id,
@@ -440,10 +441,11 @@ class MapsModel extends BaseModel
                             ON l_death.location_id = e_death.place_id
                         LEFT JOIN humo_location l_burial
                             ON l_burial.location_id = e_burial.place_id
-                        WHERE p.pers_tree_id='" . $this->tree_id . "'
-                            AND p.pers_gedcomnumber ='" . $value . "'
+                        WHERE p.pers_tree_id=?
+                            AND p.pers_gedcomnumber=?
                             AND (e_death.place_id IS NOT NULL OR e_burial.place_id IS NOT NULL)"
                     );
+                    $person_results->execute([$this->tree_id, $value]);
 
                     $personDb = $person_results->fetch(PDO::FETCH_OBJ);
                 }
