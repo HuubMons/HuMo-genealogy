@@ -200,7 +200,8 @@ class TreeIndexModel extends BaseModel
 
                 // *** CMS page ***
                 if ($module_item[$i] == 'cms_page') {
-                    $page_qry = $this->dbh->query("SELECT * FROM humo_cms_pages WHERE page_id='" . $module_option_1[$i] . "' AND page_status!=''");
+                    $page_qry = $this->dbh->prepare("SELECT * FROM humo_cms_pages WHERE page_id=? AND page_status!=''");
+            $page_qry->execute([$module_option_1[$i]]);
                     $cms_pagesDb = $page_qry->fetch(PDO::FETCH_OBJ);
 
                     if ($cms_pagesDb->page_title) {
@@ -380,8 +381,9 @@ class TreeIndexModel extends BaseModel
         $cache_count = 0;
         $cache_exists = false;
         $cache_check = false; // *** Use cache for large family trees ***
-        $cacheqry = $this->dbh->query("SELECT * FROM humo_settings
-            WHERE setting_variable='cache_surnames' AND setting_tree_id='" . $this->tree_id . "'");
+        $cacheqry = $this->dbh->prepare("SELECT * FROM humo_settings
+            WHERE setting_variable='cache_surnames' AND setting_tree_id=?");
+        $cacheqry->execute([$this->tree_id]);
         $cacheDb = $cacheqry->fetch(PDO::FETCH_OBJ);
         if ($cacheDb) {
             $cache_exists = true;
@@ -409,9 +411,10 @@ class TreeIndexModel extends BaseModel
             // *** Renewed query because of ONLY_FULL_GROUP_BY setting in MySQL 5.7 (otherwise query will stop) ***
             $personqry = "SELECT pers_lastname, pers_prefix, count(pers_lastname) as count_last_names
                 FROM humo_persons
-                WHERE pers_tree_id='" . $this->tree_id . "' AND pers_lastname NOT LIKE ''
-                GROUP BY pers_lastname, pers_prefix ORDER BY count_last_names DESC LIMIT 0," . $max;
-            $person = $this->dbh->query($personqry);
+                WHERE pers_tree_id=? AND pers_lastname NOT LIKE ''
+                GROUP BY pers_lastname, pers_prefix ORDER BY count_last_names DESC LIMIT 0," . (int) $max;
+            $person = $this->dbh->prepare($personqry);
+            $person->execute([$this->tree_id]);
 
             while ($personDb = $person->fetch(PDO::FETCH_OBJ)) {
                 // *** Cache: only use cache if there are > 5.000 persons in database ***
@@ -656,12 +659,13 @@ class TreeIndexModel extends BaseModel
         $qry = "SELECT e.*, l.location_location AS event_place
             FROM humo_events e
             LEFT JOIN humo_location l ON e.place_id = l.location_id
-            WHERE e.event_tree_id='" . $this->tree_id . "' 
+            WHERE e.event_tree_id=? 
             AND e.event_kind='picture' 
             AND (e.event_connect_kind='person' OR e.event_connect_kind='family')  
             AND e.event_connect_id NOT LIKE ''
             ORDER BY RAND()";
-        $picqry = $this->dbh->query($qry);
+        $picqry = $this->dbh->prepare($qry);
+        $picqry->execute([$this->tree_id]);
 
         // We will go unique-random aproach than only randomness
         // 'ORDER BY RAND' is pseudorandom. It's still not random - now im implementing uniqueness
@@ -785,7 +789,8 @@ class TreeIndexModel extends BaseModel
                 $link_text[] = $item[1];
                 $link_order[] = $data2Db->setting_order;
             }
-            $person = $this->dbh->query("SELECT pers_id FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_own_code NOT LIKE ''");
+            $person = $this->dbh->prepare("SELECT pers_id FROM humo_persons WHERE pers_tree_id=? AND pers_own_code NOT LIKE ''");
+            $person->execute([$this->tree_id]);
             while ($person2Db = $person->fetch(PDO::FETCH_OBJ)) {
                 // *** Get person with ID to have all fields available (for privacy check) ***
                 $personDb = $this->db_functions->get_person_with_id($person2Db->pers_id);
@@ -824,8 +829,9 @@ class TreeIndexModel extends BaseModel
         $cache_count = 0;
         $cache_exists = false;
         $cache_check = false; // *** Use cache for large family trees ***
-        $cacheqry = $this->dbh->query("SELECT * FROM humo_settings
-            WHERE setting_variable='cache_alphabet' AND setting_tree_id='" . $this->tree_id . "'");
+        $cacheqry = $this->dbh->prepare("SELECT * FROM humo_settings
+            WHERE setting_variable='cache_alphabet' AND setting_tree_id=?");
+        $cacheqry->execute([$this->tree_id]);
         $cacheDb = $cacheqry->fetch(PDO::FETCH_OBJ);
         if ($cacheDb) {
             $cache_exists = true;
@@ -847,16 +853,17 @@ class TreeIndexModel extends BaseModel
 
         if ($cache_check == false) {
             $personqry = "SELECT UPPER(LEFT(pers_lastname,1)) as first_character FROM humo_persons
-                WHERE pers_tree_id='" . $this->tree_id . "' AND LEFT(CONCAT(pers_prefix,pers_lastname),1)!=''
+                WHERE pers_tree_id=? AND LEFT(CONCAT(pers_prefix,pers_lastname),1)!=''
                 GROUP BY first_character ORDER BY first_character";
             // *** If "van Mons" is selected, also check pers_prefix ***
             if ($this->user['group_kindindex'] == "j") {
                 $personqry = "SELECT UPPER(LEFT(CONCAT(pers_prefix,pers_lastname),1)) as first_character FROM humo_persons
-                    WHERE pers_tree_id='" . $this->tree_id . "' AND LEFT(CONCAT(pers_prefix,pers_lastname),1)!=''
+                    WHERE pers_tree_id=? AND LEFT(CONCAT(pers_prefix,pers_lastname),1)!=''
                     GROUP BY first_character ORDER BY first_character";
             }
 
-            $person = $this->dbh->query($personqry);
+            $person = $this->dbh->prepare($personqry);
+            $person->execute([$this->tree_id]);
             $count_first_character = $person->rowCount();
             while ($personDb = $person->fetch(PDO::FETCH_OBJ)) {
                 // *** Cache: only use cache if there are > 5.000 persons in database ***
@@ -915,8 +922,8 @@ class TreeIndexModel extends BaseModel
             }
         }
 
-        $person = "SELECT pers_patronym FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_patronym LIKE '_%' AND pers_lastname ='' LIMIT 0,1";
-        $personDb = $this->dbh->query($person);
+        $personDb = $this->dbh->prepare("SELECT pers_patronym FROM humo_persons WHERE pers_tree_id=? AND pers_patronym LIKE '_%' AND pers_lastname ='' LIMIT 0,1");
+        $personDb->execute([$this->tree_id]);
         if ($personDb->rowCount() > 0) {
             $path_tmp = $this->processLinks->get_link($this->uri_path, 'list', $this->tree_id, true);
             $path_tmp .= 'index_list=patronym';
