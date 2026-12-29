@@ -2511,7 +2511,7 @@ class GedcomImport
             pers_new_user_id = :pers_new_user_id,
             pers_changed_user_id = :pers_changed_user_id,
             pers_new_datetime = :pers_new_datetime
-            " . $this->changed_datetime('pers_changed_datetime', $person["changed_date"], $person["changed_time"]);
+            " . $this->changed_datetime('pers_changed_datetime', $person["changed_date"], $person["changed_time"], $person["new_date"], $person["new_time"]);
 
         $stmt = $this->dbh->prepare($sql);
         $stmt->execute([
@@ -4384,7 +4384,7 @@ class GedcomImport
             fam_new_user_id = :fam_new_user_id,
             fam_changed_user_id = :fam_changed_user_id,
             fam_new_datetime = :fam_new_datetime"
-            . $this->changed_datetime('fam_changed_datetime', $family["changed_date"], $family["changed_time"]);
+            . $this->changed_datetime('fam_changed_datetime', $family["changed_date"], $family["changed_time"], $family["new_date"], $family["new_time"]);
         $stmt = $this->dbh->prepare($sql);
         $stmt->execute([
             ':fam_tree_id' => $this->tree_id,
@@ -4511,7 +4511,7 @@ class GedcomImport
                     source_new_user_id = :source_new_user_id,
                     source_changed_user_id = :source_changed_user_id,
                     source_new_datetime = :source_new_datetime"
-                    . $this->changed_datetime('source_changed_datetime', $this->source['changed_date'][$i], $this->source['changed_time'][$i]);
+                    . $this->changed_datetime('source_changed_datetime', $this->source['changed_date'][$i], $this->source['changed_time'][$i], $this->source['new_date'][$i], $this->source['new_time'][$i]);
 
                 $stmt = $this->dbh->prepare($sql);
                 $stmt->execute([
@@ -5019,7 +5019,7 @@ class GedcomImport
             text_text = :text_text,
             text_new_user_id = :text_new_user_id,
             text_changed_user_id = :text_changed_user_id,
-            text_new_datetime = :text_new_datetime" . $this->changed_datetime('text_changed_datetime', $text['changed_date'], $text['changed_time']);
+            text_new_datetime = :text_new_datetime" . $this->changed_datetime('text_changed_datetime', $text['changed_date'], $text['changed_time'], $text['new_date'], $text['new_time']);
         $stmt = $this->dbh->prepare($sql);
         $stmt->execute([
             ':text_tree_id' => $this->tree_id,
@@ -5607,7 +5607,7 @@ class GedcomImport
             source_new_user_id = :source_new_user_id,
             source_changed_user_id = :source_changed_user_id,
             source_new_datetime = :source_new_datetime"
-            . $this->changed_datetime('source_changed_datetime', $source['changed_date'], $source['changed_time']);
+            . $this->changed_datetime('source_changed_datetime', $source['changed_date'], $source['changed_time'], $source['new_date'], $source['new_time']);
         $stmt = $this->dbh->prepare($sql);
         $stmt->execute([
             ':source_tree_id' => $this->tree_id,
@@ -5949,7 +5949,7 @@ class GedcomImport
             repo_new_user_id = :repo_new_user_id,
             repo_changed_user_id = :repo_changed_user_id,
             repo_new_datetime = :repo_new_datetime"
-            . $this->changed_datetime('repo_changed_datetime', $repo['repo_changed_date'], $repo['repo_changed_time']);
+            . $this->changed_datetime('repo_changed_datetime', $repo['repo_changed_date'], $repo['repo_changed_time'], $repo['repo_new_date'], $repo['repo_new_time']);
         $stmt = $this->dbh->prepare($sql);
         $stmt->execute([
             ':repo_tree_id' => $this->tree_id,
@@ -6251,7 +6251,7 @@ class GedcomImport
             address_new_user_id = :address_new_user_id,
             address_changed_user_id = :address_changed_user_id,
             address_new_datetime = :address_new_datetime"
-            . $this->changed_datetime('address_changed_datetime', $address['changed_date'], $address['changed_time']);
+            . $this->changed_datetime('address_changed_datetime', $address['changed_date'], $address['changed_time'], $address['new_date'], $address['new_time']);
         $stmt = $this->dbh->prepare($sql);
         $stmt->execute([
             ':address_tree_id' => $this->tree_id,
@@ -7566,13 +7566,16 @@ class GedcomImport
         }
     }
 
-    public function changed_datetime($item, $changed_date, $changed_time)
+    public function changed_datetime($item, $changed_date, $changed_time, $new_date = '', $new_time = '')
     {
-        $changed_datetime = '';
-        if ($changed_date) {
-            $changed_datetime = ", " . $item . " = '" . date('Y-m-d H:i:s', strtotime($changed_date . ' ' . $changed_time)) .  "'";
+        if (!$changed_date && $new_date) {
+            $changed_date = $new_date;
+            $changed_time = $new_time;
         }
-        return $changed_datetime;
+        if ($changed_date) {
+            return ", " . $item . " = '" . date('Y-m-d H:i:s', strtotime($changed_date . ' ' . $changed_time)) . "'";
+        }
+        return ", " . $item . " = NULL";
     }
 
     function get_created_changed()

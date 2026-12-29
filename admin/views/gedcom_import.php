@@ -1720,7 +1720,7 @@ elseif ($trees['step'] == '4') {
                 }
 
                 if (!empty($fields)) {
-                    $sql = "UPDATE humo_persons SET " . implode(', ', $fields) . " WHERE pers_id = :pers_id";
+                    $sql = "UPDATE humo_persons SET " . implode(', ', $fields) . ", pers_changed_datetime = pers_changed_datetime WHERE pers_id = :pers_id";
                     $stmt = $dbh->prepare($sql);
                     $stmt->execute($params);
                 }
@@ -1914,7 +1914,7 @@ elseif ($trees['step'] == '4') {
                 }
 
                 if (!empty($fields)) {
-                    $sql = "UPDATE humo_families SET " . implode(', ', $fields) . " WHERE fam_id = :fam_id";
+                    $sql = "UPDATE humo_families SET " . implode(', ', $fields) . ", fam_changed_datetime = fam_changed_datetime WHERE fam_id = :fam_id";
                     $stmt = $dbh->prepare($sql);
                     $stmt->execute($params);
                 }
@@ -2030,7 +2030,7 @@ elseif ($trees['step'] == '4') {
             if ($position !== false) {
                 // pers_name_text change into: process_text(pers_name_text)
                 $pers_firstname = substr($personDb->pers_firstname, 0, $position) . $personDb->pers_name_text . substr($personDb->pers_firstname, $position + 1);
-                $stmt = $dbh->prepare("UPDATE humo_persons SET pers_firstname = :firstname, pers_name_text = '' WHERE pers_id = :pers_id");
+                $stmt = $dbh->prepare("UPDATE humo_persons SET pers_firstname = :firstname, pers_name_text = '', pers_changed_datetime = pers_changed_datetime WHERE pers_id = :pers_id");
                 $stmt->execute([
                     ':firstname' => $pers_firstname,
                     ':pers_id' => $personDb->pers_id
@@ -2042,7 +2042,7 @@ elseif ($trees['step'] == '4') {
             if ($position !== false) {
                 //pers_name_text change into: process_text(pers_name_text)
                 $pers_lastname = substr($personDb->pers_lastname, 0, $position) . $personDb->pers_name_text . substr($personDb->pers_lastname, $position + 1);
-                $dbh->query("UPDATE humo_persons SET pers_lastname='" . $pers_lastname . "', pers_name_text='' WHERE pers_id='" . $personDb->pers_id . "'");
+                $dbh->query("UPDATE humo_persons SET pers_lastname='" . $pers_lastname . "', pers_name_text='', pers_changed_datetime=pers_changed_datetime WHERE pers_id='" . $personDb->pers_id . "'");
             }
         }
     }
