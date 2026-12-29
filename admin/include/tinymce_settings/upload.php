@@ -58,8 +58,13 @@ if (is_uploaded_file($temp['tmp_name'])) {
     }
 
     // Verify extension
-    if (!in_array(strtolower(pathinfo($temp['name'], PATHINFO_EXTENSION)), array("gif", "jpg", "png"))) {
+    if (!in_array(strtolower(pathinfo($temp['name'], PATHINFO_EXTENSION)), array("gif", "jpg", "jpeg", "png"))) {
         header("HTTP/1.1 400 Invalid extension.");
+        return;
+    }
+
+    if (getimagesize($temp['tmp_name']) === false) {
+        header("HTTP/1.1 400 Invalid image.");
         return;
     }
 
