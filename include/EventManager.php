@@ -26,6 +26,10 @@ class EventManager
     // *** Add event ***
     public function update_event($data): int
     {
+        if (isset($data['event_event'])) {
+            $data['event_event'] = CleanName::clean($data['event_event']);
+        }
+
         $processPlaceId = new ProcessPlaceId($this->dbh);
         $parseGedcomDate = new ParseGedcomDate();
 

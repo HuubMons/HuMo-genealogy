@@ -33,6 +33,16 @@ class PersonName
         }
         $this->show_name_texts = $show_name_texts;
 
+        // *** Also protect against names that are already stored in the database ***
+        if (is_object($personDb)) {
+            $personDb = clone $personDb;
+            foreach (['pers_firstname', 'pers_prefix', 'pers_lastname', 'pers_patronym'] as $field) {
+                if (isset($personDb->$field)) {
+                    $personDb->$field = CleanName::clean($personDb->$field);
+                }
+            }
+        }
+
         if (isset($personDb->pers_gedcomnumber) && $personDb->pers_gedcomnumber) {
             $this->db_functions->set_tree_id($personDb->pers_tree_id);
 
@@ -100,7 +110,7 @@ class PersonName
                         if ($pers_firstname) {
                             $pers_firstname .= ' ';
                         }
-                        $pers_firstname .= '<u>' . $rufnameDb->event_event . '</u>'; // *** Show Rufname underlined... ***
+                        $pers_firstname .= '<u>' . CleanName::clean($rufnameDb->event_event) . '</u>'; // *** Show Rufname underlined... ***
 
                         if ($show_name_texts == true && $rufnameDb->event_text) {
                             if ($pers_firstname) {
@@ -396,7 +406,7 @@ class PersonName
                 if (isset($personDb->event_event) and $personDb->event_event and $personDb->event_kind == 'name') {
                     // *** Only shown special name if the name isn't shown as nickname: "Huub" ***
                     if ($personDb->event_event != $nickname)
-                        $name_array["index_name_extended"] .= ' (' . $personDb->event_event . ')';
+                        $name_array["index_name_extended"] .= ' (' . CleanName::clean($personDb->event_event) . ')';
                 }
 
                 $name_array["index_name_extended"] .= $prefix2;
@@ -404,7 +414,7 @@ class PersonName
                 // *** If search is done for profession, show profession **
                 if (isset($selection['pers_profession']) and $selection['pers_profession']) {
                     if (isset($personDb->event_event) and $personDb->event_event and $personDb->event_kind == 'profession') {
-                        $name_array["index_name_extended"] .= ' (' . $personDb->event_event . ')';
+                        $name_array["index_name_extended"] .= ' (' . CleanName::clean($personDb->event_event) . ')';
                     }
                 }
 
@@ -425,7 +435,7 @@ class PersonName
                 // *** If search is done for places, show place **
                 if (isset($selection['witness']) and $selection['witness']) {
                     if (isset($personDb->event_event)) {
-                        $name_array["index_name_extended"] .= ' (' . $personDb->event_event . ')';
+                        $name_array["index_name_extended"] .= ' (' . CleanName::clean($personDb->event_event) . ')';
                     }
                 }
 
@@ -518,7 +528,7 @@ class PersonName
                 if ($nickname) {
                     $nickname .= ', ';
                 }
-                $nickname .= $nameDb->event_event;
+                $nickname .= CleanName::clean($nameDb->event_event);
                 // *** Remark: date, place and source are shown in function: person_data ***
             }
         }
@@ -535,7 +545,7 @@ class PersonName
             if ($nobility) {
                 $nobility .= ' ';
             }
-            $nobility .= $nameDb->event_event;
+            $nobility .= CleanName::clean($nameDb->event_event);
 
             if ($this->show_name_texts == true and $nameDb->event_text) {
                 if ($nobility) {
@@ -557,7 +567,7 @@ class PersonName
             if ($lordship) {
                 $lordship .= ', ';
             }
-            $lordship .= $nameDb->event_event;
+            $lordship .= CleanName::clean($nameDb->event_event);
 
             if ($this->show_name_texts == true and $nameDb->event_text) {
                 if ($lordship) {
@@ -579,7 +589,7 @@ class PersonName
             if ($title_before) {
                 $title_before .= ' ';
             }
-            $title_before .= $nameDb->event_event;
+            $title_before .= CleanName::clean($nameDb->event_event);
 
             if ($this->show_name_texts == true and $nameDb->event_text) {
                 if ($title_before) {
@@ -601,7 +611,7 @@ class PersonName
             if ($title_after) {
                 $title_after .= ' ';
             }
-            $title_after .= $nameDb->event_event;
+            $title_after .= CleanName::clean($nameDb->event_event);
 
             if ($this->show_name_texts == true and $nameDb->event_text) {
                 if ($title_after) {
@@ -644,7 +654,7 @@ class PersonName
                 if ($title['before']) {
                     $title['before'] .= ' ';
                 }
-                $title['before'] .= $nameDb->event_event;
+                $title['before'] .= CleanName::clean($nameDb->event_event);
 
                 if ($this->show_name_texts == true and $nameDb->event_text) {
                     if ($title['before']) {
@@ -656,7 +666,7 @@ class PersonName
                 if ($title['between']) {
                     $title['between'] .= ' ';
                 }
-                $title['between'] .= $nameDb->event_event;
+                $title['between'] .= CleanName::clean($nameDb->event_event);
 
                 if ($this->show_name_texts == true and $nameDb->event_text) {
                     if ($title['between']) {
@@ -668,7 +678,7 @@ class PersonName
                 if ($title['after']) {
                     $title['after'] .= ' ';
                 }
-                $title['after'] .= $nameDb->event_event;
+                $title['after'] .= CleanName::clean($nameDb->event_event);
 
                 if ($this->show_name_texts == true and $nameDb->event_text) {
                     if ($title['after']) {
