@@ -39,14 +39,14 @@ class Migration9
         while ($qryDb = $qry->fetch(PDO::FETCH_OBJ)) {
             $source_photo = explode(";", $qryDb->source_photo);
             for ($i = 0; $i <= count($source_photo) - 1; $i++) {
-                $gebeurtsql = 'INSERT INTO humo_events SET
-                    event_tree_id="' . $qryDb->source_tree_id . '",
-                    event_order="' . ($i + 1) . '",
+                $stmt = $this->dbh->prepare('INSERT INTO humo_events SET
+                    event_tree_id=?,
+                    event_order=?,
                     event_connect_kind="source",
-                    event_connect_id="' . $qryDb->source_gedcomnr . '",
+                    event_connect_id=?,
                     event_kind="picture",
-                    event_event="' . trim($source_photo[$i]) . '"';
-                $this->dbh->query($gebeurtsql);
+                    event_event=?');
+                $stmt->execute([$qryDb->source_tree_id, $i + 1, $qryDb->source_gedcomnr, trim($source_photo[$i])]);
             }
         }
         // *** Commit data in database ***
