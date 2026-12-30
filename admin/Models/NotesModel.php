@@ -62,8 +62,8 @@ class NotesModel extends AdminBaseModel
                 $note_status = 'approved';
             }
             if ($note_status) {
-                $sql = "UPDATE humo_user_notes SET note_status='" . $note_status . "' WHERE note_id='" . $_POST['note_id'] . "'";
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("UPDATE humo_user_notes SET note_status=? WHERE note_id=?");
+                $stmt->execute([$note_status, $_POST['note_id']]);
             }
         }
     }
