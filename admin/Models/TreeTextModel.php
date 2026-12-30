@@ -8,7 +8,8 @@ class TreeTextModel
 {
     public function get_tree_texts($dbh, $tree_id, $language)
     {
-        $data2sql = $dbh->query("SELECT * FROM humo_tree_texts WHERE treetext_tree_id='" . $tree_id . "' AND treetext_language='" . $language . "'");
+        $data2sql = $dbh->prepare("SELECT * FROM humo_tree_texts WHERE treetext_tree_id=? AND treetext_language=?");
+        $data2sql->execute([$tree_id, $language]);
         $data2Db = $data2sql->fetch(PDO::FETCH_OBJ);
         if ($data2Db) {
             $trees['treetext_id'] = $data2Db->treetext_id;
