@@ -52,6 +52,10 @@ if (isset($_SESSION['admin_tree_id'])) {
         $updateOrder('humo_trees', 'tree_order', 'tree_id', $_GET['order'] ?? '');
     }
 
+    if ($drag_kind == "ip_blacklist") {
+        $updateOrder('humo_settings', 'setting_order', 'setting_id', $_GET['order'] ?? '');
+    }
+
     if ($drag_kind == "homepage_modules") {
         $updateOrder('humo_settings', 'setting_order', 'setting_id', $_GET['order'] ?? '');
     }

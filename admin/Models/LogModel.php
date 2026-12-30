@@ -44,8 +44,8 @@ class LogModel extends AdminBaseModel
             $ipBlacklistQry = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='ip_blacklist'");
             while ($ipBlacklist = $ipBlacklistQry->fetch(PDO::FETCH_OBJ)) {
                 if (isset($_POST[$ipBlacklist->setting_id . 'remove_link'])) {
-                    $sql = "DELETE FROM humo_settings WHERE setting_id='" . $ipBlacklist->setting_id . "'";
-                    $this->dbh->query($sql);
+                    $stmt = $this->dbh->prepare("DELETE FROM humo_settings WHERE setting_id=?");
+                    $stmt->execute([$ipBlacklist->setting_id]);
                 }
             }
 
@@ -61,33 +61,6 @@ class LogModel extends AdminBaseModel
                 ]);
             }
 
-            if (isset($_GET['up']) && is_numeric($_GET['link_order']) && is_numeric($_GET['id'])) {
-                // *** Search previous link ***
-                $sql = "SELECT * FROM humo_settings WHERE setting_variable='ip_blacklist' AND setting_order=" . $_GET['link_order'] - 1;
-                $item = $this->dbh->query($sql);
-                $itemDb = $item->fetch(PDO::FETCH_OBJ);
-
-                // *** Raise previous link ***
-                $sql = "UPDATE humo_settings SET setting_order='" . $_GET['link_order'] . "' WHERE setting_id='" . $itemDb->setting_id . "'";
-                $this->dbh->query($sql);
-
-                // *** Lower link order ***
-                $sql = "UPDATE humo_settings SET setting_order='" . $_GET['link_order'] - 1 . "' WHERE setting_id=" . $_GET['id'];
-                $this->dbh->query($sql);
-            }
-            if (isset($_GET['down']) && is_numeric($_GET['link_order']) && is_numeric($_GET['id'])) {
-                // *** Search next link ***
-                $item = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='ip_blacklist' AND setting_order=" . $_GET['link_order'] + 1);
-                $itemDb = $item->fetch(PDO::FETCH_OBJ);
-
-                // *** Lower previous link ***
-                $sql = "UPDATE humo_settings SET setting_order='" . $_GET['link_order'] . "' WHERE setting_id='" . $itemDb->setting_id . "'";
-                $this->dbh->query($sql);
-
-                // *** Raise link order ***
-                $sql = "UPDATE humo_settings SET setting_order='" . $_GET['link_order'] + 1 . "' WHERE setting_id=" . $_GET['id'];
-                $this->dbh->query($sql);
-            }
         }
     }
 }

@@ -68,13 +68,14 @@ if ($log['menu_tab'] == 'log_blacklist') {
     ?>
         <form method="post" action="index.php?page=log&amp;menu_admin=log_blacklist" class="mt-2">
             <table class="table table-bordered">
-                <tr class="table-primary">
+                <thead><tr class="table-primary">
                     <th>Nr.</th>
                     <th><?= __('IP address'); ?></th>
                     <th><?= __('Description'); ?></th>
                     <th><?= __('Change / Add'); ?></th>
                     <th><?= __('Remove'); ?></th>
-                </tr>
+                </tr></thead>
+                <tbody id="sortable_items">
                 <?php
                 if ($blacklistQry) {
                     while ($blacklist = $blacklistQry->fetch(PDO::FETCH_OBJ)) {
@@ -84,14 +85,7 @@ if ($log['menu_tab'] == 'log_blacklist') {
                         <tr>
                             <td>
                                 <input type="hidden" name="<?= (int) $blacklist->setting_id; ?>id" value="<?= (int) $blacklist->setting_id; ?>"><?= (int) $blacklistCounter; ?>
-                                <?php if ($blacklist->setting_order != '1') { ?>
-                                    <a href="index.php?page=log&amp;menu_admin=log_blacklist&amp;up=1&amp;link_order=<?= (int) $blacklist->setting_order; ?>&amp;id=<?= (int) $blacklist->setting_id; ?>"><img src="images/arrow_up.gif" border="0" alt="up"></a>
-                                <?php
-                                }
-                                if ($blacklist->setting_order != $count_links) {
-                                ?>
-                                    <a href="index.php?page=log&amp;menu_admin=log_blacklist&amp;down=1&amp;link_order=<?= (int) $blacklist->setting_order; ?>&amp;id=<?= (int) $blacklist->setting_id; ?>"><img src="images/arrow_down.gif" border="0" alt="down"></a>
-                                <?php } ?>
+                                <span class="handle" id="<?= (int) $blacklist->setting_id; ?>" style="cursor:move"><img src="images/drag-icon.gif" border="0" title="<?= __('Drag to change order (saves automatically)'); ?>" alt="<?= __('Drag to change order'); ?>"></span>
                             </td>
                             <td><input type="text" name="<?= (int) $blacklist->setting_id; ?>own_code" value="<?= $HtmlEscaper->escHtml((string) ($blacklistItem[0] ?? '')); ?>" size="5" class="form-control form-control-sm"></td>
                             <td><input type="text" name="<?= (int) $blacklist->setting_id; ?>link_text" value="<?= $HtmlEscaper->escHtml((string) ($blacklistItem[1] ?? '')); ?>" size="20" class="form-control form-control-sm"></td>
@@ -100,14 +94,15 @@ if ($log['menu_tab'] == 'log_blacklist') {
                         </tr>
                     <?php } ?>
 
-                    <tr>
+                    </tbody>
+                    <tfoot><tr>
                         <td><br></td>
                         <input type="hidden" name="link_order" value="<?= (int) $new_number; ?>">
                         <td><input type="text" name="own_code" placeholder="<?= __('IP Address'); ?>" size="45" class="form-control form-control-sm"></td>
                         <td><input type="text" name="link_text" placeholder="<?= __('Description'); ?>" size="30" class="form-control form-control-sm"></td>
                         <td><input type="submit" name="add_link" value="<?= __('Add'); ?>" class="btn btn-sm btn-success"></td>
                         <td><br></td>
-                    </tr>
+                    </tr></tfoot>
                 <?php } else { ?>
                     <tr>
                         <td colspan="4"><?= __('Database is not yet available.'); ?></td>
@@ -115,5 +110,9 @@ if ($log['menu_tab'] == 'log_blacklist') {
                 <?php } ?>
             </table>
         </form>
+        <script>
+            var url_start = "include/drag.php?drag_kind=ip_blacklist";
+        </script>
+        <script src="../assets/js/order_items.js"></script>
     <?php } ?>
 </div>
