@@ -43,7 +43,8 @@ class ThumbsModel extends AdminBaseModel
 
     public function get_tree_pict_path(): string
     {
-        $data2sql = $this->dbh->query("SELECT tree_pict_path FROM humo_trees WHERE tree_id=" . $this->tree_id);
+        $data2sql = $this->dbh->prepare("SELECT tree_pict_path FROM humo_trees WHERE tree_id=?");
+        $data2sql->execute([$this->tree_id]);
         $data2Db = $data2sql->fetch(PDO::FETCH_OBJ);
         return $data2Db->tree_pict_path;
     }
