@@ -2001,6 +2001,7 @@ class GedcomImport
                 $this->buffer[6] = '1 EVEN';
                 $this->level[1] = 'EVEN';
                 $fact = true;
+                $this->event_status = true;
             }
 
             // *** Aldfaer not married ***
@@ -2260,7 +2261,11 @@ class GedcomImport
                     // 2 TYPE Hebrew Name
                     if (isset($fact)) {
                         $this->processed = true;
-                        $this->event['text'][$this->event_nr1] = substr($this->buffer[0], 7);
+                        if ($this->event['event'][$this->event_nr1] == '') {
+                            $this->event['gedcom'][$this->event_nr1] = substr($this->buffer[0], 7) . ":";
+                        } else {
+                            $this->event['text'][$this->event_nr1] = substr($this->buffer[0], 7);
+                        }
                     }
 
                     // *** For Aldfaer ***
