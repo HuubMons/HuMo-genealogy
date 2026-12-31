@@ -391,6 +391,7 @@ else {
                  * Marriagetext
                  */
                 $temp = '';
+                $templ_relation = [];
 
                 if ($family_privacy) {
                     // No marriage data
@@ -422,6 +423,8 @@ else {
 
                     $templ_relation["fam_source"] = $source_array['text'];
                     $temp = "fam_source";
+                }
+                if ($temp) {
                     $pdf->displayrel($templ_relation, "dummy");
                 }
 

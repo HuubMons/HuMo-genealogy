@@ -2,6 +2,10 @@
 
 ## Next version
 
+### BUGS
+
+- PDF: marriage text was missing if there was no family source (#189).
+
 ### IMPROVED
 
 - GEDCOM import: changed date is kept, CREA date is used if CHAN is empty (#188).
