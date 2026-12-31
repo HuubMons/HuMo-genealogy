@@ -108,16 +108,17 @@ class AdminRepositoryModel extends AdminBaseModel
 
         if (isset($_POST['repo_remove2'])) {
             // *** Find gedcomnumber, needed for events query ***
-            $repo_qry = $this->dbh->query("SELECT * FROM humo_repositories WHERE repo_id='" . $this->repo_id . "'");
+            $repo_qry = $this->dbh->prepare("SELECT * FROM humo_repositories WHERE repo_id=?");
+            $repo_qry->execute([$this->repo_id]);
             $repoDb = $repo_qry->fetch(PDO::FETCH_OBJ);
 
             // *** Delete repository link ***
-            $sql = "UPDATE humo_sources SET source_repo_gedcomnr='' WHERE source_tree_id='" . $this->tree_id . "' AND source_repo_gedcomnr='" . $repoDb->repo_gedcomnr . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("UPDATE humo_sources SET source_repo_gedcomnr='' WHERE source_tree_id=? AND source_repo_gedcomnr=?");
+            $stmt->execute([$this->tree_id, $repoDb->repo_gedcomnr]);
 
             // *** Delete repository ***
-            $sql = "DELETE FROM humo_repositories WHERE repo_id='" . $this->repo_id . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_repositories WHERE repo_id=?");
+            $stmt->execute([$this->repo_id]);
 
             // *** Reset selected repository ***
             $this->repo_id = NULL;

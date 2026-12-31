@@ -16,7 +16,8 @@ class AdminMapsModel extends AdminBaseModel
             $use_world_map = $use_worldDb->setting_value;
             // *** Update value ***
             if (isset($_POST['use_world_map']) && ($_POST['use_world_map'] == 'OpenStreetMap' || $_POST['use_world_map'] == 'Google')) {
-                $this->dbh->query("UPDATE humo_settings SET setting_value='" . $_POST['use_world_map'] . "' WHERE setting_variable='use_world_map'");
+                $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_value=? WHERE setting_variable='use_world_map'");
+                $stmt->execute([$_POST['use_world_map']]);
                 $use_world_map = $_POST['use_world_map'];
             }
         } elseif (isset($_POST['use_world_map']) && $_POST['use_world_map'] == 'OpenStreetMap') {
@@ -141,8 +142,8 @@ class AdminMapsModel extends AdminBaseModel
                 $result = $this->db_functions->update_settings('gslider_default_pos', $_GET['slider_default']);
                 $sl_def = $_GET['slider_default'];
             } else {
-                $sql = "INSERT INTO humo_settings SET setting_variable='gslider_default_pos', setting_value='" . $_GET['slider_default'] . "'";
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("INSERT INTO humo_settings SET setting_variable='gslider_default_pos', setting_value=?");
+                $stmt->execute([$_GET['slider_default']]);
                 $sl_def = $_GET['slider_default'];
             }
         } else {
@@ -170,8 +171,8 @@ class AdminMapsModel extends AdminBaseModel
         $_SESSION['geo_tree_id'] = '';
         // *** Double check if tree_id is a valid family tree ***
         if ($check_tree_id) {
-            $tree_search_sql = "SELECT * FROM humo_trees WHERE tree_id='" . $check_tree_id . "'";
-            $tree_search_result = $this->dbh->query($tree_search_sql);
+            $tree_search_result = $this->dbh->prepare("SELECT * FROM humo_trees WHERE tree_id=?");
+            $tree_search_result->execute([$check_tree_id]);
             $tree_searchDb = $tree_search_result->fetch(PDO::FETCH_OBJ);
             if ($tree_searchDb->tree_id == $check_tree_id) {
                 $tree_id = $check_tree_id;

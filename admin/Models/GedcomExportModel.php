@@ -46,7 +46,8 @@ class GedcomExportModel extends AdminBaseModel
     public function set_submit_name(): void
     {
         if ($this->submit_name == '') {
-            $tree_result = $this->dbh->query("SELECT tree_owner FROM humo_trees WHERE tree_id='" . $this->tree_id . "'");
+            $tree_result = $this->dbh->prepare("SELECT tree_owner FROM humo_trees WHERE tree_id=?");
+            $tree_result->execute([$this->tree_id]);
             $treeDb = $tree_result->fetch(PDO::FETCH_OBJ);
             if ($treeDb->tree_owner) {
                 $this->submit_name = $treeDb->tree_owner;

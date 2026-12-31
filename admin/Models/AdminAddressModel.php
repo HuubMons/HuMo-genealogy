@@ -149,9 +149,8 @@ class AdminAddressModel extends AdminBaseModel
 
         if (isset($_POST['address_remove2'])) {
             // *** Remove sources by this address from connection table ***
-            $sql = "DELETE FROM humo_connections WHERE connect_tree_id='" . $this->tree_id . "'
-                AND connect_kind='address' AND connect_connect_id='" . $this->address_id . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_connections WHERE connect_tree_id=? AND connect_kind='address' AND connect_connect_id=?");
+            $stmt->execute([$this->tree_id, $this->address_id]);
 
             // *** Delete connections to address, and re-order remaining address connections ***
             $connect_sql = "SELECT * FROM humo_connections WHERE connect_tree_id = :tree_id
@@ -163,8 +162,8 @@ class AdminAddressModel extends AdminBaseModel
             ]);
             while ($connectDb = $connect_qry->fetch(PDO::FETCH_OBJ)) {
                 // *** Delete source connections ***
-                $sql = "DELETE FROM humo_connections WHERE connect_id='" . $connectDb->connect_id . "'";
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("DELETE FROM humo_connections WHERE connect_id=?");
+                $stmt->execute([$connectDb->connect_id]);
 
                 // *** Re-order remaining source connections ***
                 $event_order = 1;
@@ -199,8 +198,8 @@ class AdminAddressModel extends AdminBaseModel
             ]);
             while ($connectDb = $connect_qry->fetch(PDO::FETCH_OBJ)) {
                 // *** Delete source connections ***
-                $sql = "DELETE FROM humo_connections WHERE connect_id='" . $connectDb->connect_id . "'";
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("DELETE FROM humo_connections WHERE connect_id=?");
+                $stmt->execute([$connectDb->connect_id]);
 
                 // *** Re-order remaining source connections ***
                 $event_order = 1;
@@ -215,15 +214,15 @@ class AdminAddressModel extends AdminBaseModel
                     ':connect_id' => $connectDb->connect_connect_id
                 ]);
                 while ($eventDb = $event_qry->fetch(PDO::FETCH_OBJ)) {
-                    $sql = "UPDATE humo_connections SET connect_order='" . $event_order . "' WHERE connect_id='" . $eventDb->connect_id . "'";
-                    $this->dbh->query($sql);
+                    $stmt = $this->dbh->prepare("UPDATE humo_connections SET connect_order=? WHERE connect_id=?");
+                    $stmt->execute([$event_order, $eventDb->connect_id]);
                     $event_order++;
                 }
             }
 
             // *** Delete address ***
-            $sql = "DELETE FROM humo_addresses WHERE address_id='" . $this->address_id . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_addresses WHERE address_id=?");
+            $stmt->execute([$this->address_id]);
 
             // *** Reset selected address ***
             $this->address_id = NULL;

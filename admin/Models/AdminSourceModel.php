@@ -236,8 +236,8 @@ class AdminSourceModel extends AdminBaseModel
 
         if (isset($_POST['source_remove2'])) {
             // *** Delete source ***
-            $sql = "DELETE FROM humo_sources WHERE source_id='" . $this->source_id . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_sources WHERE source_id=?");
+            $stmt->execute([$this->source_id]);
 
             // *** Delete connections to source, and re-order remaining source connections ***
             $connect_sql = "SELECT * FROM humo_connections WHERE connect_tree_id = :tree_id AND connect_source_id = :source_gedcomnr";
@@ -248,18 +248,16 @@ class AdminSourceModel extends AdminBaseModel
             ]);
             while ($connectDb = $connect_qry->fetch(PDO::FETCH_OBJ)) {
                 // *** Delete source connections ***
-                $sql = "DELETE FROM humo_connections WHERE connect_id='" . $connectDb->connect_id . "'";
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("DELETE FROM humo_connections WHERE connect_id=?");
+                $stmt->execute([$connectDb->connect_id]);
 
                 // *** Re-order remaining source connections ***
                 $event_order = 1;
-                $event_sql = "SELECT * FROM humo_connections WHERE connect_tree_id='" . $this->tree_id . "'
-                    AND connect_kind='" . $connectDb->connect_kind . "' AND connect_sub_kind='" . $connectDb->connect_sub_kind . "'
-                    AND connect_connect_id='" . $connectDb->connect_connect_id . "' ORDER BY connect_order";
-                $event_qry = $this->dbh->query($event_sql);
+                $event_qry = $this->dbh->prepare("SELECT * FROM humo_connections WHERE connect_tree_id=? AND connect_kind=? AND connect_sub_kind=? AND connect_connect_id=? ORDER BY connect_order");
+                $event_qry->execute([$this->tree_id, $connectDb->connect_kind, $connectDb->connect_sub_kind, $connectDb->connect_connect_id]);
                 while ($eventDb = $event_qry->fetch(PDO::FETCH_OBJ)) {
-                    $sql = "UPDATE humo_connections SET connect_order='" . $event_order . "' WHERE connect_id='" . $eventDb->connect_id . "'";
-                    $this->dbh->query($sql);
+                    $stmt = $this->dbh->prepare("UPDATE humo_connections SET connect_order=? WHERE connect_id=?");
+                    $stmt->execute([$event_order, $eventDb->connect_id]);
                     $event_order++;
                 }
             }
