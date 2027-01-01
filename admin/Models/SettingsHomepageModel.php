@@ -41,17 +41,19 @@ class SettingsHomepageModel extends AdminBaseModel
 
         // *** Remove module  ***
         if (isset($_GET['remove_module']) && is_numeric($_GET['remove_module'])) {
-            $modulesQry = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='template_homepage' AND setting_id='" . $_GET['remove_module'] . "'");
+            $modulesQry = $this->dbh->prepare("SELECT * FROM humo_settings WHERE setting_variable='template_homepage' AND setting_id=?");
+            $modulesQry->execute([$_GET['remove_module']]);
             $module = $modulesQry->fetch(PDO::FETCH_OBJ);
-            $sql = "DELETE FROM humo_settings WHERE setting_id='" . $module->setting_id . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_settings WHERE setting_id=?");
+            $stmt->execute([$module->setting_id]);
 
             // *** Re-order links ***
             $repair_order = $module->setting_order;
-            $item = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='template_homepage' AND setting_order>" . $repair_order);
+            $item = $this->dbh->prepare("SELECT * FROM humo_settings WHERE setting_variable='template_homepage' AND setting_order>?");
+            $item->execute([$repair_order]);
             while ($itemDb = $item->fetch(PDO::FETCH_OBJ)) {
-                $sql = "UPDATE humo_settings SET setting_order='" . ($itemDb->setting_order - 1) . "' WHERE setting_id=" . $itemDb->setting_id;
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+                $stmt->execute([$itemDb->setting_order - 1, $itemDb->setting_id]);
             }
         }
 
@@ -106,24 +108,24 @@ class SettingsHomepageModel extends AdminBaseModel
             if ($item_array[$i]['column'] == 'left') {
                 $count_left++;
                 if ($item_array[$i]['order'] != $count_left) {
-                    $sql = "UPDATE humo_settings SET setting_order='" . $count_left . "' WHERE setting_id='" . $item_array[$i]['id'] . "'";
-                    $this->dbh->query($sql);
+                    $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+                    $stmt->execute([$count_left, $item_array[$i]['id']]);
                 }
             }
 
             if ($item_array[$i]['column'] == 'center') {
                 $count_center++;
                 if ($item_array[$i]['order'] != $count_center) {
-                    $sql = "UPDATE humo_settings SET setting_order='" . $count_center . "' WHERE setting_id='" . $item_array[$i]['id'] . "'";
-                    $this->dbh->query($sql);
+                    $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+                    $stmt->execute([$count_center, $item_array[$i]['id']]);
                 }
             }
 
             if ($item_array[$i]['column'] == 'right') {
                 $count_right++;
                 if ($item_array[$i]['order'] != $count_right) {
-                    $sql = "UPDATE humo_settings SET setting_order='" . $count_right . "' WHERE setting_id='" . $item_array[$i]['id'] . "'";
-                    $this->dbh->query($sql);
+                    $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+                    $stmt->execute([$count_right, $item_array[$i]['id']]);
                 }
             }
         }
@@ -180,17 +182,19 @@ class SettingsHomepageModel extends AdminBaseModel
 
         // *** Remove link  ***
         if (isset($_GET['remove_link']) && is_numeric($_GET['remove_link'])) {
-            $linkQry = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_id='" . $_GET['remove_link'] . "'");
+            $linkQry = $this->dbh->prepare("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_id=?");
+            $linkQry->execute([$_GET['remove_link']]);
             $link = $linkQry->fetch(PDO::FETCH_OBJ);
-            $sql = "DELETE FROM humo_settings WHERE setting_id='" . $link->setting_id . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_settings WHERE setting_id=?");
+            $stmt->execute([$link->setting_id]);
 
             // *** Re-order links ***
             $repair_order = $link->setting_order;
-            $item = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_order>" . $repair_order);
+            $item = $this->dbh->prepare("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_order>?");
+            $item->execute([$repair_order]);
             while ($itemDb = $item->fetch(PDO::FETCH_OBJ)) {
-                $sql = "UPDATE humo_settings SET setting_order='" . ($itemDb->setting_order - 1) . "' WHERE setting_id=" . $itemDb->setting_id;
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+                $stmt->execute([$itemDb->setting_order - 1, $itemDb->setting_id]);
             }
         }
 
@@ -207,22 +211,22 @@ class SettingsHomepageModel extends AdminBaseModel
 
         if (isset($_GET['up']) && is_numeric($_GET['link_order']) && is_numeric($_GET['id'])) {
             // *** Search previous link ***
-            $item = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_order=" . ($_GET['link_order'] - 1));
+            $item = $this->dbh->prepare("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_order=?");
+            $item->execute([$_GET['link_order'] - 1]);
             $itemDb = $item->fetch(PDO::FETCH_OBJ);
 
             // *** Raise previous link ***
-            $sql = "UPDATE humo_settings SET setting_order='" . $_GET['link_order'] . "' WHERE setting_id='" . $itemDb->setting_id . "'";
-
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+            $stmt->execute([$_GET['link_order'], $itemDb->setting_id]);
             // *** Lower link order ***
-            $sql = "UPDATE humo_settings SET setting_order='" . ($_GET['link_order'] - 1) . "' WHERE setting_id=" . $_GET['id'];
-
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+            $stmt->execute([$_GET['link_order'] - 1, $_GET['id']]);
         }
 
         if (isset($_GET['down']) && is_numeric($_GET['link_order']) && is_numeric($_GET['id'])) {
             // *** Search next link ***
-            $item = $this->dbh->query("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_order=" . ($_GET['link_order'] + 1));
+            $item = $this->dbh->prepare("SELECT * FROM humo_settings WHERE setting_variable='link' AND setting_order=?");
+            $item->execute([$_GET['link_order'] + 1]);
             $itemDb = $item->fetch(PDO::FETCH_OBJ);
 
             // *** Lower previous link ***
@@ -231,12 +235,9 @@ class SettingsHomepageModel extends AdminBaseModel
             $stmt->bindValue(':link_order', $_GET['link_order'], PDO::PARAM_INT);
             $stmt->bindValue(':setting_id', $itemDb->setting_id, PDO::PARAM_INT);
             $stmt->execute();
-
-            $this->dbh->query($sql);
             // *** Raise link order ***
-            $sql = "UPDATE humo_settings SET setting_order='" . ($_GET['link_order'] + 1) . "' WHERE setting_id=" . $_GET['id'];
-
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_order=? WHERE setting_id=?");
+            $stmt->execute([$_GET['link_order'] + 1, $_GET['id']]);
         }
     }
 }

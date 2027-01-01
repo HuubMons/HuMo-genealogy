@@ -64,7 +64,8 @@ foreach ($familytrees as $familytree) {
     $hide_tree_array = explode(";", $user['group_hide_trees']);
     if (!in_array($familytree->tree_id, $hide_tree_array)) {
         // *** Get all family pages ***
-        $person_qry = $dbh->query("SELECT fam_gedcomnumber FROM humo_families WHERE fam_tree_id='" . $familytree->tree_id . "' ORDER BY fam_gedcomnumber");
+        $person_qry = $dbh->prepare("SELECT fam_gedcomnumber FROM humo_families WHERE fam_tree_id=? ORDER BY fam_gedcomnumber");
+        $person_qry->execute([$familytree->tree_id]);
         while ($personDb = $person_qry->fetch(PDO::FETCH_OBJ)) {
             //$privacy=$personPrivacy->get_privacy($personDb);
 
@@ -106,13 +107,14 @@ foreach ($familytrees as $familytree) {
         }
 
         // *** Get all single persons ***
-        $person_qry = $dbh->query(
+        $person_qry = $dbh->prepare(
             "SELECT p.pers_tree_id, p.pers_gedcomnumber, p.pers_own_code
-            FROM humo_persons p WHERE p.pers_tree_id = '" . $familytree->tree_id . "'
+            FROM humo_persons p WHERE p.pers_tree_id = ?
             AND p.pers_id NOT IN (
-                SELECT person_id FROM humo_relations_persons WHERE tree_id = '" . $familytree->tree_id . "'
+                SELECT person_id FROM humo_relations_persons WHERE tree_id = ?
             )"
         );
+        $person_qry->execute([$familytree->tree_id, $familytree->tree_id]);
         while ($personDb = $person_qry->fetch(PDO::FETCH_OBJ)) {
             //$privacy=$personPrivacy->get_privacy($personDb);
 

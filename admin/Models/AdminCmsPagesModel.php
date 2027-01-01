@@ -122,7 +122,8 @@ class AdminCmsPagesModel extends AdminBaseModel
     public function get_page()
     {
         if ($this->select_page != 0) {
-            $qry = $this->dbh->query("SELECT * FROM humo_cms_pages WHERE page_id=" . $this->select_page);
+            $qry = $this->dbh->prepare("SELECT * FROM humo_cms_pages WHERE page_id=?");
+            $qry->execute([$this->select_page]);
             $cms_pagesDb = $qry->fetch(PDO::FETCH_OBJ);
             $edit_cms_pages['page_id'] = $cms_pagesDb->page_id;
             $edit_cms_pages['page_text'] = $cms_pagesDb->page_text;
@@ -204,28 +205,28 @@ class AdminCmsPagesModel extends AdminBaseModel
         }
 
         if (isset($_GET['menu_up']) && is_numeric($_GET['menu_up'])) {
-            $sql = "UPDATE humo_cms_menu as table1, humo_cms_menu as table2
+            $stmt = $this->dbh->prepare("UPDATE humo_cms_menu as table1, humo_cms_menu as table2
                 SET table1.menu_order=table2.menu_order, table2.menu_order=table1.menu_order
-                WHERE table1.menu_order='" . $_GET['menu_up'] . "' AND table2.menu_order='" . $_GET['menu_up'] - 1 . "'";
-            $this->dbh->query($sql);
+                WHERE table1.menu_order=? AND table2.menu_order=?");
+            $stmt->execute([$_GET['menu_up'], $_GET['menu_up'] - 1]);
         }
         if (isset($_GET['menu_down']) && is_numeric($_GET['menu_down'])) {
-            $sql = "UPDATE humo_cms_menu as table1, humo_cms_menu as table2
+            $stmt = $this->dbh->prepare("UPDATE humo_cms_menu as table1, humo_cms_menu as table2
                 SET table1.menu_order=table2.menu_order, table2.menu_order=table1.menu_order
-                WHERE table1.menu_order='" . $_GET['menu_down'] . "' AND table2.menu_order='" . $_GET['menu_down'] + 1 . "'";
-            $this->dbh->query($sql);
+                WHERE table1.menu_order=? AND table2.menu_order=?");
+            $stmt->execute([$_GET['menu_down'], $_GET['menu_down'] + 1]);
         }
 
         if (isset($_POST['menu_remove2']) && is_numeric($_POST['menu_id'])) {
-            $sql = "DELETE FROM humo_cms_menu WHERE menu_id='" . $_POST['menu_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_cms_menu WHERE menu_id=?");
+            $stmt->execute([$_POST['menu_id']]);
 
             // *** Re-order menu's ***
             $repair_order = 1;
             $item = $this->dbh->query("SELECT * FROM humo_cms_menu ORDER BY menu_order");
             while ($itemDb = $item->fetch(PDO::FETCH_OBJ)) {
-                $sql = "UPDATE humo_cms_menu SET menu_order='" . $repair_order . "' WHERE menu_id=" . $itemDb->menu_id;
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("UPDATE humo_cms_menu SET menu_order=? WHERE menu_id=?");
+                $stmt->execute([$repair_order, $itemDb->menu_id]);
                 $repair_order++;
             }
         }
@@ -246,8 +247,8 @@ class AdminCmsPagesModel extends AdminBaseModel
 
             // *** Restore order numbering (if page is moved to another category) ***
             if ($page_nr != $cms_pagesDb->page_order) {
-                $sql = "UPDATE humo_cms_pages SET page_order='" . $page_nr . "' WHERE page_id='" . $cms_pagesDb->page_id . "'";
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("UPDATE humo_cms_pages SET page_order=? WHERE page_id=?");
+                $stmt->execute([$page_nr, $cms_pagesDb->page_id]);
             }
         }
     }
@@ -260,7 +261,8 @@ class AdminCmsPagesModel extends AdminBaseModel
         $qry_menu = $this->dbh->query("SELECT * FROM humo_cms_menu ORDER BY menu_order");
         while ($menuItem = $qry_menu->fetch(PDO::FETCH_OBJ)) {
             // *** Get pages ***
-            $qry = $this->dbh->query("SELECT * FROM humo_cms_pages WHERE page_menu_id = " . $menuItem->menu_id . " ORDER BY page_order");
+            $qry = $this->dbh->prepare("SELECT * FROM humo_cms_pages WHERE page_menu_id = ? ORDER BY page_order");
+            $qry->execute([$menuItem->menu_id]);
             $count_pages = $qry->rowCount();
             while ($cms_pagesDb = $qry->fetch(PDO::FETCH_OBJ)) {
                 $edit_cms_pages['menu_page_id'][$menuItem->menu_id][] = $cms_pagesDb->page_id;

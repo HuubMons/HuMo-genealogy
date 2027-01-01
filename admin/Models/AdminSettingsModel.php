@@ -115,7 +115,8 @@ class AdminSettingsModel extends AdminBaseModel
                 // *** Reset settings ***
                 $this->dbh->query("UPDATE humo_settings SET setting_value='' WHERE setting_variable='ip_api_collection'");
                 //$this->dbh->query("UPDATE humo_settings SET setting_value='' WHERE setting_variable='ip_api_geoplugin_old'");
-                $this->dbh->query("UPDATE humo_settings SET setting_value='dis|" . substr($this->humo_option['ip_api_geoplugin'], 4) . "' WHERE setting_variable='ip_api_geoplugin'");
+                $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_value=? WHERE setting_variable='ip_api_geoplugin'");
+                $stmt->execute(['dis|' . substr($this->humo_option['ip_api_geoplugin'], 4)]);
                 $this->dbh->query("UPDATE humo_settings SET setting_value='' WHERE setting_variable='ip_api_ip_api'");
                 $this->dbh->query("UPDATE humo_settings SET setting_value='' WHERE setting_variable='ip_api_freeipapi'");
             }
@@ -125,7 +126,8 @@ class AdminSettingsModel extends AdminBaseModel
             } elseif ($_POST['ip_api'] == 'ip_api_geoplugin_old') {
                 //$this->dbh->query("UPDATE humo_settings SET setting_value='ena' WHERE setting_variable='ip_api_geoplugin_old'");
             } elseif ($_POST['ip_api'] == 'ip_api_geoplugin') {
-                $this->dbh->query("UPDATE humo_settings SET setting_value='ena|" . $_POST['geoplugin_key'] . "' WHERE setting_variable='ip_api_geoplugin'");
+                $stmt = $this->dbh->prepare("UPDATE humo_settings SET setting_value=? WHERE setting_variable='ip_api_geoplugin'");
+                $stmt->execute(['ena|' . $_POST['geoplugin_key']]);
             } elseif ($_POST['ip_api'] == 'ip_api_ip_api') {
                 $this->dbh->query("UPDATE humo_settings SET setting_value='ena' WHERE setting_variable='ip_api_ip_api'");
             } elseif ($_POST['ip_api'] == 'ip_api_freeipapi') {
