@@ -187,7 +187,8 @@ if (isset($_POST["username"]) && isset($_POST["password"])) {
 
         // *** FIRST CHECK IF USER IS ADMIN OR EDITOR ***
         // *** Edit family trees [GROUP SETTING] ***
-        $groepsql = $dbh->query("SELECT * FROM humo_groups WHERE group_id='" . $resultDb->user_group_id . "'");
+        $groepsql = $dbh->prepare("SELECT * FROM humo_groups WHERE group_id=?");
+        $groepsql->execute([$resultDb->user_group_id]);
         $groepDb = $groepsql->fetch(PDO::FETCH_OBJ);
         if (isset($groepDb->group_edit_trees)) {
             $group_edit_trees = $groepDb->group_edit_trees;

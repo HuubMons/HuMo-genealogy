@@ -103,7 +103,8 @@ class TreesModel extends AdminBaseModel
 
     public function get_tree_pict_path()
     {
-        $data2sql = $this->dbh->query("SELECT tree_pict_path FROM humo_trees WHERE tree_id=" . $this->selected_tree_id);
+        $data2sql = $this->dbh->prepare("SELECT tree_pict_path FROM humo_trees WHERE tree_id=?");
+        $data2sql->execute([$this->selected_tree_id]);
         $data2Db = $data2sql->fetch(PDO::FETCH_OBJ);
         $tree_pict_path = $data2Db->tree_pict_path;
         //if (substr($data2Db->tree_pict_path, 0, 1) === '|') {
@@ -121,7 +122,8 @@ class TreesModel extends AdminBaseModel
             $i = 1;
             while ($found == '1') {
                 $new_tree_prefix = 'humo' . $i . '_';
-                $familyTree = $this->dbh->query("SELECT tree_id FROM humo_trees WHERE tree_prefix='" . $new_tree_prefix . "'");
+                $familyTree = $this->dbh->prepare("SELECT tree_id FROM humo_trees WHERE tree_prefix=?");
+                $familyTree->execute([$new_tree_prefix]);
                 $found = $familyTree->rowCount();
                 $i++;
             }
@@ -134,15 +136,8 @@ class TreesModel extends AdminBaseModel
                 $tree_order = $familyTree->tree_order + 1;
             }
 
-            $sql = "INSERT INTO humo_trees SET
-                tree_order='" . $tree_order . "',
-                tree_prefix='" . $new_tree_prefix . "',
-                tree_persons='0',
-                tree_families='0',
-                tree_email='',
-                tree_privacy='',
-                tree_pict_path='|../pictures/'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("INSERT INTO humo_trees SET tree_order=?, tree_prefix=?, tree_persons='0', tree_families='0', tree_email='', tree_privacy='', tree_pict_path='|../pictures/'");
+            $stmt->execute([$tree_order, $new_tree_prefix]);
 
             $_SESSION['tree_prefix'] = $new_tree_prefix;
 
@@ -177,77 +172,78 @@ class TreesModel extends AdminBaseModel
         }
 
         if (isset($_POST['remove_tree2']) && is_numeric($_POST['tree_id'])) {
-            $removeqry = 'SELECT * FROM humo_trees WHERE tree_id="' . $_POST['tree_id'] . '"';
-            $removesql = $this->dbh->query($removeqry);
+            $removesql = $this->dbh->prepare("SELECT * FROM humo_trees WHERE tree_id=?");
+            $removesql->execute([$_POST['tree_id']]);
             $removeDb = $removesql->fetch(PDO::FETCH_OBJ);
             $remove = $removeDb->tree_prefix;
 
             // *** Re-order family trees ***
             $repair_order = $removeDb->tree_order;
-            $item = $this->dbh->query("SELECT * FROM humo_trees WHERE tree_order>" . $repair_order);
+            $item = $this->dbh->prepare("SELECT * FROM humo_trees WHERE tree_order>?");
+            $item->execute([$repair_order]);
             while ($itemDb = $item->fetch(PDO::FETCH_OBJ)) {
-                $sql = "UPDATE humo_trees SET tree_order='" . ($itemDb->tree_order - 1) . "' WHERE tree_id=" . $itemDb->tree_id;
-                $this->dbh->query($sql);
+                $stmt = $this->dbh->prepare("UPDATE humo_trees SET tree_order=? WHERE tree_id=?");
+                $stmt->execute([$itemDb->tree_order - 1, $itemDb->tree_id]);
             }
 
-            $sql = "DELETE FROM humo_trees WHERE tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_trees WHERE tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove events ***
-            $sql = "DELETE FROM humo_events WHERE event_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_events WHERE event_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove items from table family_tree_text ***
-            $sql = "DELETE FROM humo_tree_texts WHERE treetext_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_tree_texts WHERE treetext_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove persons ***
-            $sql = "DELETE FROM humo_persons WHERE pers_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_persons WHERE pers_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove families ***
-            $sql = "DELETE FROM humo_families WHERE fam_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_families WHERE fam_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove sources ***
-            $sql = "DELETE FROM humo_sources WHERE source_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_sources WHERE source_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove repositories ***
-            $sql = "DELETE FROM humo_repositories WHERE repo_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_repositories WHERE repo_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove texts ***
-            $sql = "DELETE FROM humo_texts WHERE text_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_texts WHERE text_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove connections ***
-            $sql = "DELETE FROM humo_connections WHERE connect_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_connections WHERE connect_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove addresses ***
-            $sql = "DELETE FROM humo_addresses WHERE address_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_addresses WHERE address_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove statistics ***
-            $sql = "DELETE FROM humo_stat_date WHERE stat_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_stat_date WHERE stat_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove unprocessed tags ***
-            $sql = "DELETE FROM humo_unprocessed_tags WHERE tag_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_unprocessed_tags WHERE tag_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove cache ***
-            $sql = "DELETE FROM humo_settings WHERE setting_variable LIKE 'cache%' AND setting_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_settings WHERE setting_variable LIKE 'cache%' AND setting_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove admin favourites ***
-            $sql = "DELETE FROM humo_settings WHERE setting_variable='admin_favourite' AND setting_tree_id='" . $_POST['tree_id'] . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_settings WHERE setting_variable='admin_favourite' AND setting_tree_id=?");
+            $stmt->execute([$_POST['tree_id']]);
 
             // *** Remove adjusted glider settings ***
-            $sql = "DELETE FROM humo_settings WHERE setting_variable='gslider_" . $remove . "'";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("DELETE FROM humo_settings WHERE setting_variable=?");
+            $stmt->execute(['gslider_' . $remove]);
 
             unset($_POST['tree_id']);
 
@@ -341,16 +337,8 @@ class TreesModel extends AdminBaseModel
                 $tree_order = $familyTree->tree_order + 1;
             }
 
-            $sql = "INSERT INTO humo_trees SET
-                tree_order='" . $tree_order . "',
-                tree_prefix='EMPTY',
-                tree_persons='EMPTY',
-                tree_families='EMPTY',
-                tree_email='EMPTY',
-                tree_privacy='EMPTY',
-                tree_pict_path='EMPTY'
-                ";
-            $this->dbh->query($sql);
+            $stmt = $this->dbh->prepare("INSERT INTO humo_trees SET tree_order=?, tree_prefix='EMPTY', tree_persons='EMPTY', tree_families='EMPTY', tree_email='EMPTY', tree_privacy='EMPTY', tree_pict_path='EMPTY'");
+            $stmt->execute([$tree_order]);
         }
 
         // *** Change collation of tree ***
