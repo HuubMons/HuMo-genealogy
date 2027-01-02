@@ -296,7 +296,7 @@ if (!defined('ADMIN_PAGE')) {
                             <img src="images/button_drop.png" border="0" alt="remove">
                         </a>
 
-                        <input type="hidden" name="<?= (int) $link->setting_id; ?>id" value="<?= (int) $link->setting_id; ?>"><?= __('Link') . ' ' . (int) $teller; ?>
+                        <input type="hidden" name="<?= (int) $link->setting_id; ?>id" value="<?= (int) $link->setting_id; ?>"><?= __('Link'); ?>
                     </td>
                     <td><input type="text" name="<?= (int) $link->setting_id; ?>own_code" value="<?= $HtmlEscaper->escHtml((string) ($lijst[0] ?? '')); ?>" size="5" class="form-control form-control-sm"></td>
                     <td><input type="text" name="<?= (int) $link->setting_id; ?>link_text" value="<?= $HtmlEscaper->escHtml((string) ($lijst[1] ?? '')); ?>" size="20" class="form-control form-control-sm"></td>
