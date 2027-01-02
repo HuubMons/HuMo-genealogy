@@ -2557,7 +2557,6 @@ VERBETERD:
 
 ## Version 6.0 (15-09-2022)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om ten minste PHP versie 7.4 te gebruiken (we testen in PHP versie 8.1.1).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2611,7 +2610,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Fout opgelost in database controle voor verkeerde datums.
 - OpenStreetMap: sommige plaatsen werden niet goed verwerkt en dan niet weergegeven in de OpenStreetMap bladzijde.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use at least PHP version 7.4 (we tested in PHP version 8.1.1).
 - If possible use a website containing secured https:// link.
@@ -2667,7 +2665,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.13 (26-06-2022)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om ten minste PHP versie 7.4 te gebruiken (we testen in PHP versie 8.1.1).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2697,7 +2694,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Wereldkaart voor Google: afstammelingen kunnen weer geselecteerd worden.
 - GEDCOM import (met optie toevoegen): fout opgelost bij inlezen adressen van HuMo-genealogy GEDCOM bestand.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use at least PHP version 7.4 (we tested in PHP version 8.1.1).
 - If possible use a website containing secured https:// link.
@@ -2729,7 +2725,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.12 (26-05-2022)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om ten minste PHP versie 7.4 te gebruiken (we testen in PHP versie 8.1.1).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2757,7 +2752,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Muteren van bron bij adres gaf soms een foutmelding.
 - GEDCOM export gebeurtenis militaire dienst: een deel van de tekst ontbrak.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use at least PHP version 7.4 (we tested in PHP version 8.1.1).
 - If possible use a website containing secured https:// link.
@@ -2787,7 +2781,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.11 (23-04-2022)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om ten minste PHP versie 7.4 te gebruiken (we testen in PHP versie 8.1).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2810,7 +2803,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Bij nieuwe PHP versies liep het admin instellingen scherm vast (opgelost door Yossi).
 - In sommige gevallen werkten de linken bij personen in Google maps niet.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use at least PHP version 7.4 (we tested in PHP version 8.1).
 - If possible use a website containing secured https:// link.
@@ -2835,7 +2827,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.10 (27-03-2022)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om ten minste PHP versie 7.4 te gebruiken (we testen in PHP versie 8.1).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2865,7 +2856,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Lijst achternamen: gaf een foutmelding bij weergave van alle namen.
 - In sommige gevallen werkte het sorteren op datum niet goed.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use at least PHP version 7.4 (we tested in PHP version 8.1).
 - If possible use a website containing secured https:// link.
@@ -2897,7 +2887,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.9 (28-01-2022)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.1).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2928,7 +2917,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Enkele foutmeldingen opgelost bij een bezoeker die geen toegang heeft tot stambomen.
 - GEDCOM import: in sommige gevallen ontbrak de tekst bij een afbeelding (object).
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.1).
 - If possible use a website containing secured https:// link.
@@ -2961,7 +2949,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.8.4 (03-12-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -2982,7 +2969,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Fanchart: het was niet mogelijk om 50% of 300% fanchart grootte te selecteren.
 - Fanchart: verbeterde weergave van voettekst.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - If possible use a website containing secured https:// link.
@@ -3005,7 +2991,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.8.3 (08-10-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -3041,7 +3026,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Tekst pop-up paste niet altijd goed op het scherm.
 - Admin favorieten verbeterd (blokkeert niet meer het toevoegen van personen).
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - If possible use a website containing secured https:// link.
@@ -3078,7 +3062,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.8.2 (06-08-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -3100,7 +3083,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Link van persoon naar muteerscherm werkte niet altijd goed.
 - Chinese/ hongaarse naamweergave was niet meer goed.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - If possible use a website containing secured https:// link.
@@ -3124,7 +3106,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.8.1 (28-06-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -3149,7 +3130,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Muteren: bij een 2e huwelijk was het niet mogelijk items te verwijderen.
 - Muteren: linken bij "Snel toevoegen familie" werkten niet goed.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - If possible use a website containing secured https:// link.
@@ -3177,7 +3157,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 ## Version 5.8 (20-05-2021)
 
 Deze lijst is inclusief wijzigingen van 5.7.3.1 en 5.7.3.2.
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik indien mogelijk een beveiligde website met een https:// link.
@@ -3211,7 +3190,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Foto pop-up: teksten met meerdere regels worden nu goed weergegeven.
 
 This list includes changes of 5.7.3.1 en 5.7.3.2.
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - If possible use a website containing secured https:// link.
@@ -3246,7 +3224,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.7.3 (11-04-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <https://sourceforge.net/projects/humo-gen/files> of: <https://humo-gen.com>
@@ -3262,7 +3239,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 *** BUGS:**
 - Muteren: na selecteren met GEDCOM nummer werd een persoon verkeerd opgeslagen.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <https://sourceforge.net/projects/humo-gen/files> or: <https://humo-gen.com>
@@ -3280,7 +3256,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.7.2 (04-04-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <https://sourceforge.net/projects/humo-gen/files> of: <https://humo-gen.com>
@@ -3296,7 +3271,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 *** BUGS:**
 - Muteren: verkeerde datum verwerking in "Snel toevoegen family"
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <https://sourceforge.net/projects/humo-gen/files> or: <https://humo-gen.com>
@@ -3314,7 +3288,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.7.1 (20-03-2021)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <https://sourceforge.net/projects/humo-gen/files> of: <https://humo-gen.com>
@@ -3337,7 +3310,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Bladzijde verwantschapsberekening verbeterd.
 - Muteren: bladeren door personen werkte niet altijd goed.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <https://sourceforge.net/projects/humo-gen/files> or: <https://humo-gen.com>
@@ -3368,7 +3340,6 @@ Speciale HuMo-genealogy versie 5.7 "Adressen en Bronnen":
 - De items "Adressen" en "Gedeelde adressen" zijn samengevoegd.
 - De items "Bronnen" en "Gedeelde bronnen" zijn samengevoegd.
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <https://sourceforge.net/projects/humo-gen/files> of: <https://humo-gen.com>
@@ -3403,7 +3374,6 @@ Special HuMo-genealogy version 5.7 "Addresses and Sources":
 - Items "Addresses" and "Shared addresses" combined.
 - Items "Sources" and "Shared sources" combined.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <https://sourceforge.net/projects/humo-gen/files> or: <https://humo-gen.com>
@@ -3434,7 +3404,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.6.2 (25-12-2020)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - We adviseren om PHP versie 7.x te gebruiken (we testen in PHP versie 8.0).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <http://sourceforge.net/projects/humo-gen/files> of: <http://humo-gen.com>
@@ -3458,7 +3427,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Bron bij gezinstekst werd niet getoond.
 - Volgorde van beroepen was soms niet goed.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 8.0).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <http://sourceforge.net/projects/humo-gen/files> or: <http://humo-gen.com>
@@ -3484,7 +3452,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.6.1 (29-11-2020)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - Wij adviseren om PHP versie 7.x te gebruiken (er is getest in PHP versie 7.4.6).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <http://sourceforge.net/projects/humo-gen/files> of: <http://humo-gen.com>
@@ -3510,7 +3477,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Gezinsscherm: de Google maps optie wordt niet meer getoond bij de instellingen als de Google maps tabel is gewist.
 - Bij stamboom controle "controleer consistentie van datums" enkele vertaal fouten aangepast.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (we tested in PHP version 7.4.6).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <http://sourceforge.net/projects/humo-gen/files> or: <http://humo-gen.com>
@@ -3538,7 +3504,6 @@ TIP: A new version will be announced in the newsletter. Subscribe here: https://
 
 ## Version 5.6 (13-06-2020)
 
-TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://humo-gen.com
 *** INSTALLEREN:**
 - Wij adviseren om PHP versie 7.x te gebruiken (getest in PHP versie 7.4.6).
 - Gebruik de automatische update in HuMo-genealogy of ga naar de download bladzijde, voor een handmatige update: <http://sourceforge.net/projects/humo-gen/files> of: <http://humo-gen.com>
@@ -3558,7 +3523,6 @@ TIP: Een nieuwe versie wordt aangekondigd in de nieuwsbrief. Aanmelden: https://
 - Talen editor: opslaan van talen werkte niet goed meer.
 - Probleem opgelost in selectie van standaard tijdlijn selectie.
 
-TIP: A new version will be announced in the newsletter. Subscribe here: https://humo-gen.com
 *** INSTALL:**
 - We advise to use PHP version 7.x (tested in PHP version 7.4.6).
 - Use the automatically update method in HuMo-genealogy or go to download page, for manual update: <http://sourceforge.net/projects/humo-gen/files> or: <http://humo-gen.com>
@@ -5280,7 +5244,7 @@ This can be used for statistics or a counter.
 
 - ENGELS:
 Download page, for manual update: <http://humo-gen.com/download>
-TIP: it's possible to do an automatically update! Go to the [update wiki](http://humo-gen.com/genwiki/index.php?title=Update) for a manual!
+TIP: it's possible to do an automatically update!
 * NEW:
 - It's now possible to partly or fully re-install HuMo-gen using the automatically update.
 - Search for names in "All but selected tree" (by Yossi).
@@ -5329,7 +5293,7 @@ TIP: it's possible to do an automatically update! Go to the [update wiki](http:/
 
 - ENGELS:
 Download page, for manual update: <http://humo-gen.com/download>
-TIP: it's possible to do an automatically update! Go to the [update wiki](http://humo-gen.com/genwiki/index.php?title=Update) for a manual!
+TIP: it's possible to do an automatically update!
 * NEW:
 - In the familyscreen relations and marriages of a child are shown.
 - Family tree data check: check for birth within 9 month of marriage parents, en birth before marriage of parents (by Yossi).
@@ -5384,7 +5348,7 @@ TIP: it's possible to do an automatically update! Go to the [update wiki](http:/
 
 - ENGELS:
 Download page, for manual update: <http://humo-gen.com/download>
-TIP: it's possible to do an automatically update! Go to the [update wiki](http://humo-gen.com/genwiki/index.php?title=Update) for a manual!
+TIP: it's possible to do an automatically update!
 * NEW:
 * IMPROVED:
 - Zoom function in hourglass chart, 12 generations ascendants en descendants (by Yossi).
@@ -5439,7 +5403,7 @@ TIP: it's possible to do an automatically update! Go to the [update wiki](http:/
 
 - ENGELS:
 Download page, for manual update: <http://humo-gen.com/download>
-TIP: it's possible to do an automatically update! Go to the [update wiki](http://humo-gen.com/genwiki/index.php?title=Update) for a manual!
+TIP: it's possible to do an automatically update!
 * NEW:
 - New graphical chart: Hourglass chart (by Yossi).
 - New gedcom import option: "Order children and families by date (only needed if children or families are in wrong order)"
@@ -5937,7 +5901,7 @@ ENGELS:
 
 * NIEUW:
 - De talen bestanden zijn volledig herzien. De "language.txt" bestanden zijn omgezet naar "xx.po" en "xx.mo" bestanden (door Huub en Yossi).
-- De talen zelf zijn nagezien door Rauno Salomäki (Fins), Yossi (Hebreeuws), Huub (Engels, Nederlands, Duits), Avarnes (Noors), en anderen die Launchpad gebruiken.
+- De talen zelf zijn nagezien door Rauno Salomäki (Fins), Yossi (Hebreeuws), Huub (Engels, Nederlands, Duits), Avarnes (Noors), en anderen.
 - Gedcom bestand: adoptie kinderen worden ingelezen en weergegeven.
 - Joel heeft de engelse tijdlijn teksten verbeterd.
 - Bij het installeren van HuMo-gen kunnen wachtwoorden ingesteld worden.
@@ -5965,7 +5929,7 @@ ENGELS:
 ENGELS:
 * NEW:
 - Completely renewed language files. "language.txt" files are converted into "xx.po" and "xx.mo" files (by Huub & Yossi).
-- The languages are updated by Rauno Salomäki (Finnish), Yossi (Hebrew), Huub (Eglish, Dutch, German), Avarnes (Norwegian), and others using Launchpad.
+- The languages are updated by Rauno Salomäki (Finnish), Yossi (Hebrew), Huub (Eglish, Dutch, German), Avarnes (Norwegian), and others.
 - Gedcom file: adoption children are processed and shown in family sheets.
 - Updates english timeline texts by Joel.
 - By installation of HuMo-gen, passwords can be set.
