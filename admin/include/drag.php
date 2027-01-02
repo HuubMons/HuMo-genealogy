@@ -64,6 +64,15 @@ if (isset($_SESSION['admin_tree_id'])) {
         $updateOrder('humo_settings', 'setting_order', 'setting_id', $_GET['order'] ?? '');
     }
 
+    if ($drag_kind == "photocat") {
+        $stmt = $dbh->prepare("UPDATE humo_photocat SET photocat_order=? WHERE photocat_prefix=?");
+        foreach (explode(";", $_GET['order'] ?? '') as $x => $prefix) {
+            if ($prefix !== '') {
+                $stmt->execute([$x + 1, $prefix]);
+            }
+        }
+    }
+
     if ($drag_kind == "cms_pages") {
         $updateOrder('humo_cms_pages', 'page_order', 'page_id', $_GET['order'] ?? '');
     }
