@@ -68,22 +68,23 @@ class TreeCheckChangesModel extends AdminBaseModel
                 // *** Show latest changes and additions: editor is selected ***
                 // *** Remark: ordering is done in the array, but also needed here to get good results if $tree_check['limit'] is a low value ***
                 $person_qry = "(SELECT *, pers_changed_datetime AS changed_datetime
-                    FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_changed_datetime IS NOT NULL AND pers_changed_user_id='" . $tree_check['editor'] . "')
+                    FROM humo_persons WHERE pers_tree_id=? AND pers_changed_datetime IS NOT NULL AND pers_changed_user_id=?)
                     UNION (SELECT *, pers_new_datetime AS changed_datetime
-                    FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_changed_datetime IS NULL AND pers_new_user_id='" . $tree_check['editor'] . "')
-                    ORDER BY changed_datetime DESC LIMIT 0," . $tree_check['limit'];
+                    FROM humo_persons WHERE pers_tree_id=? AND pers_changed_datetime IS NULL AND pers_new_user_id=?)
+                    ORDER BY changed_datetime DESC LIMIT 0," . (int) $tree_check['limit'];
             } else {
                 // *** Show latest changes and additions ***
                 // *** Remark: ordering is done in the array, but also needed here to get good results if $tree_check['limit'] is a low value ***
                 $person_qry = "(SELECT *, pers_changed_datetime AS changed_datetime
-                    FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_changed_datetime IS NOT NULL)
+                    FROM humo_persons WHERE pers_tree_id=? AND pers_changed_datetime IS NOT NULL)
                     UNION (SELECT *, pers_new_datetime AS changed_datetime
-                    FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_changed_datetime IS NULL)
-                    ORDER BY changed_datetime DESC LIMIT 0," . $tree_check['limit'];
+                    FROM humo_persons WHERE pers_tree_id=? AND pers_changed_datetime IS NULL)
+                    ORDER BY changed_datetime DESC LIMIT 0," . (int) $tree_check['limit'];
                 //FROM humo_persons WHERE pers_tree_id='".$this->tree_id."')
             }
 
-            $person_result = $this->dbh->query($person_qry);
+            $person_result = $this->dbh->prepare($person_qry);
+            $person_result->execute($tree_check['editor'] ? [$this->tree_id, $tree_check['editor'], $this->tree_id, $tree_check['editor']] : [$this->tree_id, $this->tree_id]);
             while ($person = $person_result->fetch(PDO::FETCH_OBJ)) {
                 $tree_check['changes'][$row][0] = __('Person');
 
@@ -119,27 +120,28 @@ class TreeCheckChangesModel extends AdminBaseModel
                 // *** Remark: ordering is done in the array, but also needed here to get good results if $tree_check['limit'] is a low value ***
                 $person_qry = "(SELECT f.*, f.fam_changed_datetime AS changed_datetime,
                     (SELECT rp.person_id FROM humo_relations_persons rp WHERE rp.relation_id = f.fam_id AND rp.partner_order = 1 LIMIT 1) AS partner1_id
-                    FROM humo_families f WHERE f.fam_tree_id='" . $this->tree_id . "' AND f.fam_changed_datetime IS NOT NULL AND f.fam_changed_user_id='" . $tree_check['editor'] . "')
+                    FROM humo_families f WHERE f.fam_tree_id=? AND f.fam_changed_datetime IS NOT NULL AND f.fam_changed_user_id=?)
                     UNION (SELECT f.*, f.fam_new_datetime AS changed_datetime,
                     (SELECT rp.person_id FROM humo_relations_persons rp WHERE rp.relation_id = f.fam_id AND rp.partner_order = 1 LIMIT 1) AS partner1_id
-                    FROM humo_families f WHERE f.fam_tree_id='" . $this->tree_id . "' AND f.fam_changed_datetime IS NULL AND f.fam_new_user_id='" . $tree_check['editor'] . "')
-                    ORDER BY changed_datetime DESC LIMIT 0," . $tree_check['limit'];
+                    FROM humo_families f WHERE f.fam_tree_id=? AND f.fam_changed_datetime IS NULL AND f.fam_new_user_id=?)
+                    ORDER BY changed_datetime DESC LIMIT 0," . (int) $tree_check['limit'];
             } else {
                 // *** Show latest changes and additions ***
                 // *** Remark: ordering is done in the array, but also needed here to get good results if $tree_check['limit'] is a low value ***
                 $person_qry = "(SELECT f.*, f.fam_changed_datetime AS changed_datetime,
                     (SELECT rp.person_id FROM humo_relations_persons rp WHERE rp.relation_id = f.fam_id AND rp.partner_order = 1 LIMIT 1) AS partner1_id
-                    FROM humo_families f WHERE f.fam_tree_id='" . $this->tree_id . "' AND f.fam_changed_datetime IS NOT NULL)
+                    FROM humo_families f WHERE f.fam_tree_id=? AND f.fam_changed_datetime IS NOT NULL)
                     UNION (SELECT f.*, f.fam_new_datetime AS changed_datetime,
                     (SELECT rp.person_id FROM humo_relations_persons rp WHERE rp.relation_id = f.fam_id AND rp.partner_order = 1 LIMIT 1) AS partner1_id
-                    FROM humo_families f WHERE f.fam_tree_id='" . $this->tree_id . "' AND f.fam_changed_datetime IS NULL)
-                    ORDER BY changed_datetime DESC LIMIT 0," . $tree_check['limit'];
+                    FROM humo_families f WHERE f.fam_tree_id=? AND f.fam_changed_datetime IS NULL)
+                    ORDER BY changed_datetime DESC LIMIT 0," . (int) $tree_check['limit'];
             }
-            $person_result = $this->dbh->query($person_qry);
+            $person_result = $this->dbh->prepare($person_qry);
+            $person_result->execute($tree_check['editor'] ? [$this->tree_id, $tree_check['editor'], $this->tree_id, $tree_check['editor']] : [$this->tree_id, $this->tree_id]);
             while ($person = $person_result->fetch(PDO::FETCH_OBJ)) {
-                //$person2_qry = "(SELECT * FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "' AND pers_gedcomnumber='" . $person->partner1 . "')";
-                $person2_qry = "(SELECT * FROM humo_persons WHERE pers_id='" . $person->partner1_id . "')";
-                $person2_result = $this->dbh->query($person2_qry);
+                //$person2_qry = "(SELECT * FROM humo_persons WHERE pers_tree_id=? AND pers_gedcomnumber='" . $person->partner1 . "')";
+                $person2_result = $this->dbh->prepare("(SELECT * FROM humo_persons WHERE pers_id=?)");
+                $person2_result->execute([$person->partner1_id]);
                 $person2 = $person2_result->fetch(PDO::FETCH_OBJ);
                 if (isset($person2->pers_tree_id)) {
                     $tree_check['changes'][$row][0] = __('Family');
@@ -174,18 +176,19 @@ class TreeCheckChangesModel extends AdminBaseModel
         if ($tree_check['show_places']) {
             if ($tree_check['editor']) {
                 $place_qry = "SELECT * FROM humo_location
-                    WHERE (location_changed_datetime IS NOT NULL AND location_changed_user_id='" . $tree_check['editor'] . "')
-                       OR (location_new_datetime IS NOT NULL AND location_new_user_id='" . $tree_check['editor'] . "')
+                    WHERE (location_changed_datetime IS NOT NULL AND location_changed_user_id=?)
+                       OR (location_new_datetime IS NOT NULL AND location_new_user_id=?)
                     ORDER BY COALESCE(location_changed_datetime, location_new_datetime) DESC
-                    LIMIT 0," . $tree_check['limit'];
+                    LIMIT 0," . (int) $tree_check['limit'];
             } else {
                 $place_qry = "SELECT * FROM humo_location
                     WHERE location_changed_datetime IS NOT NULL OR location_new_datetime IS NOT NULL
                     ORDER BY COALESCE(location_changed_datetime, location_new_datetime) DESC
-                    LIMIT 0," . $tree_check['limit'];
+                    LIMIT 0," . (int) $tree_check['limit'];
             }
 
-            $place_result = $this->dbh->query($place_qry);
+            $place_result = $this->dbh->prepare($place_qry);
+            $place_result->execute($tree_check['editor'] ? [$tree_check['editor'], $tree_check['editor']] : []);
             while ($place = $place_result->fetch(PDO::FETCH_OBJ)) {
                 $tree_check['changes'][$row][0] = __('Place');
 
@@ -232,8 +235,8 @@ class TreeCheckChangesModel extends AdminBaseModel
     public function get_editors($tree_check)
     {
         // *** List of editors, depending of selected items (persons and/ or families) ***
-        $select_editor_qry = "(SELECT pers_new_user_id AS user FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "')
-            UNION (SELECT pers_changed_user_id AS user FROM humo_persons WHERE pers_tree_id='" . $this->tree_id . "')";
+        $select_editor_qry = "(SELECT pers_new_user_id AS user FROM humo_persons WHERE pers_tree_id=?)
+            UNION (SELECT pers_changed_user_id AS user FROM humo_persons WHERE pers_tree_id=?)";
         if ($tree_check['show_families']) {
             $select_editor_qry .= " UNION (SELECT fam_new_user_id AS user FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "')";
             $select_editor_qry .= " UNION (SELECT fam_changed_user_id AS user FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "')";

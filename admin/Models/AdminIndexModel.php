@@ -23,8 +23,10 @@ class AdminIndexModel
                 $result_message .= __('MySQL connection: OK!') . '<br>';
                 // *** If needed immediately install a new database ***
                 if (isset($_POST['install_database'])) {
-                    $install_qry = "CREATE DATABASE IF NOT EXISTS `" . $_POST['db_name'] . "`CHARACTER SET utf8 COLLATE utf8_general_ci";
-                    $db_check->query($install_qry);
+                    if (preg_match('/^[A-Za-z0-9_]+$/', $_POST['db_name'])) {
+                        $install_qry = "CREATE DATABASE IF NOT EXISTS `" . $_POST['db_name'] . "` CHARACTER SET utf8 COLLATE utf8_general_ci";
+                        $db_check->query($install_qry);
+                    }
                 }
             } catch (PDOException $e) {
                 $result_message .= '<b>*** ' . __('There is no MySQL connection: please check host/ username and password.') . ' ***</b><br>';
