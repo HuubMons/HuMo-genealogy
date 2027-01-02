@@ -60,6 +60,10 @@ if (isset($_SESSION['admin_tree_id'])) {
         $updateOrder('humo_settings', 'setting_order', 'setting_id', $_GET['order'] ?? '');
     }
 
+    if ($drag_kind == "homepage_links") {
+        $updateOrder('humo_settings', 'setting_order', 'setting_id', $_GET['order'] ?? '');
+    }
+
     if ($drag_kind == "cms_pages") {
         $updateOrder('humo_cms_pages', 'page_order', 'page_id', $_GET['order'] ?? '');
     }

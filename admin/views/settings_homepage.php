@@ -272,6 +272,7 @@ if (!defined('ADMIN_PAGE')) {
             </tr>
         </thead>
 
+        <tbody id="sortable_links">
         <?php
         $LinkQry = $dbh->query("SELECT * FROM humo_settings WHERE setting_variable='link' ORDER BY setting_order");
         // *** Number for new link ***
@@ -288,26 +289,14 @@ if (!defined('ADMIN_PAGE')) {
             while ($link = $LinkQry->fetch(PDO::FETCH_OBJ)) {
                 $lijst = explode("|", $link->setting_value);
         ?>
-                <tr>
+                <tr id="<?= (int) $link->setting_id; ?>">
                     <td>
+                        <span class="handle" title="<?= __('Drag to change order'); ?>">&#8597;</span>
                         <a href="index.php?page=settings&amp;menu_admin=settings_homepage&amp;remove_link=<?= (int) $link->setting_id; ?>">
                             <img src="images/button_drop.png" border="0" alt="remove">
                         </a>
 
                         <input type="hidden" name="<?= (int) $link->setting_id; ?>id" value="<?= (int) $link->setting_id; ?>"><?= __('Link') . ' ' . (int) $teller; ?>
-                        <?php if ($link->setting_order != '1') { ?>
-                            <a href="index.php?page=settings&amp;menu_admin=settings_homepage&amp;up=1&amp;link_order=<?= (int) $link->setting_order; ?>&amp;id=<?= (int) $link->setting_id; ?>">
-                                <img src="images/arrow_up.gif" border="0" alt="up">
-                            </a>
-                        <?php
-                        }
-
-                        if ($link->setting_order != $count_links) {
-                        ?>
-                            <a href="index.php?page=settings&amp;menu_admin=settings_homepage&amp;down=1&amp;link_order=<?= (int) $link->setting_order; ?>&amp;id=<?= (int) $link->setting_id; ?>">
-                                <img src="images/arrow_down.gif" border="0" alt="down">
-                            </a>
-                        <?php } ?>
                     </td>
                     <td><input type="text" name="<?= (int) $link->setting_id; ?>own_code" value="<?= $HtmlEscaper->escHtml((string) ($lijst[0] ?? '')); ?>" size="5" class="form-control form-control-sm"></td>
                     <td><input type="text" name="<?= (int) $link->setting_id; ?>link_text" value="<?= $HtmlEscaper->escHtml((string) ($lijst[1] ?? '')); ?>" size="20" class="form-control form-control-sm"></td>
@@ -318,6 +307,7 @@ if (!defined('ADMIN_PAGE')) {
             }
             ?>
 
+        </tbody>
             <!-- Add new link -->
             <tr class="table-secondary">
                 <td><br></td>
@@ -333,6 +323,10 @@ if (!defined('ADMIN_PAGE')) {
         <?php } ?>
     </table>
 </form>
+<script>
+    var url_start_links = "include/drag.php?drag_kind=homepage_links";
+    $(function() { $("#sortable_links").sortable({handle: ".handle", update: function() { var order = $("#sortable_links").sortable("toArray").join(";"); $.get(url_start_links + "&order=" + order); }}); });
+</script>
 
 <?= __('Own code is the code that has to be entered in your genealogy program under "own code or REFN"
 <p>Do the following:<br>
