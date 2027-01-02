@@ -691,9 +691,7 @@ VERBETERD:
 ### BUGS
 
 - Muteren van teksten werkte niet goed meer.
-  https://humo-gen.com/genforum2/viewtopic.php?t=3265
 - Verwijderen van bronnen werkte niet goed meer.
-  https://humo-gen.com/genforum2/viewtopic.php?t=3264
 
 ### INSTALL
 
@@ -726,9 +724,7 @@ VERBETERD:
 ### BUGS
 
 - Problem solved in editing texts.
-  https://humo-gen.com/genforum2/viewtopic.php?t=3265
 - Problem solved in deleting sources.
-  https://humo-gen.com/genforum2/viewtopic.php?t=3264
 
 ## Version 6.9 (04-07-2025)
 
@@ -745,7 +741,6 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 NIEUW:
 - Bij uitgebreid zoeken krijgen de ingevulde velden een andere achtergrondkleur.
-  https://humo-gen.com/genforum2/viewtopic.php?t=3247
 VERBETERD:
 - Verbeterde GEDCOM import en export voor bronnen en bewaarplaatsen.
 - GEDCOM export: titels, predikaat en bron bij sekse selectie ontbraken bij persoon.
@@ -757,9 +752,7 @@ VERBETERD:
 ### BUGS
 
 - Nieuwe installatie kon foutmelding geven.
-  https://humo-gen.com/genforum/viewtopic.php?t=3242
 - Inlezen bronnen ging niet altijd goed.
-  https://humo-gen.com/genforum/viewtopic.php?t=3229
 - PDF export zonder ghostscript werkte niet (opgelost door Ron).
 
 ### INSTALL
@@ -780,7 +773,6 @@ VERBETERD:
 ### NEW
 
 - Extended search: used fields will be changing color.
-  https://humo-gen.com/genforum2/viewtopic.php?t=3247
 
 ### IMPROVED
 
@@ -794,9 +786,7 @@ VERBETERD:
 ### BUGS
 
 - In some cases a fault message for new installation.
-  https://humo-gen.com/genforum/viewtopic.php?t=3242
 - Improved GEDCOM read of sources.
-  https://humo-gen.com/genforum/viewtopic.php?t=3229
 - Improved PDF export without ghostscript (improoved by Ron).
 
 ## Version 6.8.3 (03-04-2025)
@@ -818,22 +808,16 @@ VERBETERD:
 - Muteren: sorteren van gebeurtenissen, beroepen, afbeeldingen etc. verbeterd.
 - Gedeelde adressen: bladzijde nummers worden getoond.
 - Muteren gedeelde adressen: zoekopties toegevoegd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3212
 - CMS Editor: drag & drop optie toegevoegd.
 - Formulier uitgebreid zoeken verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3187
 - Afbeeldingen carousel vervangen door Bootstrap carousel.
 - Verbeterde sitemap header (door Ron)
-  https://humo-gen.com/genforum/viewtopic.php?t=3207
 
 ### BUGS
 
 - Verwantschapsberekening: schoonzoon/ schoondochter werd verkeerd weergegeven.
-  https://humo-gen.com/genforum/viewtopic.php?t=3186
 - Muteren kleuren markering bij afstammelingen en voorouders werkte niet goed (opgelost door Ron)
-  https://humo-gen.com/genforum/viewtopic.php?t=3197
 - Fout in bronnen bladzijdes opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3202
 - Muteren en verwijderen van een afbeelding bij een bron verbeterd.
 
 ### INSTALL
@@ -860,22 +844,16 @@ VERBETERD:
 - Editor: improved ordering of several items like events, professions and pictures.
 - Shared addresses: added pagination.
 - Editing of shared addresses: added search options.
-  https://humo-gen.com/genforum/viewtopic.php?t=3212
 - CMS Editor: added drag & drop option.
 - Improved form extended search.
-  https://humo-gen.com/genforum/viewtopic.php?t=3187
 - Replaced picture carousel with Bootstrap carousel.
 - Improved sitemap header (by Ron).
-  https://humo-gen.com/genforum/viewtopic.php?t=3207
 
 ### BUGS
 
 - Relationshipcalculator: son-in-law/ daughter-in-law was switched.
-  https://humo-gen.com/genforum/viewtopic.php?t=3186
 - Editing of color marks didn't work properly for ancestors and descendants (solved by Ron).
-  https://humo-gen.com/genforum/viewtopic.php?t=3197
 - Solved bug in source pages.
-  https://humo-gen.com/genforum/viewtopic.php?t=3202
 - Editor: improved editing and removing of a picture by a source.
 
 ## Version 6.8.2 (30-01-2025)
@@ -893,27 +871,17 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 NIEUW:
 - Canonieke url's toegevoegd op gezinsbladzijden.
-  https://humo-gen.com/genforum/viewtopic.php?t=3146
 VERBETERD:
 - Sitemap wordt gesplitst in meerdere bladzijden bij > 50.000 regels.
-  https://humo-gen.com/genforum/viewtopic.php?t=3138
 - Verbeterde weergave van roepnaam in titel van bladzijde.
-  https://humo-gen.com/genforum/viewtopic.php?t=3180
 - PDF export verbeterd (by Alexandru).
-  https://humo-gen.com/genforum/viewtopic.php?t=3178
 BUG:
 - Tonen van afbeeldingen verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3118
 - GEDCOM import Rootsmagix: verbeterde import van militaire dienst.
-  https://humo-gen.com/genforum/viewtopic.php?t=3073
 - GEDCOM import: inlezen van achternaam voorzetsels werkte niet altijd goed.
-  https://humo-gen.com/genforum/viewtopic.php?t=3175
 - Bug in CMS editor opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3182
 - Bug in upload van afbeeldingen opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3177
 - Probleem in wachtwoord reset script opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3185
 
 ### INSTALL
 
@@ -933,31 +901,21 @@ BUG:
 ### NEW
 
 - Added canonical url's in family pages.
-  https://humo-gen.com/genforum/viewtopic.php?t=3146
 
 ### IMPROVED
 
 - Site map will be splitted into multiple files if > 50.000 records.
-  https://humo-gen.com/genforum/viewtopic.php?t=3138
 - Improved callname in title of page.
-  https://humo-gen.com/genforum/viewtopic.php?t=3180
 - Improved PDF export (by Alexandru).
-  https://humo-gen.com/genforum/viewtopic.php?t=3178
 
 ### BUGS
 
 - Improved showing of pictures.
-  https://humo-gen.com/genforum/viewtopic.php?t=3118
 - GEDCOM import Rootsmagix: improved import of militaity service.
-  https://humo-gen.com/genforum/viewtopic.php?t=3073
 - GEDCOM import: improved processing of surname prefixes.
-  https://humo-gen.com/genforum/viewtopic.php?t=3175
 - Solved bug in CMS editor.
-  https://humo-gen.com/genforum/viewtopic.php?t=3182
 - Solved bug in upload script of pictures.
-  https://humo-gen.com/genforum/viewtopic.php?t=3177
 - Solved bug in password reset script.
-  https://humo-gen.com/genforum/viewtopic.php?t=3185
 
 ## Version 6.8.1 (19-01-2025)
 
@@ -979,34 +937,23 @@ VERBETERD:
 - Homepage items kunnen makkelijk gesorteerd worden.
 - Back-up bladzijde: tabbladen toegevoegd.
 - Zweedse relatieverwantschapsberekening verbeterd (door Mauritz).
-  https://humo-gen.com/genforum/viewtopic.php?t=3111
 - Muteren geboorte en overlijdensaangifte verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3078
 - Verbeterde admin grafische statistieken.
-  https://humo-gen.com/genforum/viewtopic.php?t=3113
 - Verwerken van titels bij een naam aangepast.
-  https://humo-gen.com/genforum/viewtopic.php?t=3100
 - Achternamen bladzijde: sorteren verbeterd.
 - Verbeterde GEDCOM import voor Ahnenblatt.
-  https://humo-gen.com/genforum/viewtopic.php?t=3093
 - Het thema "dark" is verbeterd (door Teremundani).
-  https://humo-gen.com/genforum/viewtopic.php?t=3140
 - Scripts voor verwantsschapsberekening herzien.
 
 ### BUGS
 
 - Stamboom selecteren op de homepage werkte niet meer.
 - PDF overzichten voorouders werkten niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=3112
 - Verbeterde statistieken bladzijden.
-  https://humo-gen.com/genforum/viewtopic.php?t=3116
 - Probleem in mailformulieren opgelost.
 - Foutje in wereldkaart opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3135
 - Bug in sitemap opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3139
 - Bug in gendex export.
-  https://www.humo-gen.com/genforum/viewtopic.php?t=3153
 
 ### INSTALL
 
@@ -1032,35 +979,24 @@ VERBETERD:
 - Improved download of update at Github (will work in next version).
 - Improved swedish relationshipcalculator (by Mautitz).
 - Backup page: added tab menu.
-  https://humo-gen.com/genforum/viewtopic.php?t=3111
 - Improved ordering of homepage items.
 - Editor: improved processing of birth and death declaration.
-  https://humo-gen.com/genforum/viewtopic.php?t=3078
 - Improved admin graphical statistics.
-  https://humo-gen.com/genforum/viewtopic.php?t=3113
 - Changed processing of title by name.
-  https://humo-gen.com/genforum/viewtopic.php?t=3100
 - List of last names: improved ordering of names.
 - Improved GEDCOM import for Ahnenblatt.
-  https://humo-gen.com/genforum/viewtopic.php?t=3093
 - Improved "dark" theme (by Teremundani).
-  https://humo-gen.com/genforum/viewtopic.php?t=3140
 - Rebuild relationship calculator scripts.
 
 ### BUGS
 
 - Tree selection at homepage didn't work.
 - Restored PDF ancestor reports.
-  https://humo-gen.com/genforum/viewtopic.php?t=3112
 - Improved statistics pages.
-  https://humo-gen.com/genforum/viewtopic.php?t=3116
 - Solved bug in mailforms.
 - Solved bug in World Map.
-  https://humo-gen.com/genforum/viewtopic.php?t=3135
 - Solved bug in sitemap.
-  https://humo-gen.com/genforum/viewtopic.php?t=3139
 - Solved bug in gendex export.
-  https://www.humo-gen.com/genforum/viewtopic.php?t=3153
 
 ## Version 6.8 (20-12-2024)
 
@@ -1078,36 +1014,26 @@ TALEN:
 NIEUW:
 - Verbeterde werking van foto scripts er kan nu een subfolder geselecteerd worden bij uploaden (door Christian).
 - Media mappen kunnen nu beveiligd worden met htaccess (door Gawrion).
-  https://humo-gen.com/genforum/viewtopic.php?t=3085
 - Het htaccess bestand is voorbereid voor het blokkeren van ongewenste zoekmachines (door Janus & Maarten).
-  https://humo-gen.com/genforum/viewtopic.php?t=2997
 - Uitgebreid zoeken zonder achternaam voorvoegsel is nu mogelijk.
-  https://humo-gen.com/genforum/viewtopic.php?t=3101
 VERBETERD:
 - De thumbnails scripts zijn volledig herzien (door Christiaan).
-  https://humo-gen.com/genforum/viewtopic.php?t=3069
 - Muteren: tekst bij getuige is weer mogelijk
-  https://humo-gen.com/genforum/viewtopic.php?t=3065
 - Naam van persoon toegevoegd bij link van willekeurige foto (door Gawrion & Huub).
 - Verbeterde willekeurige foto in homepage (door Gawrion).
 - Sorteren van stambomen gaat nu makkelijker met slepen (drag & drop).
-  https://humo-gen.com/genforum/viewtopic.php?t=3090
 
 ### BUGS
 
 - Upload van een database back-upbestand werkte niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=3062
 - Thumbnails maken werkte niet meer (door Christian).
-  https://humo-gen.com/genforum/viewtopic.php?t=3068
 - Link vanaf stamboomzoeker.nl werkte niet meer.
 - Toevoegen van aangifte geboorte of overlijden werkte niet bij toevoegen van een nieuwe persoon.
-  https://humo-gen.com/genforum/viewtopic.php?t=3078
 - Foutmeldingen bij toevoegen nieuwe relatie.
   https://github.com/HuubMons/HuMo-genealogy/issues/65
 - Foutmeldingen voorkomen bij een nieuwe stamboom.
   https://github.com/HuubMons/HuMo-genealogy/issues/58
 - Dubbele tekst bij huwelijk opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=3045
 
 ### INSTALL
 
@@ -1128,38 +1054,28 @@ VERBETERD:
 
 - Improved picture processing and added selection of folder when uploading pictures (by Christian).
 - Media folder can be secured with htaccess file (by Gawrion).
-  https://humo-gen.com/genforum/viewtopic.php?t=3085
 - Het htaccess bestand is voorbereid voor het blokkeren van ongewenste zoekmachines (door Janus & Maarten).
-  https://humo-gen.com/genforum/viewtopic.php?t=2997
 - Extended search without lastname prefix is optional.
-  https://humo-gen.com/genforum/viewtopic.php?t=3101
 
 ### IMPROVED
 
 - Rebuild thumbnail scripts (by Christian).
-  https://humo-gen.com/genforum/viewtopic.php?t=3069
 - Editor: it's possible to add text by witnesses.
-  https://humo-gen.com/genforum/viewtopic.php?t=3065
 - Added name of person by link of random photo (by Gawrion & Huub).
 - Improved random photo in homepage (by Gawrion).
 - Improved ordering of family trees (drag & drop).
-  https://humo-gen.com/genforum/viewtopic.php?t=3090
 
 ### BUGS
 
 - Problem solved in upload of database backup file.
-  https://humo-gen.com/genforum/viewtopic.php?t=3062
 - Solved thumnail creation problem (by Christian).
-  https://humo-gen.com/genforum/viewtopic.php?t=3068
 - Link from stamboomzoeker.nl didn't work anymore.
 - Improved saving of birth and death declaration when new person is added.
-  https://humo-gen.com/genforum/viewtopic.php?t=3078
 - Solved some error messages when adding a new relation.
   https://github.com/HuubMons/HuMo-genealogy/issues/65
 - Prevent fault messages in new family tree.
   https://github.com/HuubMons/HuMo-genealogy/issues/58
 - Solved double marriage texts.
-  https://humo-gen.com/genforum/viewtopic.php?t=3045
 
 ## Version 6.7.9a (12-11-2024)
 
@@ -1182,33 +1098,23 @@ NIEUW:
 - Verwerking van ambtenaar en voorganger (muteren en GEDCOM import en export).
 - GEDCOM 7 export is nu de standaard export methode.
 - Er kan een internet link worden toegevoegd bij een gezin.
-  https://humo-gen.com/genforum/viewtopic.php?t=3041
 - Muteren bronnen: zoekopties toegevoegd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3040
 VERBETERD:
 - GEDCOM 7 import en export.
-  https://humo-gen.com/genforum/viewtopic.php?t=3037
 - Wereldkaart: diverse aanpassingen, o.a. updaten en weergave aangepast.
 - Wachtwoord herstel script verbeterd (door Ron).
-  https://humo-gen.com/genforum/viewtopic.php?t=3010
 - Stamboom datum controle bladzijde verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3043
 - Muteren: geboorteaangifte en overlijdensaangifte zijn nu aparte te muteren items.
 
 ### BUGS
 
 - Automatische update: bestanden in de media map stonden t.o.r. in de lijst met te verwijderen bestanden.
-  https://humo-gen.com/genforum/viewtopic.php?t=3034
 - Foutje in wachtwoord vergeten script opgelost.
 - Peetvader werd niet goed weergegeven.
 - Toevoegen van een afbeelding bij een bron werkt weer.
-  https://humo-gen.com/genforum/viewtopic.php?t=3048
 - Muteren: beroepen toevoegen bij nieuwe ouders werkte niet.
-  https://humo-gen.com/genforum/viewtopic.php?t=3050
 - Verbeterde consistentie controle.
-  https://humo-gen.com/genforum/viewtopic.php?t=3054
 - Verbeterde thumbnail weergave voor PDF en DOC bestanden (door Christian).
-  https://humo-gen.com/genforum/viewtopic.php?t=3056
 
 ### INSTALL
 
@@ -1230,35 +1136,25 @@ VERBETERD:
 - Processing of clergy and officiator (editor, GEDCOM import and export).
 - GEDCOM 7 export is now the default export method.
 - An internet link can be added to a family.
-  https://humo-gen.com/genforum/viewtopic.php?t=3041
 - Source editor: added search options.
-  https://humo-gen.com/genforum/viewtopic.php?t=3040
 
 ### IMPROVED
 
 - GEDCOM 7 import and export.
-  https://humo-gen.com/genforum/viewtopic.php?t=3037
 - Worldmap: changed update and showing of worldmap.
 - Improved password recovery script (by Ron).
-  https://humo-gen.com/genforum/viewtopic.php?t=3010
 - Improved family tree date consistency page.
-  https://humo-gen.com/genforum/viewtopic.php?t=3043
 - Editor: birth declation and death declaration are now seperate events.
 
 ### BUGS
 
 - Solved a bug in password retreival script.
 - Automatic update: media files were in list of files to be removed.
-  https://humo-gen.com/genforum/viewtopic.php?t=3034
 - Improved showing of godfather.
 - Solved problem when adding a picture to a source.
-  https://humo-gen.com/genforum/viewtopic.php?t=3048
 - Editor: add occupation with new parents didn't work anymore.
-  https://humo-gen.com/genforum/viewtopic.php?t=3050
 - Improved consistency check
-  https://humo-gen.com/genforum/viewtopic.php?t=3054
 - Improved thumbnail error for PDF and DOC files (by Christian).
-  https://humo-gen.com/genforum/viewtopic.php?t=3056
 
 ## Version 6.7.8 (30-08-2024)
 
@@ -1278,27 +1174,18 @@ VERBETERD:
 - Bladzijde voor herstel wachtwoord is vernieuwd.
 - Bladzijde Wereldkaart is vernieuwd. Automatisch inzoomen op kaart is ingesteld.
 - Nieuwe instelling toegevoegd: mail - afzender.
-  https://humo-gen.com/genforum/viewtopic.php?t=3010
 - Verwijderen van oude scripts wordt alleen nog gedaan via update script.
 - Polyfill text verwijderd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3020
 - Muteren van relatie: de wisselknop voor man en vrouw wordt alleen nog getoond als de man en vrouw verwisseld zijn.
-  https://humo-gen.com/genforum/viewtopic.php?t=3011
 - Verwerking van landenstatistieken verbeterd voor een reverse proxy (door Ron).
-  https://humo-gen.com/genforum/viewtopic.php?t=3018
 - GEDCOM import verbeterd voor Rootsmagic.
-  https://humo-gen.com/genforum/viewtopic.php?t=3021
 - Layout van bovenste balk verbeterd voor kleinere schermen.
-  https://humo-gen.com/genforum/viewtopic.php?t=3024
 
 ### BUGS
 
 - Markeringen op Google Maps werkten niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2877
 - De QR code om 2FA authenticatie te koppelen werkt weer.
-  https://humo-gen.com/genforum/viewtopic.php?t=3020&start=10
 - Muteren fotoboek categorieën werkte niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=3026
 
 ### INSTALL
 
@@ -1321,27 +1208,18 @@ VERBETERD:
 - Rebuild password reset page.
 - Improved World map and added automatic zoom when tree is selected.
 - Added new setting: mail - sender.
-  https://humo-gen.com/genforum/viewtopic.php?t=3010
 - Removal of old scripts is now only done by update script.
 - Removed Polyfill text.
-  https://humo-gen.com/genforum/viewtopic.php?t=3020
 - Relation editor: man and woman switch button is only shown if both persons are switched.
-  https://humo-gen.com/genforum/viewtopic.php?t=3011
 - Improved processing of country statistics (by Ron).
-  https://humo-gen.com/genforum/viewtopic.php?t=3018
 - Improved GEDCOM import for Rootsmagic.
-  https://humo-gen.com/genforum/viewtopic.php?t=3021
 - Improved layout of topbar for smaller screens.
-  https://humo-gen.com/genforum/viewtopic.php?t=3024
 
 ### BUGS
 
 - Google Maps: markers didn't work anymore.
-  https://humo-gen.com/genforum/viewtopic.php?t=2877
 - Restored QR code to activate 2FA authentication.
-  https://humo-gen.com/genforum/viewtopic.php?t=3020&start=10
 - Editing of photoalbum categories didn't work anymore.
-  https://humo-gen.com/genforum/viewtopic.php?t=3026
 
 ## Version 6.7.7 (17-07-2024)
 
@@ -1358,27 +1236,19 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 VERBETERD:
 - "Mail: gebruikersnaam" kan gebruikt worden als mail afzender.
-  https://humo-gen.com/genforum/viewtopic.php?t=3010
 - Outline rapport verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2996
 - Weergave van foto's iets aangepast.
-  https://humo-gen.com/genforum/viewtopic.php?t=3004
 - Verwijderen van oude bestanden met update script (voorbereid voor volgende versie).
 - PDF rapport is verbeterd.
 - Weergave "Ook bekend als" aangepast.
-  https://humo-gen.com/genforum/viewtopic.php?t=3002
 - Weergave van bronnen in PDF en RTF rapporten verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2998
 - Printen van grafische parenteel verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=3011
 - Printen van diverse bladzijden is aangepast (gebruik webbrowser print optie).
 
 ### BUGS
 
 - Toevoegen van nieuwe relatie verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2999
 - Veiligheidsprobleem opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=2945
 
 ### INSTALL
 
@@ -1398,25 +1268,18 @@ VERBETERD:
 ### IMPROVED
 
 - "Mail: username" can be used as mail sender.
-  https://humo-gen.com/genforum/viewtopic.php?t=3010
 - Improved outline report.
-  https://humo-gen.com/genforum/viewtopic.php?t=2996
 - Changed showing of photo's.
-  https://humo-gen.com/genforum/viewtopic.php?t=3004
 - Improved removing of old files in update script (prepared for next version).
 - Improved PDF export.
 - Changed showing of "Also known as".
-  https://humo-gen.com/genforum/viewtopic.php?t=3002
 - Improved sources in PDF en RTF reports.
-  https://humo-gen.com/genforum/viewtopic.php?t=2998
 - Improved print of descendant chart.
-  https://humo-gen.com/genforum/viewtopic.php?t=3011
 - Changed printing of pages (just use webbrowser print option).
 
 ### BUGS
 
 - Improved editing of new relation.
-  https://humo-gen.com/genforum/viewtopic.php?t=2999
 - Solved security issue.
 
 ## Version 6.7.6 (29-05-2024)
@@ -1434,31 +1297,20 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 NIEUW:
 - Er is een 2e "uitgebreide weergave" toegevoegd bij gezinnen om beroepen en adressen weer te geven op meerdere regels.
-  https://humo-gen.com/genforum/viewtopic.php?t=2977
 VERBETERD:
 - Muteren: ID bij afbeelding weer toegevoegd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2456
 - Verbeterde weergave van relaties in gezinsscherm.
-  https://humo-gen.com/genforum/viewtopic.php?t=2963
 - Muteren, bron controle: link naar bron werkt nu goed.
-  https://humo-gen.com/genforum/viewtopic.php?t=2980
 - Verbeterde weergave van personen bij bronnen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2841
 - Muteren: weergave van bronnen is aangepast (grotere weergave).
-  https://humo-gen.com/genforum/viewtopic.php?t=2984
 - Muteren: toevoegen van getuigen verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2966
 - Database back-up aangepast.
-  https://humo-gen.com/genforum/viewtopic.php?t=2979
 
 ### BUGS
 
 - Muteren van huwelijk: er werd een verkeerde tekst getoond bij "Instantie".
-  https://humo-gen.com/genforum/viewtopic.php?t=2976
 - Foutmelding 500 op webserver opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=2981
 - Samenvoegen van getuigen verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2988
 
 ### INSTALL
 
@@ -1478,33 +1330,22 @@ VERBETERD:
 ### NEW
 
 - Family page: Added a second expanded view option to expand occupations and addresses.
-  https://humo-gen.com/genforum/viewtopic.php?t=2977
 
 ### IMPROVED
 
 - Editor: added ID by pictures.
-  https://humo-gen.com/genforum/viewtopic.php?t=2456
 - Improved showing of multiple relations in family page.
-  https://humo-gen.com/genforum/viewtopic.php?t=2963
 - Editor, source check: link to source is now working correctly.
-  https://humo-gen.com/genforum/viewtopic.php?t=2980
 - Improved showing persons at sources.
-  https://humo-gen.com/genforum/viewtopic.php?t=2841
 - Editor: edit sources is changed (larger screen).
-  https://humo-gen.com/genforum/viewtopic.php?t=2984
 - Editor: improved adding of witnesses.
-  https://humo-gen.com/genforum/viewtopic.php?t=2966
 - Changed database backup.
-  https://humo-gen.com/genforum/viewtopic.php?t=2979
 
 ### BUGS
 
 - Marriage editor: a wrong text was shown by "Registrar".
-  https://humo-gen.com/genforum/viewtopic.php?t=2976
 - Prevent 500 webserver error.
-  https://humo-gen.com/genforum/viewtopic.php?t=2981
 - Improved merging of witnesses.
-  https://humo-gen.com/genforum/viewtopic.php?t=2988
 
 ## Version 6.7.5 (30-04-2024)
 
@@ -1519,26 +1360,18 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 NIEUW:
 - Status balk toegevoegd bij maken van back-up.
-  https://humo-gen.com/genforum/viewtopic.php?t=2907
 VERBETERD:
 - Muteerschermen zijn aangepast.
 - Layout relatie van kinderen is aangepast.
-  https://humo-gen.com/genforum/viewtopic.php?t=2938
 - Fotoboek: kan nu ook 100, 200, 400 of 800 foto's tonen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2952
 - Verbeterde weergave van relaties in PDF uitvoer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2943
 - Verbeterd admin menu
-  https://humo-gen.com/genforum/viewtopic.php?t=2959
 - Overzicht "Laatste wijzigingen" verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2953
 
 ### BUGS
 
 - Muteren: koppelen gedeelde adressen werkte niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2955
 - Verwerken van hebreeuwse overlijdensteken verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2956
 
 ### INSTALL
 
@@ -1556,28 +1389,20 @@ VERBETERD:
 ### NEW
 
 - Added progress bar in backup page.
-  https://humo-gen.com/genforum/viewtopic.php?t=2907
 
 ### IMPROVED
 
 - Changed editor pages.
 - Changed layout of relation of children.
-  https://humo-gen.com/genforum/viewtopic.php?t=2938
 - Photoalbum: it's now possible to show 100, 200, 400 or 800 photo's.
-  https://humo-gen.com/genforum/viewtopic.php?t=2952
 - Improved showing of relations in PDF export.
-  https://humo-gen.com/genforum/viewtopic.php?t=2943
 - Improved admin menu
-  https://humo-gen.com/genforum/viewtopic.php?t=2959
 - Improved page "Latest changes".
-  https://humo-gen.com/genforum/viewtopic.php?t=2953
 
 ### BUGS
 
 - Editor: problem in connecting shared addresses.
-  https://humo-gen.com/genforum/viewtopic.php?t=2955
 - Improved processing of hebrew deceased karakter.
-  https://humo-gen.com/genforum/viewtopic.php?t=2956
 
 ## Version 6.7.4 (03-04-2024)
 
@@ -1595,24 +1420,16 @@ VERBETERD:
 - Muteerschermen zijn aangepast.
 - Muteren: bronnen worden geopend in "modal" pop-up scherm.
 - Menu weergave verbeterd voor tablet.
-  https://humo-gen.com/genforum/viewtopic.php?t=2935
 - Relatie berekening voor griekse taal (door mites59).
-  https://humo-gen.com/genforum/viewtopic.php?t=2932
 
 ### BUGS
 
 - Dubbele melding verwijderd bij verwijderen van gebeurtenis.
-  https://humo-gen.com/genforum/viewtopic.php?t=2936
 - Tekst "huwelijk" werd niet meer goed weergegeven in parenteel.
-  https://humo-gen.com/genforum/viewtopic.php?t=2940
 - Zoeken in fotoboek verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2916
 - Foto weergave in PDF kwartierstaat hersteld.
-  https://humo-gen.com/genforum/viewtopic.php?t=2941
 - Muteren: weergeven foto bij bron werkte niet.
-  https://humo-gen.com/genforum/viewtopic.php?t=2939
 - Huwelijkstekst verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2943
 
 ### INSTALL
 
@@ -1634,24 +1451,16 @@ VERBETERD:
 - Changed editor pages.
 - Editor: sources will be openened in "modal" popup screen. 
 - Improved showing of menu for tablets.
-  https://humo-gen.com/genforum/viewtopic.php?t=2935
 - Improved relationshipcalculator for Greek language (by mites59).
-  https://humo-gen.com/genforum/viewtopic.php?t=2932
 
 ### BUGS
 
 - Removed double notice when event was removed.
-  https://humo-gen.com/genforum/viewtopic.php?t=2936
 - Bug in showing marriage text in descendant report.
-  https://humo-gen.com/genforum/viewtopic.php?t=2940
 - Improved searching in photoalbum
-  https://humo-gen.com/genforum/viewtopic.php?t=2916
 - Solved photo problem in ancestor PDF export.
-  https://humo-gen.com/genforum/viewtopic.php?t=2941
 - Editor: showing of picture by source didn't work.
-  https://humo-gen.com/genforum/viewtopic.php?t=2939
 - Improved marriage text.
-  https://humo-gen.com/genforum/viewtopic.php?t=2943
 
 ## Version 6.7.3 (20-02-2024)
 
@@ -1670,16 +1479,11 @@ NIEUW:
 ### BUGS
 
 - Muteren: gebruikers ontbraken in lijstje met laatste wijzigingen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2929
 - Muteren: gedeeld adres toevoegen werkte niet meer.
 - Bron toevoegen gaf een foutmelding.
-  https://humo-gen.com/genforum/viewtopic.php?t=2920
 - Muteren: beroep toevoegen bij nieuw persoon werkte niet.
-  https://humo-gen.com/genforum/viewtopic.php?t=2922
 - GEDCOM import: bewaarplaatsen werden niet goed ingelezen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2923
 - Bladzijden nummering aangepast bij diverse bladzijden.
-  https://humo-gen.com/genforum/viewtopic.php?t=2926
 
 ### INSTALL
 
@@ -1701,21 +1505,15 @@ NIEUW:
 ### IMPROVED
 
 - Improved showing of menu for tablets.
-  https://humo-gen.com/genforum/viewtopic.php?t=2935
 
 ### BUGS
 
 - Editor: users were missing in list of latest changes.
-  https://humo-gen.com/genforum/viewtopic.php?t=2929
 - Editor: it wasn't possible to add a shared address.
 - Error message when adding a source.
-  https://humo-gen.com/genforum/viewtopic.php?t=2920
 - Editor: add profession didn't work when new person was added.
-  https://humo-gen.com/genforum/viewtopic.php?t=2922
 - GEDCOM: couldn't import repositories.
-  https://humo-gen.com/genforum/viewtopic.php?t=2923
 - Changed pagination in several pages.
-  https://humo-gen.com/genforum/viewtopic.php?t=2926
 
 ## Version 6.7.2 (17-02-2024)
 
@@ -1739,18 +1537,12 @@ VERBETERD:
 ### BUGS
 
 - Bron weergave bij huwelijk van kinderen verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2892
 - Verbeterde linken naar bronnen (bij voetnoot)
-  https://humo-gen.com/genforum/viewtopic.php?t=2897
 - Fotoboek liep vast bij PDF en RTF bestanden.
-  https://humo-gen.com/genforum/viewtopic.php?t=2896
 - In sommige gevallen werkte de fanchart niet.
-  https://humo-gen.com/genforum/viewtopic.php?t=2886
 - Muteren: lijst met favorieten werkte niet goed.
 - Muteren: weergave liep vast bij plaatsnaam die begint met een accent teken.
-  https://humo-gen.com/genforum/viewtopic.php?t=2906
 - PDF export werkte niet goed meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2875
 
 * BE AWARE: this version contains a large database update. Backup your database before the update.
 
@@ -1779,18 +1571,12 @@ VERBETERD:
 ### BUGS
 
 - Improved sources by marriages of children.
-  https://humo-gen.com/genforum/viewtopic.php?t=2892
 - Improved links to sources (in footnotes)
-  https://humo-gen.com/genforum/viewtopic.php?t=2897
 - PDF and RTF files are now filtered in photoalbum
-  https://humo-gen.com/genforum/viewtopic.php?t=2896
 - In some cases the fanchart didn't work.
-  https://humo-gen.com/genforum/viewtopic.php?t=2886
 - Editor: solved problem in person favorites.
 - Editor: solved problem with place started with accent character.
-  https://humo-gen.com/genforum/viewtopic.php?t=2906
 - PDF export didn't work properly.
-  https://humo-gen.com/genforum/viewtopic.php?t=2875
 
 ## Version 6.7.1 (21-01-2024)
 
@@ -1817,11 +1603,8 @@ VERBETERD:
 - Homepage: optie zoeken in meerdere stambomen werkte niet.
 - Homepage: selectie van stamboom werkte niet goed.
 - Admin link opent weer op nieuw scherm.
-  https://humo-gen.com/genforum/viewtopic.php?t=2878
 - GEDCOM import: inlezen Aldfaer getuigen werkt weer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2887
 - Bladeren door lijst achternamen verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2890
 - Afbeeldingen bij een bron worden weer getoond.
 
 ### INSTALL
@@ -1853,10 +1636,8 @@ VERBETERD:
 - Homepage: search in multiple trees didn't work.
 - Homepage: selection of family tree didn't work properly.
 - Admin link opens at new page again.
-  https://humo-gen.com/genforum/viewtopic.php?t=2878
 - GEDCOM import: import of Aldfaer witness is restored.
 - Improved searching for names.
-  https://humo-gen.com/genforum/viewtopic.php?t=2890
 - Picture by source was missing.
 
 ## Version 6.7 (07-01-2024)
@@ -1877,21 +1658,17 @@ NIEUW:
 - Het admin menu is volledig vernieuwd.
 - Bootstrap systeem nu ook gekoppeld aan de admin bladzijden.
 - Optie voor minimale GEDCOM export (door Peter).
-  https://humo-gen.com/genforum/viewtopic.php?t=2869
 VERBETERD:
 - Layout van voorouder en nakomelingen overzichten gewijzigd.
 - De personen popup is gewijzigd.
 - Muteren, bij selectie van OpenStreetMap wordt nu ook OpenStreetMap gebruikt bij het tonen van de kleine kaart.
 - Losse CMS bladzijde tonen verbeterd:
-  https://humo-gen.com/genforum/viewtopic.php?t=2863
 - Inlogknop groter gemaakt.
-  https://humo-gen.com/genforum/viewtopic.php?t=2864
 - Thema "Sky" is verwijderd.
 
 ### BUGS
 
 - Verjaardagen lijst werkte niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2862
 - Probleem opgelost in wijzigen van alle † tekens in ∞ tekens en andersom. 
 
 ### INSTALL
@@ -1915,7 +1692,6 @@ VERBETERD:
 - The admin menu is fully renewed.
 - The bootstrap systeem is also used for admin pages.
 - Option for minimal GEDCOM export (by Peter).
-  https://humo-gen.com/genforum/viewtopic.php?t=2869
 
 ### IMPROVED
 
@@ -1923,15 +1699,12 @@ VERBETERD:
 - Changed person popups.
 - Editor: when OpenStreetMap is selected, now the small map is also shown by OpenStreetMap.
 - Improved showing of single CMS page.
-  https://humo-gen.com/genforum/viewtopic.php?t=2863
 - Larger login button.
-  https://humo-gen.com/genforum/viewtopic.php?t=2864
 - Removed theme "Sky".
 
 ### BUGS
 
 - Anniversary list didn't work anymore.
-  https://humo-gen.com/genforum/viewtopic.php?t=2862
 - Solved problem in changing all † characters into ∞ characters and reversed. 
 
 ## Version 6.6 (15-12-2023)
@@ -1954,19 +1727,13 @@ VERBETERD:
 - Thema's "Greenfield", "Sky Blue Clear" en "Modern" verwijderd.
 - Talen persisch en chinees (traditioneel) verwijderd.
 - PDF export werkt in PHP 8.2.
-  https://humo-gen.com/genforum/viewtopic.php?t=2810
 
 ### BUGS
 
 - Leeg scherm bij bezoeker waarbij geen stamboom getoond wordt.
-  https://humo-gen.com/genforum/viewtopic.php?t=2835
-  https://humo-gen.com/genforum/viewtopic.php?t=2846
 - GEDCOM import: extra optie sorteren op gezinnen werkte niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2851
 - Muteren: foto's bij een relatie werden niet meer getoond.
-  https://humo-gen.com/genforum/viewtopic.php?t=2850
 - Editor rechten verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2858
 - Muteren van bron verbeterd (tonen van voorbeeld werkt nu ook als url_rewrite aan staat).
 
 - Click after install once at [CTRL]-F5 or click: [CTRL]-Renew browser. The website will be reloaded, and new settings will be used!
@@ -1995,19 +1762,13 @@ VERBETERD:
 - Removed themes "Greenfield", "Sky Blue Clear" and "Modern".
 - Removed languages persian and chinese (traditonal),
 - PDF export now workt in PHP 8.2.
-  https://humo-gen.com/genforum/viewtopic.php?t=2810
 
 ### BUGS
 
 - Empty screen for visitors without permission to see family trees.
-  https://humo-gen.com/genforum/viewtopic.php?t=2835
-  https://humo-gen.com/genforum/viewtopic.php?t=2846
 - GEDCOM import: solved problem in option to order families. 
-  https://humo-gen.com/genforum/viewtopic.php?t=2851
 - Editor: didn't show marriage picture anymore.
-  https://humo-gen.com/genforum/viewtopic.php?t=2850
 - Improved editor permissions
-  https://humo-gen.com/genforum/viewtopic.php?t=2858
 - Improved source editor (now works if url_rewrite is enabled).
 
 ## Version 6.5.2 (12-11-2023)
@@ -2023,7 +1784,6 @@ INSTALLEREN:
 TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 NIEUW:
-- https://humo-gen.com/genforum/viewtopic.php?t=2814
   Verbeterde verwerking van IP adressen via proxy (door Ron).
 VERBETERD:
 - Script db_functions herzien (door Barcha).
@@ -2032,18 +1792,12 @@ VERBETERD:
 ### BUGS
 
 - Probleem opgelost met wijzigen symbool oneindig (door Yossi).
-  https://humo-gen.com/genforum/viewtopic.php?t=2824
 - Indexen werken niet goed als de optie "url_rewrite" uit staat.
 - De bladzijde admin -> Laatste wijzingen werkte niet goed.
-  https://humo-gen.com/genforum/viewtopic.php?t=2821
 - Alfabet regel werkte niet altijd als optie "url_rewrite" uit staat.
-  http://humo-gen.com/genforum/viewtopic.php?t=2825
 - Getuigen bij relatie/ huwelijk werkten niet meer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2830
 - Fotoboek categorieën werken niet als optie "url_rewrite" uit staat.
-  http://humo-gen.com/genforum/viewtopic.php?t=2827
 - Probleem opgelost in linken van verwantschapsberekening.
-  https://humo-gen.com/genforum/viewtopic.php?t=2820
 
 ### INSTALL
 
@@ -2061,7 +1815,6 @@ VERBETERD:
 
 ### NEW
 
-- https://humo-gen.com/genforum/viewtopic.php?t=2814
   Improved processing of proxy IP address (by Ron).
 
 ### IMPROVED
@@ -2072,18 +1825,12 @@ VERBETERD:
 ### BUGS
 
 - Solved bug in changing symbol into infinity (by Yossi).
-  https://humo-gen.com/genforum/viewtopic.php?t=2824
 - Solved fault in indexes when "url_rewrite" option is disabled.
 - Solved problem in page admin -> latest changes.
-  https://humo-gen.com/genforum/viewtopic.php?t=2821
 - Alphabet line didn't work properly when option "url_rewrite" is disabled.
-  http://humo-gen.com/genforum/viewtopic.php?t=2825
 - Problem solved in relation/ marriage witnesses
-  https://humo-gen.com/genforum/viewtopic.php?t=2830
 - Categories didn't work when option "url_rewrite" was disabled.
-  http://humo-gen.com/genforum/viewtopic.php?t=2827
 - Solved problems in links for relationshipcalculator.
-  https://humo-gen.com/genforum/viewtopic.php?t=2820
 
 - Versie 6.5/ 6.5.1 (27-10-2023)
 * >>>> Er wordt een database update gedaan!
@@ -2100,14 +1847,11 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 NIEUW:
 - Bij personen en relaties kunnen nu png afbeeldingen worden toegevoegd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2806
 VERBETERD:
 - Het externe script voor controle van opslaan gegevens is verwijderd iv.m. security problemen.
 - Snelheid verbeterd voor weergave van grote stambomen (database update wordt uitgevoerd).
-  https://humo-gen.com/genforum/viewtopic.php?t=2805
 - Voettekst staat bij kleine bladzijden nu ook onderaan.
 - Grafische overzichten verbeterd.
-  http://humo-gen.com/genforum/viewtopic.php?t=2798
 - GEDCOM import: snelheid verbeterd van inlezen Aldfaer bestanden.
 - GEDCOM import en export: verwerken van getuigen verbeterd.
 - Oude CMS plugin variabelen verwijderd.
@@ -2117,10 +1861,8 @@ VERBETERD:
 ### BUGS
 
 - Er was in sommige gevallen een foutmelding in admin statistieken.
-  http://humo-gen.com/genforum/viewtopic.php?t=2799
 - Homepage: linker kolom wordt verborgen als er geen items zijn.
 - Foutmelding bij landen statistieken opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=2815
 
 * >>>> A database update will be done!
 * >>>> Old scripts will be removed!
@@ -2142,16 +1884,13 @@ VERBETERD:
 ### NEW
 
 - png media can be added by persons and relations.
-  https://humo-gen.com/genforum/viewtopic.php?t=2806
 
 ### IMPROVED
 
 - Removed external script to check saving of data because of security problems.
 - Improved speed for large family pages (a database update will be done).
-  https://humo-gen.com/genforum/viewtopic.php?t=2805
 - Foottext is now shown at bottom at small pages.
 - Improved graphical reports.
-  http://humo-gen.com/genforum/viewtopic.php?t=2798
 - GEDCOM import: improved speed of reading Aldfaer files.
 - GEDCOM import and export: improved processing of witnesses.
 - Removed old CMS plugin variables.
@@ -2161,10 +1900,8 @@ VERBETERD:
 ### BUGS
 
 - In some cases there was a faultmessage in admin statistics.
-  http://humo-gen.com/genforum/viewtopic.php?t=2799
 - Homepage: left column is hidden when there are no items to show.
 - Solved problem in country statistics.
-  https://humo-gen.com/genforum/viewtopic.php?t=2815
 
 ## Version 6.4 (29-08-2023)
 
@@ -2191,16 +1928,10 @@ VERBETERD:
 ### BUGS
 
 - Verjaardagen lijst werkte niet goed als url_rewrite uit stond.
-  https://humo-gen.com/genforum/viewtopic.php?t=2783
 - Vertaal problemen opgelost in admin instellingen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2740
 - Probleem opgelost in selecteren van stamboom
-  https://humo-gen.com/genforum/viewtopic.php?t=2794
-  https://humo-gen.com/genforum/viewtopic.php?t=2793
 - Foutmelding in outline report met alle details opgelost.
-  https://humo-gen.com/genforum/viewtopic.php?t=2793
 - Grafische parenteel: selectie balk en resultaten lopen niet meer door elkaar.
-  https://humo-gen.com/genforum/viewtopic.php?t=2798
 
 ### INSTALL
 
@@ -2232,16 +1963,10 @@ VERBETERD:
 ### BUGS
 
 - Birthday list didnt work properly when url_rewrite was disabled.
-  https://humo-gen.com/genforum/viewtopic.php?t=2783
 - Solved some translation problems in admin settings.
-  https://humo-gen.com/genforum/viewtopic.php?t=2740
 - Solved bug in selecting a family tree
-  https://humo-gen.com/genforum/viewtopic.php?t=2794
-  https://humo-gen.com/genforum/viewtopic.php?t=2793
 - Solved fault message in outline report using all details.
-  https://humo-gen.com/genforum/viewtopic.php?t=2793
 - Descendant chart: select bar and results are now seperated.
-  https://humo-gen.com/genforum/viewtopic.php?t=2798
 
 ## Version 6.3 (22-08-2023)
 
@@ -2266,9 +1991,7 @@ VERBETERD:
 ### BUGS
 
 - PDF uitvoer alleen in engels
-  https://humo-gen.com/genforum/viewtopic.php?t=2778
 - Linken werkend gemaakt als mod_rewrite module ontbreekt in PHP.
-  http://humo-gen.com/genforum/viewtopic.php?t=2780
 
 ### INSTALL
 
@@ -2298,9 +2021,7 @@ VERBETERD:
 ### BUGS
 
 - PDF reports only in english
-  https://humo-gen.com/genforum/viewtopic.php?t=2778
 - Restored several links if mod_rewrite module is missing in PHP.
-  http://humo-gen.com/genforum/viewtopic.php?t=2780
 
 ## Version 6.2 (29-07-2023)
 
@@ -2321,18 +2042,13 @@ VERBETERD:
 - Muteren van "Homepage template" verbeterd om kleine foutmeldingen te voorkomen.
 - Muteren: sorteren van adressen verbeterd.
 - Muteren: editor instellingen worden nu opgeslagen in een apart bestand.
-  https://humo-gen.com/genforum/viewtopic.php?t=2624
 - Muteren: roepnaam wordt nu standaard als 1e getoond bij toevoegen speciale namen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2771
 - Muteren: bij toevoegen van een nieuw persoon kan meteen een speciale naam worden toegevoegd.
 
 ### BUGS
 
 - Muteren: bij 2x klikken op adres toevoegen (zonder verdere gegevens toe te voegen) werd het 1e adres gewist.
-  https://humo-gen.com/genforum/viewtopic.php?t=2763
-  https://humo-gen.com/genforum/viewtopic.php?t=2766
 - Favorieten lijst werd niet meer goed opgeslagen
-  https://humo-gen.com/genforum/viewtopic.php?t=2767
 - Bron foutmelding opgelost bij PDF export.
 
 ### INSTALL
@@ -2359,18 +2075,13 @@ PLEASE NOTE: A LOT OF CODE IS CHANGED IN VERSION 6.2.
 - Editor: improved "Homepage template" to prevent minor fault message.
 - Editor: improved ordering of addresses.
 - Editor settings are stored in seperate file.
-  https://humo-gen.com/genforum/viewtopic.php?t=2624
 - Editor: nickname is now shown as first item in list of special names.
-  https://humo-gen.com/genforum/viewtopic.php?t=2771
 - Editor: when adding a new person, a special name can be added.
 
 ### BUGS
 
 - When entering "Add address" twice without further adding data, the first address was erased.
-  https://humo-gen.com/genforum/viewtopic.php?t=2763
-  https://humo-gen.com/genforum/viewtopic.php?t=2766
 - Solved problem in saving favorite list.
-  https://humo-gen.com/genforum/viewtopic.php?t=2767
 - Solved source error message in PDF export.
 
 ## Version 6.1.3a (22-06-2023)
@@ -2387,33 +2098,24 @@ TALEN:
 - Taalbestanden verwerkt van: https://www.transifex.com/organization/humo-gen Dank aan alle vertalers!
 VERBETERD:
 - DOCTYPE gewijzigd in HTML5.
-  https://humo-gen.com/genforum/viewtopic.php?t=2726
 - CMS Editor: the editor voor de CMS bladzijden is gewijzigd in TinyMCE editor.
 - Verwantschapsberekening verbeterd voor franse taal (door Yossi).
 - Voorbereiden van scheiding code en template in scripts.
 - Muteren: indeling van scherm verbeterd. Er worden nu 3 i.p.v. 4 kolommen getoond.
 - Muteren: objecten uit GEDCOM bestand kunnen nu aangepast worden.
-  https://humo-gen.com/genforum/viewtopic.php?t=2654
 - Muteren: er is nu een extra controle bij toevoegen van bestaande ouders.
-  https://humo-gen.com/genforum/viewtopic.php?t=2727
 - Muteren: bij alle linken is nu een handje zichtbaar.
-  https://humo-gen.com/genforum/viewtopic.php?t=2722
 - Info bladzijde verwijderd (informatie toegevoegd aan help bladzijde).
 - Credits bladzijde verplaatst naar CONTRIBUTORS.md bestand.
 - Wildcharts helptekst toegevoegd in uitgebreide zoeken scherm (door Erwin Maas).
-  https://humo-gen.com/genforum/viewtopic.php?t=2733
 - De oude Joomla module aanpassingen zijn verwijderd.
 - Toon bladzijde bij bron in het gezinsscherm.
-  https://humo-gen.com/genforum/viewtopic.php?t=2752
 
 ### BUGS
 
 - GEDCOM import voor MAC GEDCOM bestanden werkt weer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2723
 - Zoeken op teksten bij personen en gezinnen werkt weer goed.
-  https://humo-gen.com/genforum/viewtopic.php?t=2728
 - Muteren: in sommige gevallen werd de datum bij een gebeurtenis niet opgeslagen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2717
 
 ### INSTALL
 
@@ -2432,33 +2134,24 @@ VERBETERD:
 ### IMPROVED
 
 - Changed DOCTYPE into HTML5.
-  https://humo-gen.com/genforum/viewtopic.php?t=2726
 - CMS Editor: replaced the editor for CMS pages into TinyMCE editor.
 - Improved relationshipcalculator for french language (by Yossi).
 - Prepare seperation of code and template in scripts.
 - Editor: improved editor page. Now only 3 columns are shown (used to be 4).
 - Editor: objects from GEDCOM file can be edited.
-  https://humo-gen.com/genforum/viewtopic.php?t=2654
 - Editor: added an extra check if parents are added manually.
-  https://humo-gen.com/genforum/viewtopic.php?t=2727
 - Editor: a hand is visible when hoovering a link.
-  https://humo-gen.com/genforum/viewtopic.php?t=2722
 - Removed info page (information is added at help page).
 - Moved credits page to CONTRIBUTORS.md file.
 - Added wildcharts help text in extended search help page (by Erwin Maas).
-  https://humo-gen.com/genforum/viewtopic.php?t=2733
 - Removed old Joomla module settings.
 - Show source page in familyscreen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2752
 
 ### BUGS
 
 - GEDCOM import is working again for GEDCOM files from MAC computers.
-  https://humo-gen.com/genforum/viewtopic.php?t=2723
 - Search for texts by person or family didn't work properly.
-  https://humo-gen.com/genforum/viewtopic.php?t=2728
 - Editor: in some cases date by event wasn't saved.
-  https://humo-gen.com/genforum/viewtopic.php?t=2717
 
 LET OP CTRL-VERNIEUWEN!!
 
@@ -2481,21 +2174,15 @@ VERBETERD:
   Admin scherm: klik na installeren 1x op [CTRL]-Vernieuwen in de browser.
 - Controle op HuMo-genealogy versie verbeterd.
 - Muteren: selecteren van adoptie ouders verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2685
 - Captcha scripts verwijderd en vervangen door blok spam vraag.
-  https://humo-gen.com/genforum/viewtopic.php?t=2700
 - Editor: bij toevoegen van kind patroniem veld leeg laten.
-  https://humo-gen.com/genforum/viewtopic.php?t=2715
 - GEDCOM inlezen: inlezen van namen verbeterd voor o.a. GensDataPro.
 
 ### BUGS
 
 - Zoeken op tekst was heel traag in grote stambomen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2704
 - Roemeense taal ontbrak.
-  http://humo-gen.com/genforum/viewtopic.php?t=2664
 - Leeftijdsberekening aangepast.
-  https://humo-gen.com/genforum/viewtopic.php?t=2709
 
 ### INSTALL
 
@@ -2521,21 +2208,15 @@ VERBETERD:
   Admin screen: click after install once at [CTRL]-Renew browser.
 - Improved check for HuMo-genealogy version.
 - Editor: improved selection of adoption parents.
-  https://humo-gen.com/genforum/viewtopic.php?t=2685
 - Removed captcha scripts and replaced by block spam question.
-  https://humo-gen.com/genforum/viewtopic.php?t=2700
 - Editor: when child is added, patronym field will be empty.
-  https://humo-gen.com/genforum/viewtopic.php?t=2715
 - GEDCOM import: improved processing of names for GensDataPro program.
 
 ### BUGS
 
 - Search for text was very slow in very large family trees.
-  https://humo-gen.com/genforum/viewtopic.php?t=2704
 - Romanian language was missing.
-  http://humo-gen.com/genforum/viewtopic.php?t=2664
 - Changed calculation of age.
-  https://humo-gen.com/genforum/viewtopic.php?t=2709
 
 - Versie 6.1.1.1 (31-03-2023)   GEWIJZIGD IN 6.1.1.1 omdat update script foutje had.
 INSTALLEREN:
@@ -2551,75 +2232,45 @@ TALEN:
 NIEUW:
 - Status databaseback-up wordt getoond in admin hoofdscherm.
 - Nieuw donker thema (door Erwin Maas).
-  https://humo-gen.com/genforum/viewtopic.php?t=2671
 - In het <head> deel kunnen extra scripts worden toegevoegd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2675
 - Optie toegevoegd om leeftijd bij levende personen te verbergen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2588
 VERBETERD:
 - Zoeken op tekst zoekt nu ook in tekst bij gezin.
-  https://humo-gen.com/genforum/viewtopic.php?t=2683
-  https://humo-gen.com/genforum/viewtopic.php?t=2438
-  https://humo-gen.com/genforum/viewtopic.php?t=2489
 - Beheer: soms werd t.o.r. gemeld dat HuMo-genealogy up-to-date was. Versie controle is verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2606
-  https://humo-gen.com/genforum/viewtopic.php?t=2661
 - Standaard wordt nu Github gebruikt voor versie controle.
 - Muteren: limieten (2MB en 49MB) verwijderd voor uploaden media.
 - Muteren: hele grote afbeeldingen worden automatisch verkleind.
-  https://humo-gen.com/genforum/viewtopic.php?f=5&t=2468
 - Muteren: in lijst met laatste wijzigingen wordt de datum nu netjes vertaald.
 - Muteren: bij zoeken naar personen wordt de datum nu vertaald.
-  http://humo-gen.com/genforum/viewtopic.php?t=2664
 - Muteren: bij selecteren van afbeeldingen worden thumbnails getoond.
-  https://humo-gen.com/genforum/viewtopic.php?t=2654
 - Muteren: bij selecteren van een bron kan gezocht worden op GEDCOM nummer.
-  https://humo-gen.com/genforum/viewtopic.php?t=2663
 - Muteren: tekst "Huwelijk" aangepast naar "Relatie".
-  https://humo-gen.com/genforum/viewtopic.php?t=2655
 - Muteren: invoervelden wat breder gemaakt.
-  https://humo-gen.com/genforum/viewtopic.php?t=2692
 - Back-up en herstel scherm verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2682
 - Fontsize script uitgeschakeld (was al niet meer in gebruik).
 - Fanchart: datums worden nu vertaald.
-  http://humo-gen.com/genforum/viewtopic.php?t=2664
 - GEDCOM export, bestanden krijgen nu de naam: yyyy_mm_dd_hh_mm_tree_x.ged
 - GEDCOM export, bestanden worden opgeslagen in de map: admin/gedcom_files/
 - Mobiele website: bij meerdere bladzijden is de witte balk aan rechter zijde weggehaald.
-  https://humo-gen.com/genforum/viewtopic.php?t=2671
 - Gezinsscherm: afbeeldingen vak iets hoger gemaakt.
 - In uitgebreid zoeken de knoppen zoeken en reset omgedraaid zodat de [Enter] knop weer werkt.
-  http://humo-gen.com/genforum/viewtopic.php?t=2678
 - Zoekscherm: bij klikken op een kind zonder eigen gezin springt het scherm naar het kind in gezin van de ouders.
-  https://humo-gen.com/genforum/viewtopic.php?t=2686
 - Admin -> Notities: instellingen worden nu opgeslagen in een sessie.
   Als een persoon wordt verwijderd, dan worden ook de notities verwijderd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2681
 - Weergave van "Getuige bij" verbeterd.
-  https://humo-gen.com/genforum/viewtopic.php?t=2619
 
 ### BUGS
 
 - Verjaardagenlijst: maand was niet vertaald.
-  https://humo-gen.com/genforum/viewtopic.php?t=2664
 - Editor: nieuwe afbeelding wordt weer meteen gekoppeld aan persoon of relatie.
-  https://humo-gen.com/genforum/viewtopic.php?t=2654
 - Editor: In sommige gevallen werd de datum bij een beroep niet opgeslagen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2666
 - Editor: bij zoeken naar personen soms dubbele resultaten.
-  https://humo-gen.com/genforum/viewtopic.php?t=2696
 - GEDCOM export werkte niet meer
-  https://humo-gen.com/genforum/viewtopic.php?t=2670
 - Google maps, foutmelding opgelost: "Loading the Google Maps JavaScript API without callback is not supported".
-  https://humo-gen.com/genforum/viewtopic.php?t=2669
 - Admin -> Editor notities: link naar familie editor notities werkte niet.
-  https://humo-gen.com/genforum/viewtopic.php?t=2684
 - PDF export werkte soms niet.
 - In sommige gevallen was er een "GROUP BY" foutmelding bij zoeken naar personen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2694
 - Voorkomen van dubbele zoekresultaten: MySQL optie "ONLY_FULL_GROUP_BY" uitgeschakeld met sessie.
-  https://humo-gen.com/genforum/viewtopic.php?t=2500
 
 ### INSTALL
 
@@ -2639,77 +2290,47 @@ VERBETERD:
 
 - Show status of database-backup in admin main screen.
 - Nieuw donker thema (door Erwin Maas).
-  https://humo-gen.com/genforum/viewtopic.php?t=2671
 - Extra scripts can be added in <head> part of all pages.
-  https://humo-gen.com/genforum/viewtopic.php?t=2675
 - Added option to hide age of living persons.
-  https://humo-gen.com/genforum/viewtopic.php?t=2588
 
 ### IMPROVED
 
 - Search in text will also search in text by family.
-  https://humo-gen.com/genforum/viewtopic.php?t=2683
-  https://humo-gen.com/genforum/viewtopic.php?t=2438
-  https://humo-gen.com/genforum/viewtopic.php?t=2489
 - Admin: sometimes the version check didn't work correctly. It showed a false up-to-date message.
-  https://humo-gen.com/genforum/viewtopic.php?t=2606
-  https://humo-gen.com/genforum/viewtopic.php?t=2661
 - Github is now used as the standard method to check for version control.
 - Editor: removed limits (2MB en 49 MB) for upload of media.
 - Editor: very large pictures will be resized automatically.
-  https://humo-gen.com/genforum/viewtopic.php?f=5&t=2468
 - Editor: date is now translated in list of latest changes.
 - Editor: date in person search results is now translated.
-  http://humo-gen.com/genforum/viewtopic.php?t=2664
 - Editor: thumbnails will be shown if picture is selected.
-  https://humo-gen.com/genforum/viewtopic.php?t=2654
 - Editor: it's now possible to search for GEDCOM number if source is selected.
-  https://humo-gen.com/genforum/viewtopic.php?t=2663
 - Editor: changed text "Marriage" into "Relation".
-  https://humo-gen.com/genforum/viewtopic.php?t=2655
 - Editor: several text fields are larger now.
-  https://humo-gen.com/genforum/viewtopic.php?t=2692
 - Improved backup and restore page.
-  https://humo-gen.com/genforum/viewtopic.php?t=2682
 - Disabled fontsize script (wasn't in use allready).
 - Fanchart: dates are now translated.
-  http://humo-gen.com/genforum/viewtopic.php?t=2664
 - GEDCOM export, files are now named as: yyyy_mm_dd_hh_mm_tree_x.ged
 - GEDCOM export, files are stored in folder: admin/gedcom_files/
 - Mobile website: removed white space at right side in most pages.
-  https://humo-gen.com/genforum/viewtopic.php?t=2671
 - Family page: photo box is a bit higher.
 - Switched search and reset button in extended search. So it's possible to use [Enter] button.
-  http://humo-gen.com/genforum/viewtopic.php?t=2678
 - Search page: if a child is clicked in search page, the screen will scroll to this child in family screen.
-  https://humo-gen.com/genforum/viewtopic.php?t=2686
 - Admin -> Notes: settings are now stored in a session.
   If person is removed, also note is removed.
-  https://humo-gen.com/genforum/viewtopic.php?t=2681
 - Improved showing of "Witness at"
-  https://humo-gen.com/genforum/viewtopic.php?t=2619
 
 ### BUGS
 
 - Birthdaylist: month wasn't translated.
-  https://humo-gen.com/genforum/viewtopic.php?t=2664
 - Editor: new media file wasn't directly connected to person or relation.
-  https://humo-gen.com/genforum/viewtopic.php?t=2654
 - Editor: In some cases date by occupation wasn't saved.
-  https://humo-gen.com/genforum/viewtopic.php?t=2666
 - Editor: sometimes double results in person search results.
-  https://humo-gen.com/genforum/viewtopic.php?t=2696
 - GEDCOM export didn't work anymore.
-  https://humo-gen.com/genforum/viewtopic.php?t=2670
 - Google maps, solved error message: "Loading the Google Maps JavaScript API without callback is not supported".
-  https://humo-gen.com/genforum/viewtopic.php?t=2669
 - Admin -> Editor notes: link to family editor note didn't work.
-  https://humo-gen.com/genforum/viewtopic.php?t=2684
 - PDF export didn't work in some cases.
 - In some cases there was a "GROUP BY" error in search results for persons.
-  https://humo-gen.com/genforum/viewtopic.php?t=2694
 - To prevent double search results: Disabled MySQL option "ONLY_FULL_GROUP_BY" in session.
-  https://humo-gen.com/genforum/viewtopic.php?t=2500
 
 ## Version 6.1 (22-02-2023)
 
