@@ -36,7 +36,7 @@ if (!defined('ADMIN_PAGE')) {
     </ul>
 
     <ul id="sortable_items" class="sortable_items list-group">
-        <?php $position = 'left'; ?>
+        <?php $position = ''; ?>
         <?php for ($i = 0; $i <= $settings['nr_modules']; $i++) { ?>
             <?php
             $enable_drag = true;
@@ -49,15 +49,14 @@ if (!defined('ADMIN_PAGE')) {
             }
 
             if ($settings['module_position'][$i] != $position) {
-                // *** Add empty line between modules ***
                 $position = $settings['module_position'][$i];
+                $position_label = ['left' => __('Left'), 'center' => __('Center'), 'right' => __('Right')][$position] ?? $position;
             ?>
-                <li class="list-group-item"><br></li>
+                <li class="list-group-item bg-secondary-subtle fw-bold"><?= $position_label; ?></li>
             <?php } ?>
-            <li class="list-group-item">
+            <li class="list-group-item <?= $settings['module_active'][$i] == 'inactive' ? 'opacity-50' : ''; ?>">
                 <div class="row">
-                    <!-- Active/ inactive with background colour -->
-                    <div class="col-md-1 <?= $settings['module_active'][$i] == 'inactive' ? 'bg-info' : ''; ?>">
+                    <div class="col-md-1">
                         <input type="hidden" name="<?= (int) $settings['module_setting_id'][$i]; ?>id" value="<?= (int) $settings['module_setting_id'][$i]; ?>">
                         <select size="1" name="<?= (int) $settings['module_setting_id'][$i]; ?>module_status" class="form-select form-select-sm">
                             <option value="active"><?= __('Active'); ?></option>
