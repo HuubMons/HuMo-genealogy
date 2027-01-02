@@ -2,84 +2,79 @@
 
 ## Credits
 
-<ul>
-<li>Huub Mons (project leader, programmer):
-	<ul><li>HuMo-genealogy
-	<li>Gedcom import and export, database.
-	<li>HuMo-genealogy layout, family screen.
-	<li>Genealogy editor.
-	<li>CMS editor.
-	<li>Index places, photobook.
-	<li>Theme "Clear White".
-	<li>Dutch and English languages.
-	<li>Etc., etc.
-	</ul>
-</li>
+- Huub Mons (project leader, programmer):
+  - HuMo-genealogy
+  - Gedcom import and export, database.
+  - HuMo-genealogy layout, family screen.
+  - Genealogy editor.
+  - CMS editor.
+  - Index places, photobook.
+  - Theme "Clear White".
+  - Dutch and English languages.
+  - Etc., etc.
 
-<li>Yossi Beck (overall support, programmer):
-	<ul><li>Outline report, fanchart, graphical descendant chart and ancestor sheet.
-	<li>Timeline report, hourglass chart and relationship calculator.
-	<li>Google maps.
-	<li>PDF export.
-	<li>Silverline and Antique theme.
-	<li>Support for RTL languages.
-	<li>Hebrew language.
-	<li>Etc., etc.
-	</ul>
-</ul>
+- Yossi Beck (overall support, programmer):
+  - Outline report, fanchart, graphical descendant chart and ancestor sheet.
+  - Timeline report, hourglass chart and relationship calculator.
+  - Google maps.
+  - PDF export.
+  - Silverline and Antique theme.
+  - Support for RTL languages.
+  - Hebrew language.
+  - Etc., etc.
 
-<ul>
-<li>Klaas de Winkel:
-	<ul><li>Textual ancestor report
-	<li>Textual descendant report
-	</ul>
-<li>Jan Maat:
-	<ul><li>Secure admin files.
-	</ul>
-<li>Jeroen Beemster:
-	<ul><li>Aldfaer photo's and text.
-	<li>Order children and marriages for Aldfaer gedcom.
-	</ul>
-<li>René Janssen:
-	<ul><li>Graphical ancestor chart: better lay-out (colours) and pictures
-	<li>Statistics for visitors.
-	</ul>
-<li>Erwin Maas:
-	<ul><li>Help screen for visitors.
-	<li>Stylesheet select and multiple stylesheets.
-	<li>Latest changes screen.
-	</ul>
-<li>Huych Constant:
-	<ul><li>Elegant Corsiva theme.</ul>
-<li>Tonko Boekhoud:
-	<ul><li>Changes to use HuMo-genealogy into CMS Made Simple.</ul>
-</ul>
+- Klaas de Winkel:
+  - Textual ancestor report
+  - Textual descendant report
+- Jan Maat:
+  - Secure admin files.
+- Jeroen Beemster:
+  - Aldfaer photo's and text.
+  - Order children and marriages for Aldfaer gedcom.
+- René Janssen:
+  - Graphical ancestor chart: better lay-out (colours) and pictures
+  - Statistics for visitors.
+- Erwin Maas:
+  - Help screen for visitors.
+  - Stylesheet select and multiple stylesheets.
+  - Latest changes screen.
+- Huych Constant:
+  - Elegant Corsiva theme.
+- Tonko Boekhoud:
+  - Changes to use HuMo-genealogy into CMS Made Simple.
+- Joe:
+  - Places editor.
+  - Ancestor chart: choose number of generations, lone mother position.
+  - Name fields cleaning.
+  - Hover menus delay.
+- Louis Ywema:
+  - Birthday list and birthday RSS.
+- Theo Huitema:
+  - Original graphical ancestor sheet.
 
 ## Languages
 
-> HuMo-genealogy uses <a href="https://www.transifex.com/organization/humo-gen" target="_blank">Transifex</a> for translations.
+HuMo-genealogy uses [Transifex](https://www.transifex.com/organization/humo-gen) for translations.
 
-<ul>
-<li>Chinese by: Dongshan.</li>
-<li>Czech: Jerry Verner, David Krchov.</li>
-<li>Danish by: Erik Jensen.</li>
-<li>Dutch by: Huub, Yossi.</li>
-<li>English by: Huub, Yossi.</li>
-<li>English (CA) by: nerdykit.</li>
-<li>English (US) by: Yossi, Brian.</li>
-<li>Finnish by: Rauno Salomäki.</li>
-<li>French by: Raymond Larche, Carlos, Alphonse Philippe, Bob Cornet.</li>
-<li>German by: Johannes Prost, Marco Steinhaeuser.</li>
-<li>Italian by: Ambrogio Chiotti.</li>
-<li>Magyar by: Nagy-Vajda Domokos.</li>
-<li>Persian by: Dr. Maleki</li>
-<li>Polish by: Jaroslaw Bochenek</li>
-<li>Portugese: António Duarte</li>
-<li>Romanian: Alexandru</li>
-<li>Russian: Demian Nikonorov</li>
-<li>Slowak: dusbaj</li>
-<li>Spanish: jmmayoral, Andres Maurer</li>
-</ul>
+- Chinese by: Dongshan.
+- Czech: Jerry Verner, David Krchov.
+- Danish by: Erik Jensen.
+- Dutch by: Huub, Yossi.
+- English by: Huub, Yossi.
+- English (CA) by: nerdykit.
+- English (US) by: Yossi, Brian.
+- Finnish by: Rauno Salomäki.
+- French by: Raymond Larche, Carlos, Alphonse Philippe, Bob Cornet.
+- German by: Johannes Prost, Marco Steinhaeuser.
+- Italian by: Ambrogio Chiotti.
+- Magyar by: Nagy-Vajda Domokos.
+- Persian by: Dr. Maleki
+- Polish by: Jaroslaw Bochenek
+- Portugese: António Duarte
+- Romanian: Alexandru
+- Russian: Demian Nikonorov
+- Slowak: dusbaj
+- Spanish: jmmayoral, Andres Maurer
 
 ## Testers
 
