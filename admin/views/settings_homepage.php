@@ -291,7 +291,7 @@ if (!defined('ADMIN_PAGE')) {
         ?>
                 <tr id="<?= (int) $link->setting_id; ?>">
                     <td>
-                        <span class="handle" style="cursor:move"><img src="images/drag-icon.gif" border="0" title="<?= __('Drag to change order (saves automatically)'); ?>" alt="<?= __('Drag to change order'); ?>"></span>
+                        <span class="handle_links" style="cursor:move"><img src="images/drag-icon.gif" border="0" title="<?= __('Drag to change order (saves automatically)'); ?>" alt="<?= __('Drag to change order'); ?>"></span>
                         <a href="index.php?page=settings&amp;menu_admin=settings_homepage&amp;remove_link=<?= (int) $link->setting_id; ?>">
                             <img src="images/button_drop.png" border="0" alt="remove">
                         </a>
@@ -325,7 +325,7 @@ if (!defined('ADMIN_PAGE')) {
 </form>
 <script>
     var url_start_links = "include/drag.php?drag_kind=homepage_links";
-    $(function() { $("#sortable_links").sortable({handle: ".handle", update: function() { var order = $("#sortable_links").sortable("toArray").join(";"); $.get(url_start_links + "&order=" + order); }}); });
+    $(function() { $("#sortable_links").sortable({handle: ".handle_links", update: function() { var order = $("#sortable_links").sortable("toArray").join(";"); $.get(url_start_links + "&order=" + order); }}); });
 </script>
 
 <?= __('Own code is the code that has to be entered in your genealogy program under "own code or REFN"
