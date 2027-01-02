@@ -291,7 +291,7 @@ if (!defined('ADMIN_PAGE')) {
         ?>
                 <tr id="<?= (int) $link->setting_id; ?>">
                     <td>
-                        <span class="handle" title="<?= __('Drag to change order'); ?>">&#8597;</span>
+                        <span class="handle" style="cursor:move"><img src="images/drag-icon.gif" border="0" title="<?= __('Drag to change order (saves automatically)'); ?>" alt="<?= __('Drag to change order'); ?>"></span>
                         <a href="index.php?page=settings&amp;menu_admin=settings_homepage&amp;remove_link=<?= (int) $link->setting_id; ?>">
                             <img src="images/button_drop.png" border="0" alt="remove">
                         </a>

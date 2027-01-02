@@ -838,6 +838,7 @@ Use a relative path, exactly as shown here: <b>../pictures/</b>'), 'HuMo-genealo
                     $cat_result = $dbh->query($qry);
                     $number = 1;  // number on list
 
+                    echo '<tbody id="sortable_categories">';
                     while ($catDb = $cat_result->fetch(PDO::FETCH_OBJ)) {
                         $stmt = $dbh->prepare("SELECT * FROM humo_photocat WHERE photocat_prefix = :prefix AND photocat_language = :language");
                         $stmt->execute([
@@ -873,23 +874,12 @@ Use a relative path, exactly as shown here: <b>../pictures/</b>'), 'HuMo-genealo
                             $prefname = __('default - without prefix');
                         }  // display default in the display language, so it is clear to everyone
                     ?>
-                        <tr>
+                        <tr id="<?= $HtmlEscaper->escHtml((string) $catDb->photocat_prefix); ?>">
                             <td>
+                                <span class="handle" style="cursor:move"><img src="images/drag-icon.gif" border="0" title="<?= __('Drag to change order (saves automatically)'); ?>" alt="<?= __('Drag to change order'); ?>"></span>
                                 <div style="width:25px;" class="d-inline-block">
                                     <?php if ($catDb->photocat_prefix != 'none') { ?>
                                         <a href="index.php?page=thumbs&amp;menu_tab=picture_categories&amp;cat_order=<?= $HtmlEscaper->escHtml((string) $catDb->photocat_order); ?>&amp;cat_prefix=<?= $HtmlEscaper->escHtml((string) $catDb->photocat_prefix); ?>&amp;cat_drop=1"><img src="images/button_drop.png" alt="<?= $HtmlEscaper->escHtml(__('Delete Category')); ?>" title="<?= $HtmlEscaper->escHtml(__('Delete Category')); ?>"></a>
-                                    <?php } ?>
-                                </div>
-
-                                <div style="width:20px;" class="d-inline-block">
-                                    <?php if ($catDb->photocat_order != $minorder) { ?>
-                                        <a href="index.php?page=thumbs&amp;menu_tab=picture_categories&amp;cat_prefix=<?= $HtmlEscaper->escHtml((string) $catDb->photocat_prefix); ?>&amp;cat_up=<?= $HtmlEscaper->escHtml((string) $catDb->photocat_order); ?>"><img src="images/arrow_up.gif" alt="<?= $HtmlEscaper->escHtml(__('Move Up')); ?>" title="<?= $HtmlEscaper->escHtml(__('Move Up')); ?>"></a>
-                                    <?php } ?>
-                                </div>
-
-                                <div style="width:20px;" class="d-inline-block">
-                                    <?php if ($catDb->photocat_order != $maxorder) { ?>
-                                        <a href="index.php?page=thumbs&amp;menu_tab=picture_categories&amp;cat_prefix=<?= $HtmlEscaper->escHtml((string) $catDb->photocat_prefix); ?>&amp;cat_down=<?= $HtmlEscaper->escHtml((string) $catDb->photocat_order); ?>"><img src="images/arrow_down.gif" alt="<?= $HtmlEscaper->escHtml(__('Move Down')); ?>" title="<?= $HtmlEscaper->escHtml(__('Move Down')); ?>"></a>
                                     <?php } ?>
                                 </div>
                             </td>
@@ -901,6 +891,7 @@ Use a relative path, exactly as shown here: <b>../pictures/</b>'), 'HuMo-genealo
                     <?php
                     }
 
+                    echo '</tbody>';
                     $content = '';
                     if (isset($warning_prefix)) {
                         $content = $warning_prefix;
@@ -1109,3 +1100,6 @@ Use a relative path, exactly as shown here: <b>../pictures/</b>'), 'HuMo-genealo
     }
     ?>
 </div>
+<script>
+    $(function() { $("#sortable_categories").sortable({handle: ".handle", update: function() { var order = $("#sortable_categories").sortable("toArray").join(";"); $.get("include/drag.php?drag_kind=photocat&order=" + encodeURIComponent(order)); }}); });
+</script>
