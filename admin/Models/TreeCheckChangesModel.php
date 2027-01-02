@@ -238,14 +238,16 @@ class TreeCheckChangesModel extends AdminBaseModel
         $select_editor_qry = "(SELECT pers_new_user_id AS user FROM humo_persons WHERE pers_tree_id=?)
             UNION (SELECT pers_changed_user_id AS user FROM humo_persons WHERE pers_tree_id=?)";
         if ($tree_check['show_families']) {
-            $select_editor_qry .= " UNION (SELECT fam_new_user_id AS user FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "')";
-            $select_editor_qry .= " UNION (SELECT fam_changed_user_id AS user FROM humo_families WHERE fam_tree_id='" . $this->tree_id . "')";
+            $select_editor_qry .= " UNION (SELECT fam_new_user_id AS user FROM humo_families WHERE fam_tree_id=?)";
+            $select_editor_qry .= " UNION (SELECT fam_changed_user_id AS user FROM humo_families WHERE fam_tree_id=?)";
         }
         if ($tree_check['show_places']) {
             $select_editor_qry .= " UNION (SELECT location_new_user_id AS user FROM humo_location WHERE location_new_user_id IS NOT NULL)";
             $select_editor_qry .= " UNION (SELECT location_changed_user_id AS user FROM humo_location WHERE location_changed_user_id IS NOT NULL)";
         }
         $select_editor_qry .= " ORDER BY user DESC LIMIT 0,50";
-        return $this->dbh->query($select_editor_qry);
+        $stmt = $this->dbh->prepare($select_editor_qry);
+        $stmt->execute($tree_check['show_families'] ? [$this->tree_id, $this->tree_id, $this->tree_id, $this->tree_id] : [$this->tree_id, $this->tree_id]);
+        return $stmt;
     }
 }
